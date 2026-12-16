@@ -105,12 +105,14 @@ METHOD_INFO: dict[str, dict[str, Any]] = {
         "short": "Local Ollama qwen3.5:4b writes a standalone solve(inputs) function",
         "description": (
             "A local Ollama model receives a precise input/output specification per goal and writes standalone Python "
-            "(`solve(inputs) -> dict`) in two attempts. Each attempt runs in a restricted subprocess (network disabled, "
-            "writes denied, CPU and wall-clock limits) and is judged with the same goal validators on all cases."
+            "(`solve(inputs) -> dict`) in up to two attempts (up to 2400 generated tokens each, stopping early if an attempt "
+            "verifies). Each attempt runs in a restricted subprocess (network disabled, writes denied, CPU and wall-clock "
+            "limits) and is judged with the same goal validators on all cases."
         ),
         "boundary": (
-            "Small local model asked to re-implement the algorithm from a specification, not to compose the library. "
-            "Generated code runs only inside the restricted baseline worker, never in MORI's engine."
+            "Small local model asked to re-implement the algorithm from a specification, not to compose the library. Single-shot "
+            "code generation with no REPL or test feedback; not a full agentic IDE. Generated code runs only inside the "
+            "restricted baseline worker, never in MORI's engine."
         ),
     },
 }
@@ -1056,12 +1058,13 @@ def run_coding_agent(goal_id: str, client: OllamaClient, *, attempts: int = 2, c
             prompts[i % len(prompts)],
             system=CODING_SYSTEM,
             json_format=False,
-            num_predict=900,
+            num_predict=2400,
             seed=0,
             tag=f"coding_agent:{goal_id}:attempt-{i + 1}",
         )
         rec: dict[str, Any] = {
             "attempt": i + 1,
+            "truncated": gen.done_reason == "length",
             "generation": {
                 "ok": gen.ok,
                 "wall_ms": gen.wall_ms,
@@ -1104,6 +1107,9 @@ def run_coding_agent(goal_id: str, client: OllamaClient, *, attempts: int = 2, c
         else:
             rec["generation_error"] = gen.error
         attempt_records.append(rec)
+        # Best-of-two: an attempt that fully verifies needs no further generation.
+        if (rec.get("execution") or {}).get("verified") is True:
+            break
 
     row["llm_ms"] = round(total_llm_ms, 1) if generations_ok else None
     row["llm_tokens"] = total_tokens if generations_ok else None

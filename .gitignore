@@ -7,3 +7,25 @@ __pycache__/
 *.pyc
 .DS_Store
 .pytest_cache/
+
+# frontend dependencies / tool caches (frontend/dist is tracked so the API serves out of the box)
+node_modules/
+frontend/node_modules/
+frontend/.wrangler/
+frontend/tsconfig.tsbuildinfo
+
+# local runtime state
+data/*.sqlite3
+data/*.sqlite3-shm
+data/*.sqlite3-wal
+
+# submission archive (rebuilt from the tree)
+MORI-project.zip
+
+# film intermediates (derived; regenerate with film/tts.py, preview.py, render.py)
+film/assets/audio/
+film/assets/preview/
+film/assets/qa/
+film/assets/render/
+film/assets/frames/
+film/out/

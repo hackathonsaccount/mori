@@ -51,7 +51,7 @@ class OllamaClient:
     host: str = DEFAULT_HOST
     model: str = DEFAULT_MODEL
     num_ctx: int = DEFAULT_NUM_CTX
-    timeout_s: float = 300.0
+    timeout_s: float = 900.0
     calls: list[dict[str, Any]] = field(default_factory=list)
 
     def _get(self, path: str, timeout: float = 5.0) -> Any:

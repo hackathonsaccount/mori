@@ -1,0 +1,94 @@
+{
+ "tagline": "Discover what becomes possible.",
+ "definition": "A capability is certified as emergent relative to the declared component library when a synthesised composition passes visible, held-out and adversarial validation; no single operator binds the raw inputs to the goal outputs; no advertised-only composition survives validation; every component used by the verified plan is necessary under leave-one-out ablation; and the result reproduces bit-for-bit in a fresh isolated worker, while the validator rejects deliberately corrupted outputs.",
+ "not_claimed": [
+  "Not world-first novelty: emergence is always relative to the declared library.",
+  "Not general natural-language understanding: the entry point matches four formal goal contracts.",
+  "Not neural program synthesis: the engine searches a typed operator space; any LLM baseline is measured separately.",
+  "Not unrestricted code execution: plans are declarative DAGs of registered operators run in a guarded worker."
+ ],
+ "pipeline": [
+  {
+   "id": "decompose",
+   "title": "Decompose",
+   "text": "Match the request to a formal goal contract (typed inputs, outputs, proof obligation). Unsupported requests are refused."
+  },
+  {
+   "id": "search",
+   "title": "Search",
+   "text": "Best-first search over bindings of surface and latent operators, with additive relaxation and capability-dominance pruning."
+  },
+  {
+   "id": "synthesise",
+   "title": "Synthesise",
+   "text": "Bind operators into a declarative dataflow DAG, exposing the latent functional form and its assumptions."
+  },
+  {
+   "id": "execute",
+   "title": "Execute & validate",
+   "text": "Run every candidate over visible, held-out and adversarial cases in a fresh sandboxed worker; validate with independent oracles, never the plan's own certificate."
+  },
+  {
+   "id": "adversarial",
+   "title": "Adversarial proof",
+   "text": "Check singletons, advertised-only closure, fresh-worker hash reproducibility, and validator quality with mutated outputs."
+  },
+  {
+   "id": "certify",
+   "title": "Certify",
+   "text": "Leave-one-out ablation of every component; classify as latent, composed, or no viable capability; issue a necessity certificate."
+  }
+ ],
+ "classification": {
+  "latent": "A verified plan exists, uses a latent affordance, no surface-only plan or singleton survives, every component is essential, and the run reproduces.",
+  "composed": "A verified plan exists that uses only advertised contracts (or a surface-only verified plan exists). No necessity-of-latent claim is made.",
+  "no_viable_capability": "No candidate plan survived validation. Rejections are reported with concrete counterexamples."
+ },
+ "references": [
+  {
+   "title": "ToolLLM: Facilitating Large Language Models to Master 16000+ Real-world APIs",
+   "venue": "ICLR 2024",
+   "url": "https://arxiv.org/abs/2307.16789"
+  },
+  {
+   "title": "AFlow: Automating Agentic Workflow Generation",
+   "venue": "ICLR 2025",
+   "url": "https://arxiv.org/abs/2410.10762"
+  },
+  {
+   "title": "Automated Design of Agentic Systems",
+   "venue": "ICLR 2025",
+   "url": "https://arxiv.org/abs/2408.08435"
+  },
+  {
+   "title": "Mathematical discoveries from program search with large language models (FunSearch)",
+   "venue": "Nature 625, 468\u2013475 (2024)",
+   "url": "https://www.nature.com/articles/s41586-023-06924-6"
+  },
+  {
+   "title": "LLM+P: Empowering Large Language Models with Optimal Planning Proficiency",
+   "venue": "arXiv 2304.11477 (2023)",
+   "url": "https://arxiv.org/abs/2304.11477"
+  },
+  {
+   "title": "A Survey on Automated Web Service Composition",
+   "venue": "Rao & Su",
+   "url": "https://doi.org/10.1007/978-3-642-16132-2_19"
+  },
+  {
+   "title": "SEMAPLAN: Combining Planning with Semantic Matching to Achieve Web Service Composition",
+   "venue": "ICAPS 2006",
+   "url": "https://ojs.aaai.org/index.php/ICAPS/article/view/13355"
+  },
+  {
+   "title": "Model Context Protocol Specification",
+   "venue": "2025-06-18",
+   "url": "https://modelcontextprotocol.io/specification/2025-06-18"
+  },
+  {
+   "title": "SyGuS: Syntax-Guided Synthesis",
+   "venue": "sygus-org.github.io",
+   "url": "https://sygus-org.github.io/"
+  }
+ ]
+}

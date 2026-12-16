@@ -1,0 +1,643 @@
+{
+  "method": "surface_graph_search",
+  "goal_id": "sensors",
+  "goal_title": "Statistically calibrated coupling diagnosis between two sensor channels",
+  "goal_short_title": "Sensor coupling diagnosis",
+  "goal_family": "Sensors",
+  "available": true,
+  "verified": true,
+  "visible_only_success": false,
+  "classification": null,
+  "certified": false,
+  "candidates_proposed": 2,
+  "valid_plans": 2,
+  "invalid_plans": 0,
+  "verified_plans": 1,
+  "tests_passed": 11,
+  "tests_total": 11,
+  "pass_rate": 1.0,
+  "suite_counts": {
+    "visible": 3,
+    "holdout": 4,
+    "adversarial": 4
+  },
+  "suites": {
+    "visible": {
+      "passed": 3,
+      "total": 3
+    },
+    "holdout": {
+      "passed": 4,
+      "total": 4
+    },
+    "adversarial": {
+      "passed": 4,
+      "total": 4
+    }
+  },
+  "search_ms": 3.782,
+  "execution_ms": 508.12,
+  "total_ms": 511.9,
+  "states_expanded": 7,
+  "llm_ms": null,
+  "llm_tokens": null,
+  "peak_rss_bytes": 37404672,
+  "uses_latent": false,
+  "failures": [],
+  "notes": "",
+  "details": {
+    "cases": [
+      {
+        "case_id": "visible-1",
+        "suite": "visible",
+        "passed": true,
+        "checks": [
+          {
+            "name": "report_present",
+            "passed": true,
+            "detail": "CouplingDiagnosis artifact is present"
+          },
+          {
+            "name": "decision_well_formed",
+            "passed": true,
+            "detail": "decision='coupled', is_coupled=True"
+          },
+          {
+            "name": "decision_matches_ground_truth",
+            "passed": true,
+            "detail": "correctly reports coupled"
+          },
+          {
+            "name": "lag_estimate",
+            "passed": true,
+            "detail": "lag estimated at 3 samples"
+          },
+          {
+            "name": "calibrated_significance",
+            "passed": true,
+            "detail": "p-value, alpha, effect threshold and decision rule are present and consistent"
+          },
+          {
+            "name": "evidence_consistent_with_raw_data",
+            "passed": true,
+            "detail": "reported correlations match independent recomputation from raw data"
+          },
+          {
+            "name": "final_answer_usable",
+            "passed": true,
+            "detail": "diagnosis is correct, lag is accurate and evidence is calibrated"
+          }
+        ],
+        "counterexamples": []
+      },
+      {
+        "case_id": "visible-2",
+        "suite": "visible",
+        "passed": true,
+        "checks": [
+          {
+            "name": "report_present",
+            "passed": true,
+            "detail": "CouplingDiagnosis artifact is present"
+          },
+          {
+            "name": "decision_well_formed",
+            "passed": true,
+            "detail": "decision='not_coupled', is_coupled=False"
+          },
+          {
+            "name": "decision_matches_ground_truth",
+            "passed": true,
+            "detail": "correctly reports not coupled"
+          },
+          {
+            "name": "lag_estimate",
+            "passed": true,
+            "detail": "no lag reported for independent channels"
+          },
+          {
+            "name": "calibrated_significance",
+            "passed": true,
+            "detail": "p-value, alpha, effect threshold and decision rule are present and consistent"
+          },
+          {
+            "name": "evidence_consistent_with_raw_data",
+            "passed": true,
+            "detail": "reported correlations match independent recomputation from raw data"
+          },
+          {
+            "name": "final_answer_usable",
+            "passed": true,
+            "detail": "diagnosis is correct, lag is accurate and evidence is calibrated"
+          }
+        ],
+        "counterexamples": []
+      },
+      {
+        "case_id": "visible-3",
+        "suite": "visible",
+        "passed": true,
+        "checks": [
+          {
+            "name": "report_present",
+            "passed": true,
+            "detail": "CouplingDiagnosis artifact is present"
+          },
+          {
+            "name": "decision_well_formed",
+            "passed": true,
+            "detail": "decision='coupled', is_coupled=True"
+          },
+          {
+            "name": "decision_matches_ground_truth",
+            "passed": true,
+            "detail": "correctly reports coupled"
+          },
+          {
+            "name": "lag_estimate",
+            "passed": true,
+            "detail": "lag estimated at -2 samples"
+          },
+          {
+            "name": "calibrated_significance",
+            "passed": true,
+            "detail": "p-value, alpha, effect threshold and decision rule are present and consistent"
+          },
+          {
+            "name": "evidence_consistent_with_raw_data",
+            "passed": true,
+            "detail": "reported correlations match independent recomputation from raw data"
+          },
+          {
+            "name": "final_answer_usable",
+            "passed": true,
+            "detail": "diagnosis is correct, lag is accurate and evidence is calibrated"
+          }
+        ],
+        "counterexamples": []
+      },
+      {
+        "case_id": "holdout-1",
+        "suite": "holdout",
+        "passed": true,
+        "checks": [
+          {
+            "name": "report_present",
+            "passed": true,
+            "detail": "CouplingDiagnosis artifact is present"
+          },
+          {
+            "name": "decision_well_formed",
+            "passed": true,
+            "detail": "decision='coupled', is_coupled=True"
+          },
+          {
+            "name": "decision_matches_ground_truth",
+            "passed": true,
+            "detail": "correctly reports coupled"
+          },
+          {
+            "name": "lag_estimate",
+            "passed": true,
+            "detail": "lag estimated at 6 samples"
+          },
+          {
+            "name": "calibrated_significance",
+            "passed": true,
+            "detail": "p-value, alpha, effect threshold and decision rule are present and consistent"
+          },
+          {
+            "name": "evidence_consistent_with_raw_data",
+            "passed": true,
+            "detail": "reported correlations match independent recomputation from raw data"
+          },
+          {
+            "name": "final_answer_usable",
+            "passed": true,
+            "detail": "diagnosis is correct, lag is accurate and evidence is calibrated"
+          }
+        ],
+        "counterexamples": []
+      },
+      {
+        "case_id": "holdout-2",
+        "suite": "holdout",
+        "passed": true,
+        "checks": [
+          {
+            "name": "report_present",
+            "passed": true,
+            "detail": "CouplingDiagnosis artifact is present"
+          },
+          {
+            "name": "decision_well_formed",
+            "passed": true,
+            "detail": "decision='not_coupled', is_coupled=False"
+          },
+          {
+            "name": "decision_matches_ground_truth",
+            "passed": true,
+            "detail": "correctly reports not coupled"
+          },
+          {
+            "name": "lag_estimate",
+            "passed": true,
+            "detail": "no lag reported for independent channels"
+          },
+          {
+            "name": "calibrated_significance",
+            "passed": true,
+            "detail": "p-value, alpha, effect threshold and decision rule are present and consistent"
+          },
+          {
+            "name": "evidence_consistent_with_raw_data",
+            "passed": true,
+            "detail": "reported correlations match independent recomputation from raw data"
+          },
+          {
+            "name": "final_answer_usable",
+            "passed": true,
+            "detail": "diagnosis is correct, lag is accurate and evidence is calibrated"
+          }
+        ],
+        "counterexamples": []
+      },
+      {
+        "case_id": "holdout-3",
+        "suite": "holdout",
+        "passed": true,
+        "checks": [
+          {
+            "name": "report_present",
+            "passed": true,
+            "detail": "CouplingDiagnosis artifact is present"
+          },
+          {
+            "name": "decision_well_formed",
+            "passed": true,
+            "detail": "decision='coupled', is_coupled=True"
+          },
+          {
+            "name": "decision_matches_ground_truth",
+            "passed": true,
+            "detail": "correctly reports coupled"
+          },
+          {
+            "name": "lag_estimate",
+            "passed": true,
+            "detail": "lag estimated at 0 samples"
+          },
+          {
+            "name": "calibrated_significance",
+            "passed": true,
+            "detail": "p-value, alpha, effect threshold and decision rule are present and consistent"
+          },
+          {
+            "name": "evidence_consistent_with_raw_data",
+            "passed": true,
+            "detail": "reported correlations match independent recomputation from raw data"
+          },
+          {
+            "name": "final_answer_usable",
+            "passed": true,
+            "detail": "diagnosis is correct, lag is accurate and evidence is calibrated"
+          }
+        ],
+        "counterexamples": []
+      },
+      {
+        "case_id": "holdout-4",
+        "suite": "holdout",
+        "passed": true,
+        "checks": [
+          {
+            "name": "report_present",
+            "passed": true,
+            "detail": "CouplingDiagnosis artifact is present"
+          },
+          {
+            "name": "decision_well_formed",
+            "passed": true,
+            "detail": "decision='not_coupled', is_coupled=False"
+          },
+          {
+            "name": "decision_matches_ground_truth",
+            "passed": true,
+            "detail": "correctly reports not coupled"
+          },
+          {
+            "name": "lag_estimate",
+            "passed": true,
+            "detail": "no lag reported for independent channels"
+          },
+          {
+            "name": "calibrated_significance",
+            "passed": true,
+            "detail": "p-value, alpha, effect threshold and decision rule are present and consistent"
+          },
+          {
+            "name": "evidence_consistent_with_raw_data",
+            "passed": true,
+            "detail": "reported correlations match independent recomputation from raw data"
+          },
+          {
+            "name": "final_answer_usable",
+            "passed": true,
+            "detail": "diagnosis is correct, lag is accurate and evidence is calibrated"
+          }
+        ],
+        "counterexamples": []
+      },
+      {
+        "case_id": "adversarial-1",
+        "suite": "adversarial",
+        "passed": true,
+        "checks": [
+          {
+            "name": "report_present",
+            "passed": true,
+            "detail": "CouplingDiagnosis artifact is present"
+          },
+          {
+            "name": "decision_well_formed",
+            "passed": true,
+            "detail": "decision='not_coupled', is_coupled=False"
+          },
+          {
+            "name": "decision_matches_ground_truth",
+            "passed": true,
+            "detail": "correctly reports not coupled"
+          },
+          {
+            "name": "lag_estimate",
+            "passed": true,
+            "detail": "no lag reported for independent channels"
+          },
+          {
+            "name": "calibrated_significance",
+            "passed": true,
+            "detail": "p-value, alpha, effect threshold and decision rule are present and consistent"
+          },
+          {
+            "name": "evidence_consistent_with_raw_data",
+            "passed": true,
+            "detail": "reported correlations match independent recomputation from raw data"
+          },
+          {
+            "name": "final_answer_usable",
+            "passed": true,
+            "detail": "diagnosis is correct, lag is accurate and evidence is calibrated"
+          }
+        ],
+        "counterexamples": []
+      },
+      {
+        "case_id": "adversarial-2",
+        "suite": "adversarial",
+        "passed": true,
+        "checks": [
+          {
+            "name": "report_present",
+            "passed": true,
+            "detail": "CouplingDiagnosis artifact is present"
+          },
+          {
+            "name": "decision_well_formed",
+            "passed": true,
+            "detail": "decision='coupled', is_coupled=True"
+          },
+          {
+            "name": "decision_matches_ground_truth",
+            "passed": true,
+            "detail": "correctly reports coupled"
+          },
+          {
+            "name": "lag_estimate",
+            "passed": true,
+            "detail": "lag estimated at -7 samples"
+          },
+          {
+            "name": "calibrated_significance",
+            "passed": true,
+            "detail": "p-value, alpha, effect threshold and decision rule are present and consistent"
+          },
+          {
+            "name": "evidence_consistent_with_raw_data",
+            "passed": true,
+            "detail": "reported correlations match independent recomputation from raw data"
+          },
+          {
+            "name": "final_answer_usable",
+            "passed": true,
+            "detail": "diagnosis is correct, lag is accurate and evidence is calibrated"
+          }
+        ],
+        "counterexamples": []
+      },
+      {
+        "case_id": "adversarial-3",
+        "suite": "adversarial",
+        "passed": true,
+        "checks": [
+          {
+            "name": "report_present",
+            "passed": true,
+            "detail": "CouplingDiagnosis artifact is present"
+          },
+          {
+            "name": "decision_well_formed",
+            "passed": true,
+            "detail": "decision='not_coupled', is_coupled=False"
+          },
+          {
+            "name": "decision_matches_ground_truth",
+            "passed": true,
+            "detail": "correctly reports not coupled"
+          },
+          {
+            "name": "lag_estimate",
+            "passed": true,
+            "detail": "no lag reported for independent channels"
+          },
+          {
+            "name": "calibrated_significance",
+            "passed": true,
+            "detail": "p-value, alpha, effect threshold and decision rule are present and consistent"
+          },
+          {
+            "name": "evidence_consistent_with_raw_data",
+            "passed": true,
+            "detail": "reported correlations match independent recomputation from raw data"
+          },
+          {
+            "name": "final_answer_usable",
+            "passed": true,
+            "detail": "diagnosis is correct, lag is accurate and evidence is calibrated"
+          }
+        ],
+        "counterexamples": []
+      },
+      {
+        "case_id": "adversarial-4",
+        "suite": "adversarial",
+        "passed": true,
+        "checks": [
+          {
+            "name": "report_present",
+            "passed": true,
+            "detail": "CouplingDiagnosis artifact is present"
+          },
+          {
+            "name": "decision_well_formed",
+            "passed": true,
+            "detail": "decision='coupled', is_coupled=True"
+          },
+          {
+            "name": "decision_matches_ground_truth",
+            "passed": true,
+            "detail": "correctly reports coupled"
+          },
+          {
+            "name": "lag_estimate",
+            "passed": true,
+            "detail": "lag estimated at 8 samples"
+          },
+          {
+            "name": "calibrated_significance",
+            "passed": true,
+            "detail": "p-value, alpha, effect threshold and decision rule are present and consistent"
+          },
+          {
+            "name": "evidence_consistent_with_raw_data",
+            "passed": true,
+            "detail": "reported correlations match independent recomputation from raw data"
+          },
+          {
+            "name": "final_answer_usable",
+            "passed": true,
+            "detail": "diagnosis is correct, lag is accurate and evidence is calibrated"
+          }
+        ],
+        "counterexamples": []
+      }
+    ],
+    "sequence": [
+      "sensor_log_parser",
+      "sensor_resampler",
+      "sensor_linear_detrend",
+      "sensor_zscore",
+      "cross_correlate_sensors",
+      "circular_shift_coupling_test",
+      "compose_coupling_report"
+    ],
+    "node_count": 7,
+    "latent_ops": [],
+    "sandbox_ok": true,
+    "search": {
+      "states_generated": 7,
+      "states_expanded": 7,
+      "states_pruned": 0,
+      "operators_available": 8,
+      "candidates_found": 2
+    },
+    "proposed": [
+      {
+        "sequence": [
+          "sensor_log_parser",
+          "sensor_resampler",
+          "sensor_linear_detrend",
+          "sensor_zscore",
+          "cross_correlate_sensors",
+          "threshold_coupling_report"
+        ],
+        "node_count": 6,
+        "latent_ops": [],
+        "cost_units": 4.6
+      },
+      {
+        "sequence": [
+          "sensor_log_parser",
+          "sensor_resampler",
+          "sensor_linear_detrend",
+          "sensor_zscore",
+          "cross_correlate_sensors",
+          "circular_shift_coupling_test",
+          "compose_coupling_report"
+        ],
+        "node_count": 7,
+        "latent_ops": [],
+        "cost_units": 8.0
+      }
+    ],
+    "all_candidates": [
+      {
+        "label": "candidate-1",
+        "digest": "0773d72076787f287bfd648bdf7c71d0233219f999b4b09e9c46c5616e8e5c21",
+        "verified": false,
+        "passed": 0,
+        "total": 11,
+        "sequence": [
+          "sensor_log_parser",
+          "sensor_resampler",
+          "sensor_linear_detrend",
+          "sensor_zscore",
+          "cross_correlate_sensors",
+          "threshold_coupling_report"
+        ],
+        "uses_latent": false,
+        "latent_ops": [],
+        "first_failure": {
+          "case_id": "visible-1",
+          "suite": "visible",
+          "execution_ok": true,
+          "failed_checks": [
+            "calibrated_significance",
+            "final_answer_usable"
+          ],
+          "counterexamples": [
+            "missing calibrated p-value (got None); an effect-size threshold alone cannot correct for scanning 21 lags.",
+            "report alpha None does not match the declared alpha=0.004."
+          ],
+          "metrics": {
+            "reference_lag": 3,
+            "reference_max_abs_corr": 0.811,
+            "reference_signed_corr": 0.811,
+            "decision": "coupled",
+            "predicted_coupled": true,
+            "true_coupled": true,
+            "p_value": null,
+            "alpha": 0.004,
+            "max_abs_corr": 0.811,
+            "observed_corr": 0.811,
+            "lag_samples": 3,
+            "true_lag": 3,
+            "lag_seconds": 3.0,
+            "false_positive": false,
+            "false_negative": false,
+            "calibrated_significance": false,
+            "lag_error": 0
+          }
+        }
+      },
+      {
+        "label": "candidate-2",
+        "digest": "84859905556178f5b12a8f70a15d2d499b08df03dcd6d05572495f131cf7ea2c",
+        "verified": true,
+        "passed": 11,
+        "total": 11,
+        "sequence": [
+          "sensor_log_parser",
+          "sensor_resampler",
+          "sensor_linear_detrend",
+          "sensor_zscore",
+          "cross_correlate_sensors",
+          "circular_shift_coupling_test",
+          "compose_coupling_report"
+        ],
+        "uses_latent": false,
+        "latent_ops": [],
+        "first_failure": null
+      }
+    ]
+  }
+}

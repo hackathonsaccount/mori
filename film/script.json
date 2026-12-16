@@ -1,0 +1,46 @@
+{
+  "voice": "en-US-AndrewNeural",
+  "rate": "+5%",
+  "segments": [
+    {
+      "id": "s1_hook",
+      "scene": "hook",
+      "text": "Every tool you own is advertised to do one thing. MORI asks a harder question: what becomes possible when those tools work together, and can it be proven?"
+    },
+    {
+      "id": "s2_gap",
+      "scene": "gap",
+      "text": "Tool-using systems are good at checking whether a workflow runs. They rarely check whether the outcome was impossible for any single tool, or for the advertised contracts alone. That is the line between composition and a genuinely new capability. And it is almost never certified."
+    },
+    {
+      "id": "s3_mechanism",
+      "scene": "mechanism",
+      "text": "MORI is a capability discovery engine. It models fifty-three typed components: every advertised contract, plus any latent role the same algorithm can honestly serve. It searches that space, synthesizes a plan, tests it in an isolated worker against visible, held-out, and adversarial cases, then attacks its own proof. What survives earns a necessity certificate."
+    },
+    {
+      "id": "s4_energy",
+      "scene": "energy",
+      "text": "Here is the challenge. Keep a factory under a forty-six kilowatt grid cap, and cut its power bill with a forty kilowatt-hour battery. Nothing in the library advertises battery scheduling. MORI searches the typed space in milliseconds. Its first candidate, a greedy controller, fails every one of eleven cases: the battery ends at sixteen kilowatt-hours instead of twenty. Its second candidate routes through the Viterbi decoder's latent role, a layered min-cost path solver. Twelve operators, and all eleven tests pass."
+    },
+    {
+      "id": "s5_proof",
+      "scene": "proof",
+      "text": "The certificate is earned, not asserted. No single component solves the goal. No advertised-only plan survives. Every one of the eleven components is essential. A fresh worker reproduces identical hashes, and the validator catches fifteen out of fifteen corrupted outputs. Remove the Viterbi decoder, and MORI re-runs the pipeline and reports the truth: no viable capability discovered."
+    },
+    {
+      "id": "s6_four_goals",
+      "scene": "fourgoals",
+      "text": "The same engine finds a second latent capability: exact feature selection through a cargo planner's knapsack solver. And when a capability follows directly from advertised contracts, like sensor coupling or duplicate-payment audits, MORI calls it composed, not latent."
+    },
+    {
+      "id": "s7_benchmark",
+      "scene": "benchmark",
+      "text": "Then we measure it. Four goals, forty-three hidden test cases, six methods, all judged by the same independent validators. MORI certifies all four: two latent, two composed. Surface-only graph search certifies two. Workflow orchestration, one. Manual composition also matches four out of four, as it should. It is an upper bound written by an expert who already knows the plan. Language-model and coding-agent baselines are recorded as unavailable when no local model runtime was present. Never estimated."
+    },
+    {
+      "id": "s8_close",
+      "scene": "close",
+      "text": "Everything runs locally and deterministically. Every claim reproduces in a fresh worker. Every result is allowed to be no. MORI doesn't tell you what its components are for. It discovers what becomes possible."
+    }
+  ]
+}

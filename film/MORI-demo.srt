@@ -1,0 +1,199 @@
+1
+00:00:00,650 --> 00:00:02,787
+Every tool you own is advertised to do one
+
+2
+00:00:02,817 --> 00:00:06,403
+thing MORI asks a harder question what becomes possible
+
+3
+00:00:06,433 --> 00:00:08,487
+when those tools work together and can it be
+
+4
+00:00:08,517 --> 00:00:08,981
+proven
+
+5
+00:00:10,762 --> 00:00:13,232
+Tool-using systems are good at checking whether a workflow
+
+6
+00:00:13,262 --> 00:00:16,349
+runs They rarely check whether the outcome was impossible
+
+7
+00:00:16,379 --> 00:00:19,230
+for any single tool or for the advertised contracts
+
+8
+00:00:19,260 --> 00:00:22,051
+alone That is the line between composition and a
+
+9
+00:00:22,081 --> 00:00:25,546
+genuinely new capability And it is almost never certified
+
+10
+00:00:27,330 --> 00:00:30,857
+MORI is a capability discovery engine It models fifty-three
+
+11
+00:00:30,887 --> 00:00:34,798
+typed components every advertised contract plus any latent role
+
+12
+00:00:34,828 --> 00:00:37,857
+the same algorithm can honestly serve It searches that
+
+13
+00:00:37,887 --> 00:00:41,286
+space synthesizes a plan tests it in an isolated
+
+14
+00:00:41,316 --> 00:00:45,607
+worker against visible held-out and adversarial cases then attacks
+
+15
+00:00:45,637 --> 00:00:48,911
+its own proof What survives earns a necessity certificate
+
+16
+00:00:50,714 --> 00:00:53,074
+Here is the challenge Keep a factory under a
+
+17
+00:00:53,104 --> 00:00:56,110
+forty-six kilowatt grid cap and cut its power bill
+
+18
+00:00:56,140 --> 00:00:59,158
+with a forty kilowatt-hour battery Nothing in the library
+
+19
+00:00:59,188 --> 00:01:02,694
+advertises battery scheduling MORI searches the typed space
+
+20
+00:01:02,724 --> 00:01:06,789
+in milliseconds Its first candidate a greedy controller fails
+
+21
+00:01:06,819 --> 00:01:09,253
+every one of eleven cases the battery ends at
+
+22
+00:01:09,283 --> 00:01:12,896
+sixteen kilowatt-hours instead of twenty Its second candidate
+
+23
+00:01:12,926 --> 00:01:15,753
+routes through the Viterbi decoder's latent role a layered
+
+24
+00:01:15,783 --> 00:01:19,420
+min-cost path solver Twelve operators and all eleven tests
+
+25
+00:01:19,450 --> 00:01:19,962
+pass
+
+26
+00:01:21,754 --> 00:01:25,198
+The certificate is earned not asserted No single component
+
+27
+00:01:25,228 --> 00:01:29,138
+solves the goal No advertised-only plan survives Every one
+
+28
+00:01:29,168 --> 00:01:32,043
+of the eleven components is essential A fresh worker
+
+29
+00:01:32,073 --> 00:01:35,591
+reproduces identical hashes and the validator catches fifteen
+
+30
+00:01:35,621 --> 00:01:39,312
+out of fifteen corrupted outputs Remove the Viterbi decoder
+
+31
+00:01:39,525 --> 00:01:42,228
+and MORI re-runs the pipeline and reports the truth
+
+32
+00:01:42,525 --> 00:01:44,335
+no viable capability discovered
+
+33
+00:01:46,122 --> 00:01:49,282
+The same engine finds a second latent capability exact
+
+34
+00:01:49,312 --> 00:01:52,313
+feature selection through a cargo planner's knapsack solver
+
+35
+00:01:52,596 --> 00:01:56,084
+And when a capability follows directly from advertised contracts
+
+36
+00:01:56,310 --> 00:01:59,411
+like sensor coupling or duplicate-payment audits MORI calls
+
+37
+00:01:59,441 --> 00:02:00,930
+it composed not latent
+
+38
+00:02:02,714 --> 00:02:05,801
+Then we measure it Four goals forty-three hidden test
+
+39
+00:02:05,831 --> 00:02:09,277
+cases six methods all judged by the same independent
+
+40
+00:02:09,307 --> 00:02:13,676
+validators MORI certifies all four two latent two composed
+
+41
+00:02:13,962 --> 00:02:17,653
+Surface-only graph search certifies two Workflow orchestration
+
+42
+00:02:17,866 --> 00:02:21,295
+one Manual composition also matches four out of four
+
+43
+00:02:21,438 --> 00:02:23,455
+as it should It is an upper bound written
+
+44
+00:02:23,485 --> 00:02:26,610
+by an expert who already knows the plan Language-model
+
+45
+00:02:26,640 --> 00:02:29,682
+and coding-agent baselines are recorded as unavailable when
+
+46
+00:02:29,712 --> 00:02:32,831
+no local model runtime was present Never estimated
+
+47
+00:02:35,318 --> 00:02:39,131
+Everything runs locally and deterministically Every claim reproduces
+
+48
+00:02:39,161 --> 00:02:41,607
+in a fresh worker Every result is allowed to
+
+49
+00:02:41,637 --> 00:02:43,988
+be no MORI doesn't tell you what its components
+
+50
+00:02:44,018 --> 00:02:46,733
+are for It discovers what becomes possible
