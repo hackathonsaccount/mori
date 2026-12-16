@@ -1,0 +1,169 @@
+{
+  "method": "llm_tool_selection",
+  "goal_id": "features",
+  "goal_title": "Most informative feature panel under an acquisition budget",
+  "goal_short_title": "Feature panel under budget",
+  "goal_family": "Features",
+  "available": true,
+  "verified": false,
+  "visible_only_success": false,
+  "classification": null,
+  "certified": false,
+  "candidates_proposed": 3,
+  "valid_plans": 0,
+  "invalid_plans": 3,
+  "verified_plans": 0,
+  "tests_passed": 0,
+  "tests_total": 10,
+  "pass_rate": 0.0,
+  "suite_counts": {
+    "visible": 3,
+    "holdout": 4,
+    "adversarial": 3
+  },
+  "suites": {
+    "visible": {
+      "passed": 0,
+      "total": 3
+    },
+    "holdout": {
+      "passed": 0,
+      "total": 4
+    },
+    "adversarial": {
+      "passed": 0,
+      "total": 3
+    }
+  },
+  "search_ms": 57535.5,
+  "execution_ms": null,
+  "total_ms": 57535.5,
+  "states_expanded": null,
+  "llm_ms": 57535.5,
+  "llm_tokens": 7840,
+  "peak_rss_bytes": null,
+  "uses_latent": false,
+  "failures": [],
+  "notes": "No attempt produced a bindable type-correct plan.",
+  "details": {
+    "model": "qwen3.5:4b",
+    "num_ctx": 4096,
+    "attempts": [
+      {
+        "attempt": 1,
+        "strategy": "direct",
+        "generation": {
+          "ok": true,
+          "wall_ms": 19596.8,
+          "model": "qwen3.5:4b",
+          "error": null,
+          "eval_count": 34,
+          "prompt_eval_count": 2573,
+          "done_reason": "stop"
+        },
+        "raw_text": "{\"operators\": [\"csv_parse\", \"feature_catalog_builder\", \"budget_policy_loader\", \"selection_problem_builder\", \"greedy_density_selector\", \"realize_feature_selection\"]}",
+        "parsed_operators": [
+          "csv_parse",
+          "feature_catalog_builder",
+          "budget_policy_loader",
+          "selection_problem_builder",
+          "greedy_density_selector",
+          "realize_feature_selection"
+        ],
+        "binding": {
+          "ok": false,
+          "plan": null,
+          "error": "step 6 (realize_feature_selection): input port 'selection' needs Selection<Churn>; no unused artifact matches (available: BudgetPolicy, FeatureCatalog, FeatureSet<Churn>, RawCSV<FeatureRow>, RawJSON<BudgetPolicyRaw>, SelectionProblem<Churn>, Table<FeatureRow>)",
+          "sequence": [
+            "csv_parse",
+            "feature_catalog_builder",
+            "budget_policy_loader",
+            "selection_problem_builder",
+            "greedy_density_selector",
+            "realize_feature_selection"
+          ],
+          "node_count": 0,
+          "notes": []
+        },
+        "bind_error": "step 6 (realize_feature_selection): input port 'selection' needs Selection<Churn>; no unused artifact matches (available: BudgetPolicy, FeatureCatalog, FeatureSet<Churn>, RawCSV<FeatureRow>, RawJSON<BudgetPolicyRaw>, SelectionProblem<Churn>, Table<FeatureRow>)"
+      },
+      {
+        "attempt": 2,
+        "strategy": "backward-planning",
+        "generation": {
+          "ok": true,
+          "wall_ms": 19000.3,
+          "model": "qwen3.5:4b",
+          "error": null,
+          "eval_count": 34,
+          "prompt_eval_count": 2598,
+          "done_reason": "stop"
+        },
+        "raw_text": "{\"operators\": [\"csv_parse\", \"feature_catalog_builder\", \"budget_policy_loader\", \"selection_problem_builder\", \"greedy_density_selector\", \"realize_feature_selection\"]}",
+        "parsed_operators": [
+          "csv_parse",
+          "feature_catalog_builder",
+          "budget_policy_loader",
+          "selection_problem_builder",
+          "greedy_density_selector",
+          "realize_feature_selection"
+        ],
+        "binding": {
+          "ok": false,
+          "plan": null,
+          "error": "step 6 (realize_feature_selection): input port 'selection' needs Selection<Churn>; no unused artifact matches (available: BudgetPolicy, FeatureCatalog, FeatureSet<Churn>, RawCSV<FeatureRow>, RawJSON<BudgetPolicyRaw>, SelectionProblem<Churn>, Table<FeatureRow>)",
+          "sequence": [
+            "csv_parse",
+            "feature_catalog_builder",
+            "budget_policy_loader",
+            "selection_problem_builder",
+            "greedy_density_selector",
+            "realize_feature_selection"
+          ],
+          "node_count": 0,
+          "notes": []
+        },
+        "bind_error": "step 6 (realize_feature_selection): input port 'selection' needs Selection<Churn>; no unused artifact matches (available: BudgetPolicy, FeatureCatalog, FeatureSet<Churn>, RawCSV<FeatureRow>, RawJSON<BudgetPolicyRaw>, SelectionProblem<Churn>, Table<FeatureRow>)"
+      },
+      {
+        "attempt": 3,
+        "strategy": "shortest-sequence-schema",
+        "generation": {
+          "ok": true,
+          "wall_ms": 18938.4,
+          "model": "qwen3.5:4b",
+          "error": null,
+          "eval_count": 34,
+          "prompt_eval_count": 2567,
+          "done_reason": "stop"
+        },
+        "raw_text": "{\"operators\": [\"csv_parse\", \"feature_catalog_builder\", \"budget_policy_loader\", \"selection_problem_builder\", \"greedy_density_selector\", \"realize_feature_selection\"]}",
+        "parsed_operators": [
+          "csv_parse",
+          "feature_catalog_builder",
+          "budget_policy_loader",
+          "selection_problem_builder",
+          "greedy_density_selector",
+          "realize_feature_selection"
+        ],
+        "binding": {
+          "ok": false,
+          "plan": null,
+          "error": "step 6 (realize_feature_selection): input port 'selection' needs Selection<Churn>; no unused artifact matches (available: BudgetPolicy, FeatureCatalog, FeatureSet<Churn>, RawCSV<FeatureRow>, RawJSON<BudgetPolicyRaw>, SelectionProblem<Churn>, Table<FeatureRow>)",
+          "sequence": [
+            "csv_parse",
+            "feature_catalog_builder",
+            "budget_policy_loader",
+            "selection_problem_builder",
+            "greedy_density_selector",
+            "realize_feature_selection"
+          ],
+          "node_count": 0,
+          "notes": []
+        },
+        "bind_error": "step 6 (realize_feature_selection): input port 'selection' needs Selection<Churn>; no unused artifact matches (available: BudgetPolicy, FeatureCatalog, FeatureSet<Churn>, RawCSV<FeatureRow>, RawJSON<BudgetPolicyRaw>, SelectionProblem<Churn>, Table<FeatureRow>)"
+      }
+    ],
+    "bound_plans": []
+  }
+}

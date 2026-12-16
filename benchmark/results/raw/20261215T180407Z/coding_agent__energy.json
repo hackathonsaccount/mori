@@ -1,0 +1,694 @@
+{
+  "method": "coding_agent",
+  "goal_id": "energy",
+  "goal_title": "Battery peak-shaving under a hard import cap",
+  "goal_short_title": "Battery peak-shaving",
+  "goal_family": "Energy",
+  "available": true,
+  "verified": false,
+  "visible_only_success": false,
+  "classification": null,
+  "certified": false,
+  "candidates_proposed": 2,
+  "valid_plans": 0,
+  "invalid_plans": 2,
+  "verified_plans": 0,
+  "tests_passed": 0,
+  "tests_total": 11,
+  "pass_rate": 0.0,
+  "suite_counts": {
+    "visible": 3,
+    "holdout": 4,
+    "adversarial": 4
+  },
+  "suites": {
+    "visible": {
+      "passed": 0,
+      "total": 3
+    },
+    "holdout": {
+      "passed": 0,
+      "total": 4
+    },
+    "adversarial": {
+      "passed": 0,
+      "total": 4
+    }
+  },
+  "search_ms": 214101.8,
+  "execution_ms": 370.66,
+  "total_ms": 214472.46,
+  "states_expanded": null,
+  "llm_ms": 214101.8,
+  "llm_tokens": 3162,
+  "peak_rss_bytes": 36569088,
+  "uses_latent": false,
+  "failures": [
+    "visible-1 (visible): SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+  ],
+  "notes": "Generated code ran in the restricted worker but did not pass validation.",
+  "details": {
+    "model": "qwen3.5:4b",
+    "num_ctx": 4096,
+    "attempts": [
+      {
+        "attempt": 1,
+        "generation": {
+          "ok": true,
+          "wall_ms": 123359.4,
+          "model": "qwen3.5:4b",
+          "error": null,
+          "eval_count": 900,
+          "prompt_eval_count": 667,
+          "done_reason": "length"
+        },
+        "raw_text": "```python\nimport math\nimport itertools\nimport collections\nimport json\nimport statistics\nimport heapq\nimport re\nimport datetime\nimport fractions\n\ndef solve(inputs: dict) -> dict:\n    # Parse load\n    load_text = inputs[\"load\"][\"text\"]\n    load_data = []\n    for line in load_text.strip().split('\\n'):\n        parts = line.split(',')\n        hour = int(parts[0])\n        kw = float(parts[1])\n        load_data.append((hour, kw))\n    \n    # Parse tariff\n    tariff_text = inputs[\"tariff\"][\"text\"]\n    tariff_data = []\n    for line in tariff_text.strip().split('\\n'):\n        parts = line.split(',')\n        hour = int(parts[0])\n        price = float(parts[1])\n        tariff_data.append((hour, price))\n    \n    # Build arrays\n    load_kw = [load_data[t][1] for t in range(24)]\n    price_per_kwh = [tariff_data[t][1] for t in range(24)]\n    \n    # Battery params\n    chem = inputs[\"battery\"][\"chemistry\"]\n    capacity_kwh = float(inputs[\"battery\"][\"capacity_kwh\"])\n    max_charge_kw = float(inputs[\"battery\"][\"max_charge_kw\"])\n    max_discharge_kw = float(inputs[\"battery\"][\"max_discharge_kw\"])\n    charge_efficiency = float(inputs[\"battery\"][\"charge_efficiency\"])\n    discharge_efficiency = float(inputs[\"battery\"][\"discharge_efficiency\"])\n    initial_soc_kwh = float(inputs[\"battery\"][\"initial_soc_kwh\"])\n    terminal_soc_min_kwh = float(inputs[\"battery\"][\"terminal_soc_min_kwh\"])\n    \n    # Policy params\n    horizon_hours = int(inputs[\"policy\"][\"horizon_hours\"])\n    peak_limit_kw = float(inputs[\"policy\"][\"peak_limit_kw\"])\n    soc_step_kwh = float(inputs[\"policy\"][\"soc_step_kwh\"])\n    optimality_tolerance_pct = float(inputs[\"policy\"][\"optimality_tolerance_pct\"])\n    \n    # Initialize state\n    soc = [initial_soc_kwh]\n    \n    # Validate initial SOC is on grid and within bounds\n    if abs(initial_soc_kwh - round(initial_soc_kwh / soc_step_kwh) * soc_step_kwh) > 1e-6:\n        raise ValueError(\"Initial SOC not on soc_step_kwh grid\")\n    if not (0 <= initial_soc_kwh <= capacity_kwh):\n        raise ValueError(\"Initial SOC out of bounds\")\n    \n    # Check if terminal min is reachable\n    if terminal_soc_min_kwh > capacity_kwh:\n        raise ValueError(\"Terminal SOC min exceeds capacity\")\n    \n    # Simple heuristic search for feasible schedule with low cost\n    # We try to discharge when price is high and charge when price is low\n    # This is a greedy approach that might not find the global optimum but often works well\n    \n    best_cost = float('inf')\n    best_schedule = None\n    \n    # Try multiple random restarts with different strategies\n    for attempt in range(100):\n        # Create initial guess based on price profile\n        charge_kw = [0.0] * 24\n        discharge_kw = [0.0] * 24\n        \n        # Heuristic: discharge when price > average, charge when price < average\n        avg_price = sum(price_per_kwh) / 24\n        for t in range(24):\n            if price_per_kwh[t] > avg_price + 0.1:\n                discharge_kw[t] = min(max_discharge_kw, soc[t] * 0.5)\n            elif price_per_kwh[t] < avg_price - 0.1 and soc[t] < capacity_kwh - terminal_soc_min_kwh:\n                charge_kw[t] = min(max_charge_kw, (capacity_kwh - terminal_soc_min_kwh) * 0.3)\n        \n        # Ensure no simultaneous charge/discharge\n        for t in range(24):\n            if charge_kw[t] > 0 and discharge_kw[t] > 0:\n                charge_kw[t] = 0\n        \n        # Simulate\n        current_soc = initial_soc_kwh\n        feasible_attempt",
+        "code": "```python\nimport math\nimport itertools\nimport collections\nimport json\nimport statistics\nimport heapq\nimport re\nimport datetime\nimport fractions\n\ndef solve(inputs: dict) -> dict:\n    # Parse load\n    load_text = inputs[\"load\"][\"text\"]\n    load_data = []\n    for line in load_text.strip().split('\\n'):\n        parts = line.split(',')\n        hour = int(parts[0])\n        kw = float(parts[1])\n        load_data.append((hour, kw))\n    \n    # Parse tariff\n    tariff_text = inputs[\"tariff\"][\"text\"]\n    tariff_data = []\n    for line in tariff_text.strip().split('\\n'):\n        parts = line.split(',')\n        hour = int(parts[0])\n        price = float(parts[1])\n        tariff_data.append((hour, price))\n    \n    # Build arrays\n    load_kw = [load_data[t][1] for t in range(24)]\n    price_per_kwh = [tariff_data[t][1] for t in range(24)]\n    \n    # Battery params\n    chem = inputs[\"battery\"][\"chemistry\"]\n    capacity_kwh = float(inputs[\"battery\"][\"capacity_kwh\"])\n    max_charge_kw = float(inputs[\"battery\"][\"max_charge_kw\"])\n    max_discharge_kw = float(inputs[\"battery\"][\"max_discharge_kw\"])\n    charge_efficiency = float(inputs[\"battery\"][\"charge_efficiency\"])\n    discharge_efficiency = float(inputs[\"battery\"][\"discharge_efficiency\"])\n    initial_soc_kwh = float(inputs[\"battery\"][\"initial_soc_kwh\"])\n    terminal_soc_min_kwh = float(inputs[\"battery\"][\"terminal_soc_min_kwh\"])\n    \n    # Policy params\n    horizon_hours = int(inputs[\"policy\"][\"horizon_hours\"])\n    peak_limit_kw = float(inputs[\"policy\"][\"peak_limit_kw\"])\n    soc_step_kwh = float(inputs[\"policy\"][\"soc_step_kwh\"])\n    optimality_tolerance_pct = float(inputs[\"policy\"][\"optimality_tolerance_pct\"])\n    \n    # Initialize state\n    soc = [initial_soc_kwh]\n    \n    # Validate initial SOC is on grid and within bounds\n    if abs(initial_soc_kwh - round(initial_soc_kwh / soc_step_kwh) * soc_step_kwh) > 1e-6:\n        raise ValueError(\"Initial SOC not on soc_step_kwh grid\")\n    if not (0 <= initial_soc_kwh <= capacity_kwh):\n        raise ValueError(\"Initial SOC out of bounds\")\n    \n    # Check if terminal min is reachable\n    if terminal_soc_min_kwh > capacity_kwh:\n        raise ValueError(\"Terminal SOC min exceeds capacity\")\n    \n    # Simple heuristic search for feasible schedule with low cost\n    # We try to discharge when price is high and charge when price is low\n    # This is a greedy approach that might not find the global optimum but often works well\n    \n    best_cost = float('inf')\n    best_schedule = None\n    \n    # Try multiple random restarts with different strategies\n    for attempt in range(100):\n        # Create initial guess based on price profile\n        charge_kw = [0.0] * 24\n        discharge_kw = [0.0] * 24\n        \n        # Heuristic: discharge when price > average, charge when price < average\n        avg_price = sum(price_per_kwh) / 24\n        for t in range(24):\n            if price_per_kwh[t] > avg_price + 0.1:\n                discharge_kw[t] = min(max_discharge_kw, soc[t] * 0.5)\n            elif price_per_kwh[t] < avg_price - 0.1 and soc[t] < capacity_kwh - terminal_soc_min_kwh:\n                charge_kw[t] = min(max_charge_kw, (capacity_kwh - terminal_soc_min_kwh) * 0.3)\n        \n        # Ensure no simultaneous charge/discharge\n        for t in range(24):\n            if charge_kw[t] > 0 and discharge_kw[t] > 0:\n                charge_kw[t] = 0\n        \n        # Simulate\n        current_soc = initial_soc_kwh\n        feasible_attempt",
+        "code_chars": 3455,
+        "execution": {
+          "verified": false,
+          "passed": 0,
+          "total": 11,
+          "pass_rate": 0.0,
+          "suites": {
+            "visible": {
+              "passed": 0,
+              "total": 3
+            },
+            "holdout": {
+              "passed": 0,
+              "total": 4
+            },
+            "adversarial": {
+              "passed": 0,
+              "total": 4
+            }
+          },
+          "failures": [
+            "visible-1 (visible): SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+          ],
+          "wall_ms": 370.662,
+          "worker": {
+            "pid": 1799,
+            "python": "3.12.16",
+            "peak_rss_bytes": 36569088,
+            "limits": {
+              "cpu_seconds": 10,
+              "fsize_bytes": 0,
+              "nofile": 256
+            },
+            "guards": [
+              "socket_disabled",
+              "file_write_disabled",
+              "stdout_captured"
+            ],
+            "sandbox_ok": true,
+            "wall_ms_parent": 370.662,
+            "returncode": 0
+          },
+          "first_failure": {
+            "case_id": "visible-1",
+            "suite": "visible",
+            "counterexamples": [
+              "visible-1 (visible): SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+            ]
+          },
+          "cases": [
+            {
+              "case_id": "visible-1",
+              "suite": "visible",
+              "passed": false,
+              "checks": [
+                {
+                  "name": "executes",
+                  "passed": false,
+                  "detail": "SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+                }
+              ],
+              "counterexamples": [
+                "visible-1 (visible): SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+              ]
+            },
+            {
+              "case_id": "visible-2",
+              "suite": "visible",
+              "passed": false,
+              "checks": [
+                {
+                  "name": "executes",
+                  "passed": false,
+                  "detail": "SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+                }
+              ],
+              "counterexamples": [
+                "visible-2 (visible): SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+              ]
+            },
+            {
+              "case_id": "visible-3",
+              "suite": "visible",
+              "passed": false,
+              "checks": [
+                {
+                  "name": "executes",
+                  "passed": false,
+                  "detail": "SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+                }
+              ],
+              "counterexamples": [
+                "visible-3 (visible): SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+              ]
+            },
+            {
+              "case_id": "holdout-1",
+              "suite": "holdout",
+              "passed": false,
+              "checks": [
+                {
+                  "name": "executes",
+                  "passed": false,
+                  "detail": "SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+                }
+              ],
+              "counterexamples": [
+                "holdout-1 (holdout): SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+              ]
+            },
+            {
+              "case_id": "holdout-2",
+              "suite": "holdout",
+              "passed": false,
+              "checks": [
+                {
+                  "name": "executes",
+                  "passed": false,
+                  "detail": "SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+                }
+              ],
+              "counterexamples": [
+                "holdout-2 (holdout): SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+              ]
+            },
+            {
+              "case_id": "holdout-3",
+              "suite": "holdout",
+              "passed": false,
+              "checks": [
+                {
+                  "name": "executes",
+                  "passed": false,
+                  "detail": "SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+                }
+              ],
+              "counterexamples": [
+                "holdout-3 (holdout): SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+              ]
+            },
+            {
+              "case_id": "holdout-4",
+              "suite": "holdout",
+              "passed": false,
+              "checks": [
+                {
+                  "name": "executes",
+                  "passed": false,
+                  "detail": "SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+                }
+              ],
+              "counterexamples": [
+                "holdout-4 (holdout): SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+              ]
+            },
+            {
+              "case_id": "adversarial-1",
+              "suite": "adversarial",
+              "passed": false,
+              "checks": [
+                {
+                  "name": "executes",
+                  "passed": false,
+                  "detail": "SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+                }
+              ],
+              "counterexamples": [
+                "adversarial-1 (adversarial): SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+              ]
+            },
+            {
+              "case_id": "adversarial-2",
+              "suite": "adversarial",
+              "passed": false,
+              "checks": [
+                {
+                  "name": "executes",
+                  "passed": false,
+                  "detail": "SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+                }
+              ],
+              "counterexamples": [
+                "adversarial-2 (adversarial): SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+              ]
+            },
+            {
+              "case_id": "adversarial-3",
+              "suite": "adversarial",
+              "passed": false,
+              "checks": [
+                {
+                  "name": "executes",
+                  "passed": false,
+                  "detail": "SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+                }
+              ],
+              "counterexamples": [
+                "adversarial-3 (adversarial): SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+              ]
+            },
+            {
+              "case_id": "adversarial-4",
+              "suite": "adversarial",
+              "passed": false,
+              "checks": [
+                {
+                  "name": "executes",
+                  "passed": false,
+                  "detail": "SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+                }
+              ],
+              "counterexamples": [
+                "adversarial-4 (adversarial): SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "attempt": 2,
+        "generation": {
+          "ok": true,
+          "wall_ms": 90742.4,
+          "model": "qwen3.5:4b",
+          "error": null,
+          "eval_count": 900,
+          "prompt_eval_count": 695,
+          "done_reason": "length"
+        },
+        "raw_text": "```python\nimport math\nimport itertools\nimport collections\nimport statistics\nimport heapq\nimport re\nimport datetime\nimport json\nimport fractions\nimport sys\n\ndef solve(inputs: dict) -> dict:\n    # Parse load\n    load_text = inputs[\"load\"][\"text\"]\n    load_data = []\n    for line in load_text.strip().split('\\n'):\n        parts = line.split(',')\n        hour = int(parts[0])\n        kw = float(parts[1])\n        load_data.append((hour, kw))\n    \n    # Parse tariff\n    tariff_text = inputs[\"tariff\"][\"text\"]\n    tariff_data = []\n    for line in tariff_text.strip().split('\\n'):\n        parts = line.split(',')\n        hour = int(parts[0])\n        price = float(parts[1])\n        tariff_data.append((hour, price))\n    \n    # Build arrays\n    load_kw = [load_data[t][1] for t in range(24)]\n    price_per_kwh = [tariff_data[t][1] for t in range(24)]\n    \n    # Battery params\n    chem = inputs[\"battery\"][\"chemistry\"]\n    capacity_kwh = float(inputs[\"battery\"][\"capacity_kwh\"])\n    max_charge_kw = float(inputs[\"battery\"][\"max_charge_kw\"])\n    max_discharge_kw = float(inputs[\"battery\"][\"max_discharge_kw\"])\n    charge_efficiency = float(inputs[\"battery\"][\"charge_efficiency\"])\n    discharge_efficiency = float(inputs[\"battery\"][\"discharge_efficiency\"])\n    initial_soc_kwh = float(inputs[\"battery\"][\"initial_soc_kwh\"])\n    terminal_soc_min_kwh = float(inputs[\"battery\"][\"terminal_soc_min_kwh\"])\n    \n    # Policy params\n    horizon_hours = int(inputs[\"policy\"][\"horizon_hours\"])\n    peak_limit_kw = float(inputs[\"policy\"][\"peak_limit_kw\"])\n    soc_step_kwh = float(inputs[\"policy\"][\"soc_step_kwh\"])\n    optimality_tolerance_pct = float(inputs[\"policy\"][\"optimality_tolerance_pct\"])\n    \n    # Initialize state\n    soc = [initial_soc_kwh]\n    \n    # Check initial SOC validity\n    if not (0 <= initial_soc_kwh <= capacity_kwh):\n        raise ValueError(\"Initial SOC out of bounds\")\n    \n    # Check if initial SOC is on the grid\n    if abs(initial_soc_kwh - round(initial_soc_kwh / soc_step_kwh) * soc_step_kwh) > 1e-6:\n        raise ValueError(\"Initial SOC not on soc_step_kwh grid\")\n    \n    # Initialize schedule\n    schedule = []\n    total_cost = 0.0\n    \n    # Track peak grid load\n    max_grid_load = 0.0\n    \n    # Check feasibility of initial state against constraints\n    if abs(initial_soc_kwh - round(initial_soc_kwh / soc_step_kwh) * soc_step_kwh) > 1e-6:\n        raise ValueError(\"Initial SOC not on soc_step_kwh grid\")\n    \n    # Simple greedy approach with look-ahead for feasibility\n    # We need to ensure we can reach terminal_soc_min_kwh at the end\n    # and stay within peak_limit_kw\n    \n    # Calculate minimum required charge/discharge to meet constraints\n    # This is a simplified version of the MILP problem\n    \n    # For each hour, we try to minimize cost while maintaining feasibility\n    # We'll use a greedy strategy with backtracking for critical hours\n    \n    # First pass: calculate theoretical min/max SOC needed at end\n    # If we discharge too much early, we might not be able to charge enough later\n    # due to peak_limit_kw constraint\n    \n    # Let's implement a simple solver that tries different strategies\n    # Strategy 1: Discharge when price is high and charge when price is low\n    # But must respect peak_limit_kw and SOC constraints\n    \n    # We'll use a randomized search with local optimization\n    import random\n    \n    def check_feasibility(schedule_data, soc_start, soc_end):\n        \"\"\"Check if a schedule is feasible\"\"\"\n        current_soc = soc_start\n        \n        for t in range(24):\n            hour = t\n            \n            charge_kw = schedule_data[t][\"charge_kw\"]\n            discharge_kw = schedule",
+        "code": "```python\nimport math\nimport itertools\nimport collections\nimport statistics\nimport heapq\nimport re\nimport datetime\nimport json\nimport fractions\nimport sys\n\ndef solve(inputs: dict) -> dict:\n    # Parse load\n    load_text = inputs[\"load\"][\"text\"]\n    load_data = []\n    for line in load_text.strip().split('\\n'):\n        parts = line.split(',')\n        hour = int(parts[0])\n        kw = float(parts[1])\n        load_data.append((hour, kw))\n    \n    # Parse tariff\n    tariff_text = inputs[\"tariff\"][\"text\"]\n    tariff_data = []\n    for line in tariff_text.strip().split('\\n'):\n        parts = line.split(',')\n        hour = int(parts[0])\n        price = float(parts[1])\n        tariff_data.append((hour, price))\n    \n    # Build arrays\n    load_kw = [load_data[t][1] for t in range(24)]\n    price_per_kwh = [tariff_data[t][1] for t in range(24)]\n    \n    # Battery params\n    chem = inputs[\"battery\"][\"chemistry\"]\n    capacity_kwh = float(inputs[\"battery\"][\"capacity_kwh\"])\n    max_charge_kw = float(inputs[\"battery\"][\"max_charge_kw\"])\n    max_discharge_kw = float(inputs[\"battery\"][\"max_discharge_kw\"])\n    charge_efficiency = float(inputs[\"battery\"][\"charge_efficiency\"])\n    discharge_efficiency = float(inputs[\"battery\"][\"discharge_efficiency\"])\n    initial_soc_kwh = float(inputs[\"battery\"][\"initial_soc_kwh\"])\n    terminal_soc_min_kwh = float(inputs[\"battery\"][\"terminal_soc_min_kwh\"])\n    \n    # Policy params\n    horizon_hours = int(inputs[\"policy\"][\"horizon_hours\"])\n    peak_limit_kw = float(inputs[\"policy\"][\"peak_limit_kw\"])\n    soc_step_kwh = float(inputs[\"policy\"][\"soc_step_kwh\"])\n    optimality_tolerance_pct = float(inputs[\"policy\"][\"optimality_tolerance_pct\"])\n    \n    # Initialize state\n    soc = [initial_soc_kwh]\n    \n    # Check initial SOC validity\n    if not (0 <= initial_soc_kwh <= capacity_kwh):\n        raise ValueError(\"Initial SOC out of bounds\")\n    \n    # Check if initial SOC is on the grid\n    if abs(initial_soc_kwh - round(initial_soc_kwh / soc_step_kwh) * soc_step_kwh) > 1e-6:\n        raise ValueError(\"Initial SOC not on soc_step_kwh grid\")\n    \n    # Initialize schedule\n    schedule = []\n    total_cost = 0.0\n    \n    # Track peak grid load\n    max_grid_load = 0.0\n    \n    # Check feasibility of initial state against constraints\n    if abs(initial_soc_kwh - round(initial_soc_kwh / soc_step_kwh) * soc_step_kwh) > 1e-6:\n        raise ValueError(\"Initial SOC not on soc_step_kwh grid\")\n    \n    # Simple greedy approach with look-ahead for feasibility\n    # We need to ensure we can reach terminal_soc_min_kwh at the end\n    # and stay within peak_limit_kw\n    \n    # Calculate minimum required charge/discharge to meet constraints\n    # This is a simplified version of the MILP problem\n    \n    # For each hour, we try to minimize cost while maintaining feasibility\n    # We'll use a greedy strategy with backtracking for critical hours\n    \n    # First pass: calculate theoretical min/max SOC needed at end\n    # If we discharge too much early, we might not be able to charge enough later\n    # due to peak_limit_kw constraint\n    \n    # Let's implement a simple solver that tries different strategies\n    # Strategy 1: Discharge when price is high and charge when price is low\n    # But must respect peak_limit_kw and SOC constraints\n    \n    # We'll use a randomized search with local optimization\n    import random\n    \n    def check_feasibility(schedule_data, soc_start, soc_end):\n        \"\"\"Check if a schedule is feasible\"\"\"\n        current_soc = soc_start\n        \n        for t in range(24):\n            hour = t\n            \n            charge_kw = schedule_data[t][\"charge_kw\"]\n            discharge_kw = schedule",
+        "code_chars": 3666,
+        "execution": {
+          "verified": false,
+          "passed": 0,
+          "total": 11,
+          "pass_rate": 0.0,
+          "suites": {
+            "visible": {
+              "passed": 0,
+              "total": 3
+            },
+            "holdout": {
+              "passed": 0,
+              "total": 4
+            },
+            "adversarial": {
+              "passed": 0,
+              "total": 4
+            }
+          },
+          "failures": [
+            "visible-1 (visible): SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+          ],
+          "wall_ms": 306.183,
+          "worker": {
+            "pid": 2028,
+            "python": "3.12.16",
+            "peak_rss_bytes": 36683776,
+            "limits": {
+              "cpu_seconds": 10,
+              "fsize_bytes": 0,
+              "nofile": 256
+            },
+            "guards": [
+              "socket_disabled",
+              "file_write_disabled",
+              "stdout_captured"
+            ],
+            "sandbox_ok": true,
+            "wall_ms_parent": 306.183,
+            "returncode": 0
+          },
+          "first_failure": {
+            "case_id": "visible-1",
+            "suite": "visible",
+            "counterexamples": [
+              "visible-1 (visible): SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+            ]
+          },
+          "cases": [
+            {
+              "case_id": "visible-1",
+              "suite": "visible",
+              "passed": false,
+              "checks": [
+                {
+                  "name": "executes",
+                  "passed": false,
+                  "detail": "SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+                }
+              ],
+              "counterexamples": [
+                "visible-1 (visible): SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+              ]
+            },
+            {
+              "case_id": "visible-2",
+              "suite": "visible",
+              "passed": false,
+              "checks": [
+                {
+                  "name": "executes",
+                  "passed": false,
+                  "detail": "SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+                }
+              ],
+              "counterexamples": [
+                "visible-2 (visible): SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+              ]
+            },
+            {
+              "case_id": "visible-3",
+              "suite": "visible",
+              "passed": false,
+              "checks": [
+                {
+                  "name": "executes",
+                  "passed": false,
+                  "detail": "SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+                }
+              ],
+              "counterexamples": [
+                "visible-3 (visible): SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+              ]
+            },
+            {
+              "case_id": "holdout-1",
+              "suite": "holdout",
+              "passed": false,
+              "checks": [
+                {
+                  "name": "executes",
+                  "passed": false,
+                  "detail": "SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+                }
+              ],
+              "counterexamples": [
+                "holdout-1 (holdout): SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+              ]
+            },
+            {
+              "case_id": "holdout-2",
+              "suite": "holdout",
+              "passed": false,
+              "checks": [
+                {
+                  "name": "executes",
+                  "passed": false,
+                  "detail": "SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+                }
+              ],
+              "counterexamples": [
+                "holdout-2 (holdout): SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+              ]
+            },
+            {
+              "case_id": "holdout-3",
+              "suite": "holdout",
+              "passed": false,
+              "checks": [
+                {
+                  "name": "executes",
+                  "passed": false,
+                  "detail": "SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+                }
+              ],
+              "counterexamples": [
+                "holdout-3 (holdout): SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+              ]
+            },
+            {
+              "case_id": "holdout-4",
+              "suite": "holdout",
+              "passed": false,
+              "checks": [
+                {
+                  "name": "executes",
+                  "passed": false,
+                  "detail": "SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+                }
+              ],
+              "counterexamples": [
+                "holdout-4 (holdout): SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+              ]
+            },
+            {
+              "case_id": "adversarial-1",
+              "suite": "adversarial",
+              "passed": false,
+              "checks": [
+                {
+                  "name": "executes",
+                  "passed": false,
+                  "detail": "SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+                }
+              ],
+              "counterexamples": [
+                "adversarial-1 (adversarial): SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+              ]
+            },
+            {
+              "case_id": "adversarial-2",
+              "suite": "adversarial",
+              "passed": false,
+              "checks": [
+                {
+                  "name": "executes",
+                  "passed": false,
+                  "detail": "SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+                }
+              ],
+              "counterexamples": [
+                "adversarial-2 (adversarial): SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+              ]
+            },
+            {
+              "case_id": "adversarial-3",
+              "suite": "adversarial",
+              "passed": false,
+              "checks": [
+                {
+                  "name": "executes",
+                  "passed": false,
+                  "detail": "SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+                }
+              ],
+              "counterexamples": [
+                "adversarial-3 (adversarial): SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+              ]
+            },
+            {
+              "case_id": "adversarial-4",
+              "suite": "adversarial",
+              "passed": false,
+              "checks": [
+                {
+                  "name": "executes",
+                  "passed": false,
+                  "detail": "SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+                }
+              ],
+              "counterexamples": [
+                "adversarial-4 (adversarial): SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "best_attempt": 1,
+    "cases": [
+      {
+        "case_id": "visible-1",
+        "suite": "visible",
+        "passed": false,
+        "checks": [
+          {
+            "name": "executes",
+            "passed": false,
+            "detail": "SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+          }
+        ],
+        "counterexamples": [
+          "visible-1 (visible): SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+        ]
+      },
+      {
+        "case_id": "visible-2",
+        "suite": "visible",
+        "passed": false,
+        "checks": [
+          {
+            "name": "executes",
+            "passed": false,
+            "detail": "SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+          }
+        ],
+        "counterexamples": [
+          "visible-2 (visible): SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+        ]
+      },
+      {
+        "case_id": "visible-3",
+        "suite": "visible",
+        "passed": false,
+        "checks": [
+          {
+            "name": "executes",
+            "passed": false,
+            "detail": "SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+          }
+        ],
+        "counterexamples": [
+          "visible-3 (visible): SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+        ]
+      },
+      {
+        "case_id": "holdout-1",
+        "suite": "holdout",
+        "passed": false,
+        "checks": [
+          {
+            "name": "executes",
+            "passed": false,
+            "detail": "SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+          }
+        ],
+        "counterexamples": [
+          "holdout-1 (holdout): SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+        ]
+      },
+      {
+        "case_id": "holdout-2",
+        "suite": "holdout",
+        "passed": false,
+        "checks": [
+          {
+            "name": "executes",
+            "passed": false,
+            "detail": "SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+          }
+        ],
+        "counterexamples": [
+          "holdout-2 (holdout): SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+        ]
+      },
+      {
+        "case_id": "holdout-3",
+        "suite": "holdout",
+        "passed": false,
+        "checks": [
+          {
+            "name": "executes",
+            "passed": false,
+            "detail": "SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+          }
+        ],
+        "counterexamples": [
+          "holdout-3 (holdout): SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+        ]
+      },
+      {
+        "case_id": "holdout-4",
+        "suite": "holdout",
+        "passed": false,
+        "checks": [
+          {
+            "name": "executes",
+            "passed": false,
+            "detail": "SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+          }
+        ],
+        "counterexamples": [
+          "holdout-4 (holdout): SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+        ]
+      },
+      {
+        "case_id": "adversarial-1",
+        "suite": "adversarial",
+        "passed": false,
+        "checks": [
+          {
+            "name": "executes",
+            "passed": false,
+            "detail": "SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+          }
+        ],
+        "counterexamples": [
+          "adversarial-1 (adversarial): SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+        ]
+      },
+      {
+        "case_id": "adversarial-2",
+        "suite": "adversarial",
+        "passed": false,
+        "checks": [
+          {
+            "name": "executes",
+            "passed": false,
+            "detail": "SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+          }
+        ],
+        "counterexamples": [
+          "adversarial-2 (adversarial): SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+        ]
+      },
+      {
+        "case_id": "adversarial-3",
+        "suite": "adversarial",
+        "passed": false,
+        "checks": [
+          {
+            "name": "executes",
+            "passed": false,
+            "detail": "SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+          }
+        ],
+        "counterexamples": [
+          "adversarial-3 (adversarial): SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+        ]
+      },
+      {
+        "case_id": "adversarial-4",
+        "suite": "adversarial",
+        "passed": false,
+        "checks": [
+          {
+            "name": "executes",
+            "passed": false,
+            "detail": "SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+          }
+        ],
+        "counterexamples": [
+          "adversarial-4 (adversarial): SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+        ]
+      }
+    ],
+    "best_first_failure": {
+      "case_id": "visible-1",
+      "suite": "visible",
+      "counterexamples": [
+        "visible-1 (visible): SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+      ]
+    },
+    "best_code": "```python\nimport math\nimport itertools\nimport collections\nimport json\nimport statistics\nimport heapq\nimport re\nimport datetime\nimport fractions\n\ndef solve(inputs: dict) -> dict:\n    # Parse load\n    load_text = inputs[\"load\"][\"text\"]\n    load_data = []\n    for line in load_text.strip().split('\\n'):\n        parts = line.split(',')\n        hour = int(parts[0])\n        kw = float(parts[1])\n        load_data.append((hour, kw))\n    \n    # Parse tariff\n    tariff_text = inputs[\"tariff\"][\"text\"]\n    tariff_data = []\n    for line in tariff_text.strip().split('\\n'):\n        parts = line.split(',')\n        hour = int(parts[0])\n        price = float(parts[1])\n        tariff_data.append((hour, price))\n    \n    # Build arrays\n    load_kw = [load_data[t][1] for t in range(24)]\n    price_per_kwh = [tariff_data[t][1] for t in range(24)]\n    \n    # Battery params\n    chem = inputs[\"battery\"][\"chemistry\"]\n    capacity_kwh = float(inputs[\"battery\"][\"capacity_kwh\"])\n    max_charge_kw = float(inputs[\"battery\"][\"max_charge_kw\"])\n    max_discharge_kw = float(inputs[\"battery\"][\"max_discharge_kw\"])\n    charge_efficiency = float(inputs[\"battery\"][\"charge_efficiency\"])\n    discharge_efficiency = float(inputs[\"battery\"][\"discharge_efficiency\"])\n    initial_soc_kwh = float(inputs[\"battery\"][\"initial_soc_kwh\"])\n    terminal_soc_min_kwh = float(inputs[\"battery\"][\"terminal_soc_min_kwh\"])\n    \n    # Policy params\n    horizon_hours = int(inputs[\"policy\"][\"horizon_hours\"])\n    peak_limit_kw = float(inputs[\"policy\"][\"peak_limit_kw\"])\n    soc_step_kwh = float(inputs[\"policy\"][\"soc_step_kwh\"])\n    optimality_tolerance_pct = float(inputs[\"policy\"][\"optimality_tolerance_pct\"])\n    \n    # Initialize state\n    soc = [initial_soc_kwh]\n    \n    # Validate initial SOC is on grid and within bounds\n    if abs(initial_soc_kwh - round(initial_soc_kwh / soc_step_kwh) * soc_step_kwh) > 1e-6:\n        raise ValueError(\"Initial SOC not on soc_step_kwh grid\")\n    if not (0 <= initial_soc_kwh <= capacity_kwh):\n        raise ValueError(\"Initial SOC out of bounds\")\n    \n    # Check if terminal min is reachable\n    if terminal_soc_min_kwh > capacity_kwh:\n        raise ValueError(\"Terminal SOC min exceeds capacity\")\n    \n    # Simple heuristic search for feasible schedule with low cost\n    # We try to discharge when price is high and charge when price is low\n    # This is a greedy approach that might not find the global optimum but often works well\n    \n    best_cost = float('inf')\n    best_schedule = None\n    \n    # Try multiple random restarts with different strategies\n    for attempt in range(100):\n        # Create initial guess based on price profile\n        charge_kw = [0.0] * 24\n        discharge_kw = [0.0] * 24\n        \n        # Heuristic: discharge when price > average, charge when price < average\n        avg_price = sum(price_per_kwh) / 24\n        for t in range(24):\n            if price_per_kwh[t] > avg_price + 0.1:\n                discharge_kw[t] = min(max_discharge_kw, soc[t] * 0.5)\n            elif price_per_kwh[t] < avg_price - 0.1 and soc[t] < capacity_kwh - terminal_soc_min_kwh:\n                charge_kw[t] = min(max_charge_kw, (capacity_kwh - terminal_soc_min_kwh) * 0.3)\n        \n        # Ensure no simultaneous charge/discharge\n        for t in range(24):\n            if charge_kw[t] > 0 and discharge_kw[t] > 0:\n                charge_kw[t] = 0\n        \n        # Simulate\n        current_soc = initial_soc_kwh\n        feasible_attempt"
+  }
+}

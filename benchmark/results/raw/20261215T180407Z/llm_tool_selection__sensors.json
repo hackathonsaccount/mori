@@ -1,0 +1,169 @@
+{
+  "method": "llm_tool_selection",
+  "goal_id": "sensors",
+  "goal_title": "Statistically calibrated coupling diagnosis between two sensor channels",
+  "goal_short_title": "Sensor coupling diagnosis",
+  "goal_family": "Sensors",
+  "available": true,
+  "verified": false,
+  "visible_only_success": false,
+  "classification": null,
+  "certified": false,
+  "candidates_proposed": 3,
+  "valid_plans": 0,
+  "invalid_plans": 3,
+  "verified_plans": 0,
+  "tests_passed": 0,
+  "tests_total": 11,
+  "pass_rate": 0.0,
+  "suite_counts": {
+    "visible": 3,
+    "holdout": 4,
+    "adversarial": 4
+  },
+  "suites": {
+    "visible": {
+      "passed": 0,
+      "total": 3
+    },
+    "holdout": {
+      "passed": 0,
+      "total": 4
+    },
+    "adversarial": {
+      "passed": 0,
+      "total": 4
+    }
+  },
+  "search_ms": 60238.3,
+  "execution_ms": null,
+  "total_ms": 60238.3,
+  "states_expanded": null,
+  "llm_ms": 60238.3,
+  "llm_tokens": 7808,
+  "peak_rss_bytes": null,
+  "uses_latent": false,
+  "failures": [],
+  "notes": "No attempt produced a bindable type-correct plan.",
+  "details": {
+    "model": "qwen3.5:4b",
+    "num_ctx": 4096,
+    "attempts": [
+      {
+        "attempt": 1,
+        "strategy": "direct",
+        "generation": {
+          "ok": true,
+          "wall_ms": 20738.4,
+          "model": "qwen3.5:4b",
+          "error": null,
+          "eval_count": 40,
+          "prompt_eval_count": 2557,
+          "done_reason": "stop"
+        },
+        "raw_text": "{\"operators\": [\"sensor_log_parser\", \"sensor_resampler\", \"sensor_linear_detrend\", \"sensor_zscore\", \"cross_correlate_sensors\", \"circular_shift_coupling_test\"]}",
+        "parsed_operators": [
+          "sensor_log_parser",
+          "sensor_resampler",
+          "sensor_linear_detrend",
+          "sensor_zscore",
+          "cross_correlate_sensors",
+          "circular_shift_coupling_test"
+        ],
+        "binding": {
+          "ok": false,
+          "plan": null,
+          "error": "step 6 (circular_shift_coupling_test): required goal outputs cannot all be produced (artifacts: AlignedSensorLog, CorrelationScan, CouplingEvidence, DetrendedSensorLog, NormalizedSensorLog, RawCSV<SensorRow>, SensorLog)",
+          "sequence": [
+            "sensor_log_parser",
+            "sensor_resampler",
+            "sensor_linear_detrend",
+            "sensor_zscore",
+            "cross_correlate_sensors",
+            "circular_shift_coupling_test"
+          ],
+          "node_count": 0,
+          "notes": []
+        },
+        "bind_error": "step 6 (circular_shift_coupling_test): required goal outputs cannot all be produced (artifacts: AlignedSensorLog, CorrelationScan, CouplingEvidence, DetrendedSensorLog, NormalizedSensorLog, RawCSV<SensorRow>, SensorLog)"
+      },
+      {
+        "attempt": 2,
+        "strategy": "backward-planning",
+        "generation": {
+          "ok": true,
+          "wall_ms": 20087.2,
+          "model": "qwen3.5:4b",
+          "error": null,
+          "eval_count": 38,
+          "prompt_eval_count": 2582,
+          "done_reason": "stop"
+        },
+        "raw_text": "{\"operators\": [\"sensor_log_parser\", \"sensor_resampler\", \"sensor_linear_detrend\", \"sensor_zscore\", \"cross_correlate_sensors\", \"compose_coupling_report\"]}",
+        "parsed_operators": [
+          "sensor_log_parser",
+          "sensor_resampler",
+          "sensor_linear_detrend",
+          "sensor_zscore",
+          "cross_correlate_sensors",
+          "compose_coupling_report"
+        ],
+        "binding": {
+          "ok": false,
+          "plan": null,
+          "error": "step 6 (compose_coupling_report): input port 'evidence' needs CouplingEvidence; no unused artifact matches (available: AlignedSensorLog, CorrelationScan, DetrendedSensorLog, NormalizedSensorLog, RawCSV<SensorRow>, SensorLog)",
+          "sequence": [
+            "sensor_log_parser",
+            "sensor_resampler",
+            "sensor_linear_detrend",
+            "sensor_zscore",
+            "cross_correlate_sensors",
+            "compose_coupling_report"
+          ],
+          "node_count": 0,
+          "notes": []
+        },
+        "bind_error": "step 6 (compose_coupling_report): input port 'evidence' needs CouplingEvidence; no unused artifact matches (available: AlignedSensorLog, CorrelationScan, DetrendedSensorLog, NormalizedSensorLog, RawCSV<SensorRow>, SensorLog)"
+      },
+      {
+        "attempt": 3,
+        "strategy": "shortest-sequence-schema",
+        "generation": {
+          "ok": true,
+          "wall_ms": 19412.7,
+          "model": "qwen3.5:4b",
+          "error": null,
+          "eval_count": 40,
+          "prompt_eval_count": 2551,
+          "done_reason": "stop"
+        },
+        "raw_text": "{\"operators\": [\"sensor_log_parser\", \"sensor_resampler\", \"sensor_linear_detrend\", \"sensor_zscore\", \"cross_correlate_sensors\", \"circular_shift_coupling_test\"]}",
+        "parsed_operators": [
+          "sensor_log_parser",
+          "sensor_resampler",
+          "sensor_linear_detrend",
+          "sensor_zscore",
+          "cross_correlate_sensors",
+          "circular_shift_coupling_test"
+        ],
+        "binding": {
+          "ok": false,
+          "plan": null,
+          "error": "step 6 (circular_shift_coupling_test): required goal outputs cannot all be produced (artifacts: AlignedSensorLog, CorrelationScan, CouplingEvidence, DetrendedSensorLog, NormalizedSensorLog, RawCSV<SensorRow>, SensorLog)",
+          "sequence": [
+            "sensor_log_parser",
+            "sensor_resampler",
+            "sensor_linear_detrend",
+            "sensor_zscore",
+            "cross_correlate_sensors",
+            "circular_shift_coupling_test"
+          ],
+          "node_count": 0,
+          "notes": []
+        },
+        "bind_error": "step 6 (circular_shift_coupling_test): required goal outputs cannot all be produced (artifacts: AlignedSensorLog, CorrelationScan, CouplingEvidence, DetrendedSensorLog, NormalizedSensorLog, RawCSV<SensorRow>, SensorLog)"
+      }
+    ],
+    "bound_plans": []
+  }
+}

@@ -1,0 +1,649 @@
+{
+  "method": "coding_agent",
+  "goal_id": "features",
+  "goal_title": "Most informative feature panel under an acquisition budget",
+  "goal_short_title": "Feature panel under budget",
+  "goal_family": "Features",
+  "available": true,
+  "verified": false,
+  "visible_only_success": false,
+  "classification": null,
+  "certified": false,
+  "candidates_proposed": 2,
+  "valid_plans": 0,
+  "invalid_plans": 2,
+  "verified_plans": 0,
+  "tests_passed": 0,
+  "tests_total": 10,
+  "pass_rate": 0.0,
+  "suite_counts": {
+    "visible": 3,
+    "holdout": 4,
+    "adversarial": 3
+  },
+  "suites": {
+    "visible": {
+      "passed": 0,
+      "total": 3
+    },
+    "holdout": {
+      "passed": 0,
+      "total": 4
+    },
+    "adversarial": {
+      "passed": 0,
+      "total": 3
+    }
+  },
+  "search_ms": 132886.4,
+  "execution_ms": 252.12,
+  "total_ms": 133138.52,
+  "states_expanded": null,
+  "llm_ms": 132886.4,
+  "llm_tokens": 2554,
+  "peak_rss_bytes": 37797888,
+  "uses_latent": false,
+  "failures": [
+    "visible-1 (visible): SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+  ],
+  "notes": "Generated code ran in the restricted worker but did not pass validation.",
+  "details": {
+    "model": "qwen3.5:4b",
+    "num_ctx": 4096,
+    "attempts": [
+      {
+        "attempt": 1,
+        "generation": {
+          "ok": true,
+          "wall_ms": 65492.3,
+          "model": "qwen3.5:4b",
+          "error": null,
+          "eval_count": 900,
+          "prompt_eval_count": 363,
+          "done_reason": "length"
+        },
+        "raw_text": "```python\nimport json\nfrom typing import List, Dict, Any\n\ndef solve(inputs: dict) -> dict:\n    features_data = inputs[\"features\"]\n    budget_usd = inputs[\"policy\"][\"budget_usd\"]\n    max_single_feature_share_pct = inputs[\"policy\"][\"max_single_feature_share_pct\"]\n    \n    # Parse features from CSV text\n    feature_list = []\n    lines = features_data[\"text\"].strip().split('\\n')\n    header = lines[0].strip()  # \"feature,info_gain,cost_usd\"\n    \n    for line in lines[1:]:\n        if not line.strip():\n            continue\n        parts = line.strip().split(',')\n        name = parts[0]\n        info_gain = int(parts[1])\n        cost_usd = int(parts[2])\n        feature_list.append({\"id\": name, \"feature\": name, \"info_gain\": info_gain, \"cost_usd\": cost_usd})\n    \n    # 0/1 Knapsack using dynamic programming\n    # dp[w] = max gain achievable with exactly cost w\n    # We need to track which items were used to reconstruct the solution\n    \n    n_items = len(feature_list)\n    max_cost = budget_usd\n    \n    # dp[w] = (max_gain, list_of_indices_used)\n    # Initialize: dp[0] = (0, [])\n    dp = {0: (0, [])}\n    \n    # We iterate through items and update the dp table\n    # To avoid using the same item multiple times for one cost level in a single pass,\n    # we process items sequentially and update from high to low costs.\n    \n    # However, since we need to reconstruct the solution, we'll store the decision path.\n    # Let's use a simpler approach: dp[w] = max_gain for cost w, and parent[w] = (prev_cost, item_index)\n    \n    parent = {0: None}  # parent[w] = (previous_cost, item_index) that led to this state\n    max_gain_at_cost = {0: 0}  # max_gain achievable at exact cost w\n    \n    for i in range(n_items):\n        item = feature_list[i]\n        weight = item[\"cost_usd\"]\n        value = item[\"info_gain\"]\n        \n        # Iterate backwards to avoid reusing the same item\n        for w in range(max_cost, weight - 1, -1):\n            if w not in max_gain_at_cost:\n                continue\n            \n            # If we can't reach this cost yet, skip\n            if max_gain_at_cost[w] == 0 and w != 0:\n                continue\n                \n            prev_w = w - weight\n            if prev_w not in parent:\n                continue\n                \n            current_gain = max_gain_at_cost[prev_w] + value\n            new_parent = (prev_w, i)\n            \n            # If this path gives a better gain for the same cost, update\n            if current_gain > max_gain_at_cost[w]:\n                max_gain_at_cost[w] = current_gain\n                parent[w] = new_parent\n    \n    # Find the maximum gain within budget\n    best_gain = 0\n    best_cost = 0\n    best_path = []\n    \n    for w in range(budget_usd + 1):\n        if w in max_gain_at_cost and max_gain_at_cost[w] > best_gain:\n            best_gain = max_gain_at_cost[w]\n            best_cost = w\n            # Reconstruct path\n            current_path = []\n            curr_w = w\n            while curr_w is not None:\n                prev_w, idx = parent[curr_w]\n                current_path.append(feature_list[idx])\n                curr_w = prev_w\n            best_path = list(reversed(current_path))\n    \n    # Check policy constraint: max_single_feature_share_pct\n    # This is a percentage of the budget. We need to ensure no single feature's cost exceeds this share.\n    # However, the problem says \"max_single_feature_share_pct\" is an int (likely percentage).\n    # If it's 0%, then we can't pick any feature? Or does it mean relative to total selected cost?",
+        "code": "```python\nimport json\nfrom typing import List, Dict, Any\n\ndef solve(inputs: dict) -> dict:\n    features_data = inputs[\"features\"]\n    budget_usd = inputs[\"policy\"][\"budget_usd\"]\n    max_single_feature_share_pct = inputs[\"policy\"][\"max_single_feature_share_pct\"]\n    \n    # Parse features from CSV text\n    feature_list = []\n    lines = features_data[\"text\"].strip().split('\\n')\n    header = lines[0].strip()  # \"feature,info_gain,cost_usd\"\n    \n    for line in lines[1:]:\n        if not line.strip():\n            continue\n        parts = line.strip().split(',')\n        name = parts[0]\n        info_gain = int(parts[1])\n        cost_usd = int(parts[2])\n        feature_list.append({\"id\": name, \"feature\": name, \"info_gain\": info_gain, \"cost_usd\": cost_usd})\n    \n    # 0/1 Knapsack using dynamic programming\n    # dp[w] = max gain achievable with exactly cost w\n    # We need to track which items were used to reconstruct the solution\n    \n    n_items = len(feature_list)\n    max_cost = budget_usd\n    \n    # dp[w] = (max_gain, list_of_indices_used)\n    # Initialize: dp[0] = (0, [])\n    dp = {0: (0, [])}\n    \n    # We iterate through items and update the dp table\n    # To avoid using the same item multiple times for one cost level in a single pass,\n    # we process items sequentially and update from high to low costs.\n    \n    # However, since we need to reconstruct the solution, we'll store the decision path.\n    # Let's use a simpler approach: dp[w] = max_gain for cost w, and parent[w] = (prev_cost, item_index)\n    \n    parent = {0: None}  # parent[w] = (previous_cost, item_index) that led to this state\n    max_gain_at_cost = {0: 0}  # max_gain achievable at exact cost w\n    \n    for i in range(n_items):\n        item = feature_list[i]\n        weight = item[\"cost_usd\"]\n        value = item[\"info_gain\"]\n        \n        # Iterate backwards to avoid reusing the same item\n        for w in range(max_cost, weight - 1, -1):\n            if w not in max_gain_at_cost:\n                continue\n            \n            # If we can't reach this cost yet, skip\n            if max_gain_at_cost[w] == 0 and w != 0:\n                continue\n                \n            prev_w = w - weight\n            if prev_w not in parent:\n                continue\n                \n            current_gain = max_gain_at_cost[prev_w] + value\n            new_parent = (prev_w, i)\n            \n            # If this path gives a better gain for the same cost, update\n            if current_gain > max_gain_at_cost[w]:\n                max_gain_at_cost[w] = current_gain\n                parent[w] = new_parent\n    \n    # Find the maximum gain within budget\n    best_gain = 0\n    best_cost = 0\n    best_path = []\n    \n    for w in range(budget_usd + 1):\n        if w in max_gain_at_cost and max_gain_at_cost[w] > best_gain:\n            best_gain = max_gain_at_cost[w]\n            best_cost = w\n            # Reconstruct path\n            current_path = []\n            curr_w = w\n            while curr_w is not None:\n                prev_w, idx = parent[curr_w]\n                current_path.append(feature_list[idx])\n                curr_w = prev_w\n            best_path = list(reversed(current_path))\n    \n    # Check policy constraint: max_single_feature_share_pct\n    # This is a percentage of the budget. We need to ensure no single feature's cost exceeds this share.\n    # However, the problem says \"max_single_feature_share_pct\" is an int (likely percentage).\n    # If it's 0%, then we can't pick any feature? Or does it mean relative to total selected cost?",
+        "code_chars": 3550,
+        "execution": {
+          "verified": false,
+          "passed": 0,
+          "total": 10,
+          "pass_rate": 0.0,
+          "suites": {
+            "visible": {
+              "passed": 0,
+              "total": 3
+            },
+            "holdout": {
+              "passed": 0,
+              "total": 4
+            },
+            "adversarial": {
+              "passed": 0,
+              "total": 3
+            }
+          },
+          "failures": [
+            "visible-1 (visible): SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+          ],
+          "wall_ms": 252.125,
+          "worker": {
+            "pid": 2142,
+            "python": "3.12.16",
+            "peak_rss_bytes": 37797888,
+            "limits": {
+              "cpu_seconds": 10,
+              "fsize_bytes": 0,
+              "nofile": 256
+            },
+            "guards": [
+              "socket_disabled",
+              "file_write_disabled",
+              "stdout_captured"
+            ],
+            "sandbox_ok": true,
+            "wall_ms_parent": 252.125,
+            "returncode": 0
+          },
+          "first_failure": {
+            "case_id": "visible-1",
+            "suite": "visible",
+            "counterexamples": [
+              "visible-1 (visible): SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+            ]
+          },
+          "cases": [
+            {
+              "case_id": "visible-1",
+              "suite": "visible",
+              "passed": false,
+              "checks": [
+                {
+                  "name": "executes",
+                  "passed": false,
+                  "detail": "SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+                }
+              ],
+              "counterexamples": [
+                "visible-1 (visible): SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+              ]
+            },
+            {
+              "case_id": "visible-2",
+              "suite": "visible",
+              "passed": false,
+              "checks": [
+                {
+                  "name": "executes",
+                  "passed": false,
+                  "detail": "SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+                }
+              ],
+              "counterexamples": [
+                "visible-2 (visible): SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+              ]
+            },
+            {
+              "case_id": "visible-3",
+              "suite": "visible",
+              "passed": false,
+              "checks": [
+                {
+                  "name": "executes",
+                  "passed": false,
+                  "detail": "SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+                }
+              ],
+              "counterexamples": [
+                "visible-3 (visible): SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+              ]
+            },
+            {
+              "case_id": "holdout-1",
+              "suite": "holdout",
+              "passed": false,
+              "checks": [
+                {
+                  "name": "executes",
+                  "passed": false,
+                  "detail": "SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+                }
+              ],
+              "counterexamples": [
+                "holdout-1 (holdout): SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+              ]
+            },
+            {
+              "case_id": "holdout-2",
+              "suite": "holdout",
+              "passed": false,
+              "checks": [
+                {
+                  "name": "executes",
+                  "passed": false,
+                  "detail": "SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+                }
+              ],
+              "counterexamples": [
+                "holdout-2 (holdout): SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+              ]
+            },
+            {
+              "case_id": "holdout-3",
+              "suite": "holdout",
+              "passed": false,
+              "checks": [
+                {
+                  "name": "executes",
+                  "passed": false,
+                  "detail": "SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+                }
+              ],
+              "counterexamples": [
+                "holdout-3 (holdout): SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+              ]
+            },
+            {
+              "case_id": "holdout-4",
+              "suite": "holdout",
+              "passed": false,
+              "checks": [
+                {
+                  "name": "executes",
+                  "passed": false,
+                  "detail": "SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+                }
+              ],
+              "counterexamples": [
+                "holdout-4 (holdout): SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+              ]
+            },
+            {
+              "case_id": "adversarial-1",
+              "suite": "adversarial",
+              "passed": false,
+              "checks": [
+                {
+                  "name": "executes",
+                  "passed": false,
+                  "detail": "SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+                }
+              ],
+              "counterexamples": [
+                "adversarial-1 (adversarial): SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+              ]
+            },
+            {
+              "case_id": "adversarial-2",
+              "suite": "adversarial",
+              "passed": false,
+              "checks": [
+                {
+                  "name": "executes",
+                  "passed": false,
+                  "detail": "SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+                }
+              ],
+              "counterexamples": [
+                "adversarial-2 (adversarial): SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+              ]
+            },
+            {
+              "case_id": "adversarial-3",
+              "suite": "adversarial",
+              "passed": false,
+              "checks": [
+                {
+                  "name": "executes",
+                  "passed": false,
+                  "detail": "SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+                }
+              ],
+              "counterexamples": [
+                "adversarial-3 (adversarial): SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "attempt": 2,
+        "generation": {
+          "ok": true,
+          "wall_ms": 67394.1,
+          "model": "qwen3.5:4b",
+          "error": null,
+          "eval_count": 900,
+          "prompt_eval_count": 391,
+          "done_reason": "length"
+        },
+        "raw_text": "```python\nimport math\nfrom typing import List, Dict, Any\n\ndef solve(inputs: dict) -> dict:\n    features_data = inputs[\"features\"]\n    policy = inputs[\"policy\"]\n    \n    budget_usd = policy[\"budget_usd\"]\n    max_single_feature_share_pct = policy[\"max_single_feature_share_pct\"]\n    \n    # Parse features from CSV text\n    feature_rows = []\n    lines = features_data[\"text\"].strip().split('\\n')\n    if not lines:\n        return {\n            \"feature_set\": {\n                \"features\": [],\n                \"feature_names\": [],\n                \"total_gain\": 0,\n                \"total_cost_usd\": 0,\n                \"budget_usd\": budget_usd,\n                \"method\": \"exact_knapsack\"\n            },\n            \"certificate\": {\n                \"within_budget\": True,\n                \"budget_usd\": budget_usd,\n                \"total_cost_usd\": 0,\n                \"total_gain\": 0,\n                \"n_selected\": 0,\n                \"checks\": [\"no_features_provided\"],\n                \"limitations\": [\"empty_feature_set\"]\n            }\n        }\n    \n    header = lines[0].strip().split(',')\n    # Expected header: feature,info_gain,cost_usd\n    if len(header) != 3:\n        raise ValueError(f\"Expected 3 columns in header, got {len(header)}\")\n    \n    for line in lines[1:]:\n        parts = line.strip().split(',')\n        if len(parts) != 3:\n            continue # Skip malformed rows\n        name, gain_str, cost_str = parts\n        try:\n            gain = int(gain_str)\n            cost = int(cost_str)\n        except ValueError:\n            continue # Skip non-integer values\n        feature_rows.append((name, gain, cost))\n    \n    if not feature_rows:\n        return {\n            \"feature_set\": {\n                \"features\": [],\n                \"feature_names\": [],\n                \"total_gain\": 0,\n                \"total_cost_usd\": 0,\n                \"budget_usd\": budget_usd,\n                \"method\": \"exact_knapsack\"\n            },\n            \"certificate\": {\n                \"within_budget\": True,\n                \"budget_usd\": budget_usd,\n                \"total_cost_usd\": 0,\n                \"total_gain\": 0,\n                \"n_selected\": 0,\n                \"checks\": [\"no_valid_features\"],\n                \"limitations\": [\"empty_feature_set\"]\n            }\n        }\n    \n    # Exact 0/1 Knapsack using dynamic programming\n    # dp[w] = max gain achievable with cost exactly w\n    # We need to track which items were used to reconstruct the solution\n    \n    n_items = len(feature_rows)\n    max_cost = budget_usd\n    \n    # Initialize DP table: dp[cost] = (max_gain, set_of_indices_used)\n    # Using a dictionary for sparse representation might be better than array if costs are large\n    # But since we need exact reconstruction, let's use an array approach with careful memory management\n    # Actually, for very large budgets, this could be memory intensive. Let's use a dictionary approach.\n    \n    # dp[cost] = max_gain achievable with exactly that cost\n    # We'll also track the path\n    \n    # Since we need exact reconstruction, we'll use a different approach:\n    # dp[i][w] = max gain using first i items with capacity w\n    # But this is O(n * budget) which might be too large. Let's optimize.\n    \n    # Alternative: Use a dictionary where key is cost and value is (max_gain, list of indices)\n    # This is O(n * budget) in worst case but uses less memory for sparse cases\n    \n    # Actually, let's use the standard DP with a set of reachable states\n    # dp[w] = max gain for capacity w\n    # We'll iterate through items and update the dp table\n    \n    # Initialize: dp[0] = 0, all others = -infinity (or None)\n    #",
+        "code": "```python\nimport math\nfrom typing import List, Dict, Any\n\ndef solve(inputs: dict) -> dict:\n    features_data = inputs[\"features\"]\n    policy = inputs[\"policy\"]\n    \n    budget_usd = policy[\"budget_usd\"]\n    max_single_feature_share_pct = policy[\"max_single_feature_share_pct\"]\n    \n    # Parse features from CSV text\n    feature_rows = []\n    lines = features_data[\"text\"].strip().split('\\n')\n    if not lines:\n        return {\n            \"feature_set\": {\n                \"features\": [],\n                \"feature_names\": [],\n                \"total_gain\": 0,\n                \"total_cost_usd\": 0,\n                \"budget_usd\": budget_usd,\n                \"method\": \"exact_knapsack\"\n            },\n            \"certificate\": {\n                \"within_budget\": True,\n                \"budget_usd\": budget_usd,\n                \"total_cost_usd\": 0,\n                \"total_gain\": 0,\n                \"n_selected\": 0,\n                \"checks\": [\"no_features_provided\"],\n                \"limitations\": [\"empty_feature_set\"]\n            }\n        }\n    \n    header = lines[0].strip().split(',')\n    # Expected header: feature,info_gain,cost_usd\n    if len(header) != 3:\n        raise ValueError(f\"Expected 3 columns in header, got {len(header)}\")\n    \n    for line in lines[1:]:\n        parts = line.strip().split(',')\n        if len(parts) != 3:\n            continue # Skip malformed rows\n        name, gain_str, cost_str = parts\n        try:\n            gain = int(gain_str)\n            cost = int(cost_str)\n        except ValueError:\n            continue # Skip non-integer values\n        feature_rows.append((name, gain, cost))\n    \n    if not feature_rows:\n        return {\n            \"feature_set\": {\n                \"features\": [],\n                \"feature_names\": [],\n                \"total_gain\": 0,\n                \"total_cost_usd\": 0,\n                \"budget_usd\": budget_usd,\n                \"method\": \"exact_knapsack\"\n            },\n            \"certificate\": {\n                \"within_budget\": True,\n                \"budget_usd\": budget_usd,\n                \"total_cost_usd\": 0,\n                \"total_gain\": 0,\n                \"n_selected\": 0,\n                \"checks\": [\"no_valid_features\"],\n                \"limitations\": [\"empty_feature_set\"]\n            }\n        }\n    \n    # Exact 0/1 Knapsack using dynamic programming\n    # dp[w] = max gain achievable with cost exactly w\n    # We need to track which items were used to reconstruct the solution\n    \n    n_items = len(feature_rows)\n    max_cost = budget_usd\n    \n    # Initialize DP table: dp[cost] = (max_gain, set_of_indices_used)\n    # Using a dictionary for sparse representation might be better than array if costs are large\n    # But since we need exact reconstruction, let's use an array approach with careful memory management\n    # Actually, for very large budgets, this could be memory intensive. Let's use a dictionary approach.\n    \n    # dp[cost] = max_gain achievable with exactly that cost\n    # We'll also track the path\n    \n    # Since we need exact reconstruction, we'll use a different approach:\n    # dp[i][w] = max gain using first i items with capacity w\n    # But this is O(n * budget) which might be too large. Let's optimize.\n    \n    # Alternative: Use a dictionary where key is cost and value is (max_gain, list of indices)\n    # This is O(n * budget) in worst case but uses less memory for sparse cases\n    \n    # Actually, let's use the standard DP with a set of reachable states\n    # dp[w] = max gain for capacity w\n    # We'll iterate through items and update the dp table\n    \n    # Initialize: dp[0] = 0, all others = -infinity (or None)\n    #",
+        "code_chars": 3641,
+        "execution": {
+          "verified": false,
+          "passed": 0,
+          "total": 10,
+          "pass_rate": 0.0,
+          "suites": {
+            "visible": {
+              "passed": 0,
+              "total": 3
+            },
+            "holdout": {
+              "passed": 0,
+              "total": 4
+            },
+            "adversarial": {
+              "passed": 0,
+              "total": 3
+            }
+          },
+          "failures": [
+            "visible-1 (visible): SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+          ],
+          "wall_ms": 282.821,
+          "worker": {
+            "pid": 2179,
+            "python": "3.12.16",
+            "peak_rss_bytes": 37896192,
+            "limits": {
+              "cpu_seconds": 10,
+              "fsize_bytes": 0,
+              "nofile": 256
+            },
+            "guards": [
+              "socket_disabled",
+              "file_write_disabled",
+              "stdout_captured"
+            ],
+            "sandbox_ok": true,
+            "wall_ms_parent": 282.821,
+            "returncode": 0
+          },
+          "first_failure": {
+            "case_id": "visible-1",
+            "suite": "visible",
+            "counterexamples": [
+              "visible-1 (visible): SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+            ]
+          },
+          "cases": [
+            {
+              "case_id": "visible-1",
+              "suite": "visible",
+              "passed": false,
+              "checks": [
+                {
+                  "name": "executes",
+                  "passed": false,
+                  "detail": "SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+                }
+              ],
+              "counterexamples": [
+                "visible-1 (visible): SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+              ]
+            },
+            {
+              "case_id": "visible-2",
+              "suite": "visible",
+              "passed": false,
+              "checks": [
+                {
+                  "name": "executes",
+                  "passed": false,
+                  "detail": "SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+                }
+              ],
+              "counterexamples": [
+                "visible-2 (visible): SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+              ]
+            },
+            {
+              "case_id": "visible-3",
+              "suite": "visible",
+              "passed": false,
+              "checks": [
+                {
+                  "name": "executes",
+                  "passed": false,
+                  "detail": "SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+                }
+              ],
+              "counterexamples": [
+                "visible-3 (visible): SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+              ]
+            },
+            {
+              "case_id": "holdout-1",
+              "suite": "holdout",
+              "passed": false,
+              "checks": [
+                {
+                  "name": "executes",
+                  "passed": false,
+                  "detail": "SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+                }
+              ],
+              "counterexamples": [
+                "holdout-1 (holdout): SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+              ]
+            },
+            {
+              "case_id": "holdout-2",
+              "suite": "holdout",
+              "passed": false,
+              "checks": [
+                {
+                  "name": "executes",
+                  "passed": false,
+                  "detail": "SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+                }
+              ],
+              "counterexamples": [
+                "holdout-2 (holdout): SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+              ]
+            },
+            {
+              "case_id": "holdout-3",
+              "suite": "holdout",
+              "passed": false,
+              "checks": [
+                {
+                  "name": "executes",
+                  "passed": false,
+                  "detail": "SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+                }
+              ],
+              "counterexamples": [
+                "holdout-3 (holdout): SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+              ]
+            },
+            {
+              "case_id": "holdout-4",
+              "suite": "holdout",
+              "passed": false,
+              "checks": [
+                {
+                  "name": "executes",
+                  "passed": false,
+                  "detail": "SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+                }
+              ],
+              "counterexamples": [
+                "holdout-4 (holdout): SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+              ]
+            },
+            {
+              "case_id": "adversarial-1",
+              "suite": "adversarial",
+              "passed": false,
+              "checks": [
+                {
+                  "name": "executes",
+                  "passed": false,
+                  "detail": "SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+                }
+              ],
+              "counterexamples": [
+                "adversarial-1 (adversarial): SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+              ]
+            },
+            {
+              "case_id": "adversarial-2",
+              "suite": "adversarial",
+              "passed": false,
+              "checks": [
+                {
+                  "name": "executes",
+                  "passed": false,
+                  "detail": "SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+                }
+              ],
+              "counterexamples": [
+                "adversarial-2 (adversarial): SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+              ]
+            },
+            {
+              "case_id": "adversarial-3",
+              "suite": "adversarial",
+              "passed": false,
+              "checks": [
+                {
+                  "name": "executes",
+                  "passed": false,
+                  "detail": "SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+                }
+              ],
+              "counterexamples": [
+                "adversarial-3 (adversarial): SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "best_attempt": 1,
+    "cases": [
+      {
+        "case_id": "visible-1",
+        "suite": "visible",
+        "passed": false,
+        "checks": [
+          {
+            "name": "executes",
+            "passed": false,
+            "detail": "SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+          }
+        ],
+        "counterexamples": [
+          "visible-1 (visible): SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+        ]
+      },
+      {
+        "case_id": "visible-2",
+        "suite": "visible",
+        "passed": false,
+        "checks": [
+          {
+            "name": "executes",
+            "passed": false,
+            "detail": "SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+          }
+        ],
+        "counterexamples": [
+          "visible-2 (visible): SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+        ]
+      },
+      {
+        "case_id": "visible-3",
+        "suite": "visible",
+        "passed": false,
+        "checks": [
+          {
+            "name": "executes",
+            "passed": false,
+            "detail": "SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+          }
+        ],
+        "counterexamples": [
+          "visible-3 (visible): SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+        ]
+      },
+      {
+        "case_id": "holdout-1",
+        "suite": "holdout",
+        "passed": false,
+        "checks": [
+          {
+            "name": "executes",
+            "passed": false,
+            "detail": "SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+          }
+        ],
+        "counterexamples": [
+          "holdout-1 (holdout): SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+        ]
+      },
+      {
+        "case_id": "holdout-2",
+        "suite": "holdout",
+        "passed": false,
+        "checks": [
+          {
+            "name": "executes",
+            "passed": false,
+            "detail": "SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+          }
+        ],
+        "counterexamples": [
+          "holdout-2 (holdout): SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+        ]
+      },
+      {
+        "case_id": "holdout-3",
+        "suite": "holdout",
+        "passed": false,
+        "checks": [
+          {
+            "name": "executes",
+            "passed": false,
+            "detail": "SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+          }
+        ],
+        "counterexamples": [
+          "holdout-3 (holdout): SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+        ]
+      },
+      {
+        "case_id": "holdout-4",
+        "suite": "holdout",
+        "passed": false,
+        "checks": [
+          {
+            "name": "executes",
+            "passed": false,
+            "detail": "SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+          }
+        ],
+        "counterexamples": [
+          "holdout-4 (holdout): SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+        ]
+      },
+      {
+        "case_id": "adversarial-1",
+        "suite": "adversarial",
+        "passed": false,
+        "checks": [
+          {
+            "name": "executes",
+            "passed": false,
+            "detail": "SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+          }
+        ],
+        "counterexamples": [
+          "adversarial-1 (adversarial): SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+        ]
+      },
+      {
+        "case_id": "adversarial-2",
+        "suite": "adversarial",
+        "passed": false,
+        "checks": [
+          {
+            "name": "executes",
+            "passed": false,
+            "detail": "SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+          }
+        ],
+        "counterexamples": [
+          "adversarial-2 (adversarial): SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+        ]
+      },
+      {
+        "case_id": "adversarial-3",
+        "suite": "adversarial",
+        "passed": false,
+        "checks": [
+          {
+            "name": "executes",
+            "passed": false,
+            "detail": "SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+          }
+        ],
+        "counterexamples": [
+          "adversarial-3 (adversarial): SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+        ]
+      }
+    ],
+    "best_first_failure": {
+      "case_id": "visible-1",
+      "suite": "visible",
+      "counterexamples": [
+        "visible-1 (visible): SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+      ]
+    },
+    "best_code": "```python\nimport json\nfrom typing import List, Dict, Any\n\ndef solve(inputs: dict) -> dict:\n    features_data = inputs[\"features\"]\n    budget_usd = inputs[\"policy\"][\"budget_usd\"]\n    max_single_feature_share_pct = inputs[\"policy\"][\"max_single_feature_share_pct\"]\n    \n    # Parse features from CSV text\n    feature_list = []\n    lines = features_data[\"text\"].strip().split('\\n')\n    header = lines[0].strip()  # \"feature,info_gain,cost_usd\"\n    \n    for line in lines[1:]:\n        if not line.strip():\n            continue\n        parts = line.strip().split(',')\n        name = parts[0]\n        info_gain = int(parts[1])\n        cost_usd = int(parts[2])\n        feature_list.append({\"id\": name, \"feature\": name, \"info_gain\": info_gain, \"cost_usd\": cost_usd})\n    \n    # 0/1 Knapsack using dynamic programming\n    # dp[w] = max gain achievable with exactly cost w\n    # We need to track which items were used to reconstruct the solution\n    \n    n_items = len(feature_list)\n    max_cost = budget_usd\n    \n    # dp[w] = (max_gain, list_of_indices_used)\n    # Initialize: dp[0] = (0, [])\n    dp = {0: (0, [])}\n    \n    # We iterate through items and update the dp table\n    # To avoid using the same item multiple times for one cost level in a single pass,\n    # we process items sequentially and update from high to low costs.\n    \n    # However, since we need to reconstruct the solution, we'll store the decision path.\n    # Let's use a simpler approach: dp[w] = max_gain for cost w, and parent[w] = (prev_cost, item_index)\n    \n    parent = {0: None}  # parent[w] = (previous_cost, item_index) that led to this state\n    max_gain_at_cost = {0: 0}  # max_gain achievable at exact cost w\n    \n    for i in range(n_items):\n        item = feature_list[i]\n        weight = item[\"cost_usd\"]\n        value = item[\"info_gain\"]\n        \n        # Iterate backwards to avoid reusing the same item\n        for w in range(max_cost, weight - 1, -1):\n            if w not in max_gain_at_cost:\n                continue\n            \n            # If we can't reach this cost yet, skip\n            if max_gain_at_cost[w] == 0 and w != 0:\n                continue\n                \n            prev_w = w - weight\n            if prev_w not in parent:\n                continue\n                \n            current_gain = max_gain_at_cost[prev_w] + value\n            new_parent = (prev_w, i)\n            \n            # If this path gives a better gain for the same cost, update\n            if current_gain > max_gain_at_cost[w]:\n                max_gain_at_cost[w] = current_gain\n                parent[w] = new_parent\n    \n    # Find the maximum gain within budget\n    best_gain = 0\n    best_cost = 0\n    best_path = []\n    \n    for w in range(budget_usd + 1):\n        if w in max_gain_at_cost and max_gain_at_cost[w] > best_gain:\n            best_gain = max_gain_at_cost[w]\n            best_cost = w\n            # Reconstruct path\n            current_path = []\n            curr_w = w\n            while curr_w is not None:\n                prev_w, idx = parent[curr_w]\n                current_path.append(feature_list[idx])\n                curr_w = prev_w\n            best_path = list(reversed(current_path))\n    \n    # Check policy constraint: max_single_feature_share_pct\n    # This is a percentage of the budget. We need to ensure no single feature's cost exceeds this share.\n    # However, the problem says \"max_single_feature_share_pct\" is an int (likely percentage).\n    # If it's 0%, then we can't pick any feature? Or does it mean relative to total selected cost?"
+  }
+}

@@ -1,0 +1,694 @@
+{
+  "method": "coding_agent",
+  "goal_id": "sensors",
+  "goal_title": "Statistically calibrated coupling diagnosis between two sensor channels",
+  "goal_short_title": "Sensor coupling diagnosis",
+  "goal_family": "Sensors",
+  "available": true,
+  "verified": false,
+  "visible_only_success": false,
+  "classification": null,
+  "certified": false,
+  "candidates_proposed": 2,
+  "valid_plans": 0,
+  "invalid_plans": 2,
+  "verified_plans": 0,
+  "tests_passed": 0,
+  "tests_total": 11,
+  "pass_rate": 0.0,
+  "suite_counts": {
+    "visible": 3,
+    "holdout": 4,
+    "adversarial": 4
+  },
+  "suites": {
+    "visible": {
+      "passed": 0,
+      "total": 3
+    },
+    "holdout": {
+      "passed": 0,
+      "total": 4
+    },
+    "adversarial": {
+      "passed": 0,
+      "total": 4
+    }
+  },
+  "search_ms": 138035.2,
+  "execution_ms": 149.98,
+  "total_ms": 138185.18,
+  "states_expanded": null,
+  "llm_ms": 138035.2,
+  "llm_tokens": 3002,
+  "peak_rss_bytes": 37912576,
+  "uses_latent": false,
+  "failures": [
+    "visible-1 (visible): SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+  ],
+  "notes": "Generated code ran in the restricted worker but did not pass validation.",
+  "details": {
+    "model": "qwen3.5:4b",
+    "num_ctx": 4096,
+    "attempts": [
+      {
+        "attempt": 1,
+        "generation": {
+          "ok": true,
+          "wall_ms": 69091.1,
+          "model": "qwen3.5:4b",
+          "error": null,
+          "eval_count": 900,
+          "prompt_eval_count": 587,
+          "done_reason": "length"
+        },
+        "raw_text": "```python\nimport math\nimport itertools\nimport collections\nimport statistics\nimport random\nimport json\n\ndef solve(inputs: dict) -> dict:\n    raw_text = inputs[\"raw\"][\"text\"]\n    lines = raw_text.strip().split('\\n')\n    if not lines:\n        return {\"report\": {\"decision\": \"not_coupled\", \"is_coupled\": False, \"lag_samples\": None, \"lag_seconds\": None, \"signed_lag\": None, \"observed_corr\": 0.0, \"max_abs_corr\": 0.0, \"p_value\": 1.0, \"alpha\": 0.004, \"min_effect\": 0.2, \"confidence\": 0.0, \"method\": \"calibrated_lagged_coupling\", \"evidence\": {\"null_q95\": 0.0, \"null_mean\": 0.0, \"permutations\": 249}, \"limitations\": [\"Insufficient data\"]}}\n    \n    header = lines[0].split(',')\n    col_idx_a = header.index('sensor_a')\n    col_idx_b = header.index('sensor_b')\n    \n    # Parse rows\n    data = []\n    for line in lines[1:]:\n        if not line.strip():\n            continue\n        parts = line.split(',')\n        timestamp = float(parts[0])\n        val_a = float(parts[col_idx_a])\n        val_b = float(parts[col_idx_b])\n        data.append((timestamp, val_a, val_b))\n    \n    if len(data) < 2:\n        return {\"report\": {\"decision\": \"not_coupled\", \"is_coupled\": False, \"lag_samples\": None, \"lag_seconds\": None, \"signed_lag\": None, \"observed_corr\": 0.0, \"max_abs_corr\": 0.0, \"p_value\": 1.0, \"alpha\": 0.004, \"min_effect\": 0.2, \"confidence\": 0.0, \"method\": \"calibrated_lagged_coupling\", \"evidence\": {\"null_q95\": 0.0, \"null_mean\": 0.0, \"permutations\": 249}, \"limitations\": [\"Insufficient data\"]}}\n    \n    # Sort by timestamp\n    data.sort(key=lambda x: x[0])\n    \n    timestamps = [x[0] for x in data]\n    vals_a = [x[1] for x in data]\n    vals_b = [x[2] for x in data]\n    \n    t_min = timestamps[0]\n    t_max = timestamps[-1]\n    dt = 1.0\n    \n    # Interpolate onto regular grid from first to last timestamp\n    # If consecutive samples are more than 8.0 s apart, linearly bridge the gap instead of extrapolating\n    # We need to determine the start and end points for interpolation. \n    # The spec says \"from the first to the last timestamp\". \n    # However, if gaps > 8s exist, we bridge them. This implies we might not cover the full range if there's a huge gap?\n    # Actually, \"bridge the gap\" means we fill in the missing data between the two points of the gap.\n    # So the interpolation range is still t_min to t_max.\n    \n    n_points = int(math.ceil((t_max - t_min) / dt)) + 1\n    if n_points < 2:\n        n_points = 2\n    \n    grid_times = [t_min + i * dt for i in range(n_points)]\n    \n    # Interpolation function\n    def linear_interp(vals, times, t):\n        # Find indices\n        idx_start = -1\n        idx_end = -1\n        for i in range(len(times)):\n            if times[i] <= t:\n                idx_start = i\n            else:\n                break\n        if idx_start < 0:\n            idx_start = len(times) - 1\n        if idx_end < 0:\n            idx_end = len(times) - 1\n        \n        # Find the actual range where t is between times[idx_start] and times[idx",
+        "code": "```python\nimport math\nimport itertools\nimport collections\nimport statistics\nimport random\nimport json\n\ndef solve(inputs: dict) -> dict:\n    raw_text = inputs[\"raw\"][\"text\"]\n    lines = raw_text.strip().split('\\n')\n    if not lines:\n        return {\"report\": {\"decision\": \"not_coupled\", \"is_coupled\": False, \"lag_samples\": None, \"lag_seconds\": None, \"signed_lag\": None, \"observed_corr\": 0.0, \"max_abs_corr\": 0.0, \"p_value\": 1.0, \"alpha\": 0.004, \"min_effect\": 0.2, \"confidence\": 0.0, \"method\": \"calibrated_lagged_coupling\", \"evidence\": {\"null_q95\": 0.0, \"null_mean\": 0.0, \"permutations\": 249}, \"limitations\": [\"Insufficient data\"]}}\n    \n    header = lines[0].split(',')\n    col_idx_a = header.index('sensor_a')\n    col_idx_b = header.index('sensor_b')\n    \n    # Parse rows\n    data = []\n    for line in lines[1:]:\n        if not line.strip():\n            continue\n        parts = line.split(',')\n        timestamp = float(parts[0])\n        val_a = float(parts[col_idx_a])\n        val_b = float(parts[col_idx_b])\n        data.append((timestamp, val_a, val_b))\n    \n    if len(data) < 2:\n        return {\"report\": {\"decision\": \"not_coupled\", \"is_coupled\": False, \"lag_samples\": None, \"lag_seconds\": None, \"signed_lag\": None, \"observed_corr\": 0.0, \"max_abs_corr\": 0.0, \"p_value\": 1.0, \"alpha\": 0.004, \"min_effect\": 0.2, \"confidence\": 0.0, \"method\": \"calibrated_lagged_coupling\", \"evidence\": {\"null_q95\": 0.0, \"null_mean\": 0.0, \"permutations\": 249}, \"limitations\": [\"Insufficient data\"]}}\n    \n    # Sort by timestamp\n    data.sort(key=lambda x: x[0])\n    \n    timestamps = [x[0] for x in data]\n    vals_a = [x[1] for x in data]\n    vals_b = [x[2] for x in data]\n    \n    t_min = timestamps[0]\n    t_max = timestamps[-1]\n    dt = 1.0\n    \n    # Interpolate onto regular grid from first to last timestamp\n    # If consecutive samples are more than 8.0 s apart, linearly bridge the gap instead of extrapolating\n    # We need to determine the start and end points for interpolation. \n    # The spec says \"from the first to the last timestamp\". \n    # However, if gaps > 8s exist, we bridge them. This implies we might not cover the full range if there's a huge gap?\n    # Actually, \"bridge the gap\" means we fill in the missing data between the two points of the gap.\n    # So the interpolation range is still t_min to t_max.\n    \n    n_points = int(math.ceil((t_max - t_min) / dt)) + 1\n    if n_points < 2:\n        n_points = 2\n    \n    grid_times = [t_min + i * dt for i in range(n_points)]\n    \n    # Interpolation function\n    def linear_interp(vals, times, t):\n        # Find indices\n        idx_start = -1\n        idx_end = -1\n        for i in range(len(times)):\n            if times[i] <= t:\n                idx_start = i\n            else:\n                break\n        if idx_start < 0:\n            idx_start = len(times) - 1\n        if idx_end < 0:\n            idx_end = len(times) - 1\n        \n        # Find the actual range where t is between times[idx_start] and times[idx",
+        "code_chars": 2978,
+        "execution": {
+          "verified": false,
+          "passed": 0,
+          "total": 11,
+          "pass_rate": 0.0,
+          "suites": {
+            "visible": {
+              "passed": 0,
+              "total": 3
+            },
+            "holdout": {
+              "passed": 0,
+              "total": 4
+            },
+            "adversarial": {
+              "passed": 0,
+              "total": 4
+            }
+          },
+          "failures": [
+            "visible-1 (visible): SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+          ],
+          "wall_ms": 149.982,
+          "worker": {
+            "pid": 2382,
+            "python": "3.12.16",
+            "peak_rss_bytes": 37912576,
+            "limits": {
+              "cpu_seconds": 10,
+              "fsize_bytes": 0,
+              "nofile": 256
+            },
+            "guards": [
+              "socket_disabled",
+              "file_write_disabled",
+              "stdout_captured"
+            ],
+            "sandbox_ok": true,
+            "wall_ms_parent": 149.982,
+            "returncode": 0
+          },
+          "first_failure": {
+            "case_id": "visible-1",
+            "suite": "visible",
+            "counterexamples": [
+              "visible-1 (visible): SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+            ]
+          },
+          "cases": [
+            {
+              "case_id": "visible-1",
+              "suite": "visible",
+              "passed": false,
+              "checks": [
+                {
+                  "name": "executes",
+                  "passed": false,
+                  "detail": "SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+                }
+              ],
+              "counterexamples": [
+                "visible-1 (visible): SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+              ]
+            },
+            {
+              "case_id": "visible-2",
+              "suite": "visible",
+              "passed": false,
+              "checks": [
+                {
+                  "name": "executes",
+                  "passed": false,
+                  "detail": "SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+                }
+              ],
+              "counterexamples": [
+                "visible-2 (visible): SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+              ]
+            },
+            {
+              "case_id": "visible-3",
+              "suite": "visible",
+              "passed": false,
+              "checks": [
+                {
+                  "name": "executes",
+                  "passed": false,
+                  "detail": "SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+                }
+              ],
+              "counterexamples": [
+                "visible-3 (visible): SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+              ]
+            },
+            {
+              "case_id": "holdout-1",
+              "suite": "holdout",
+              "passed": false,
+              "checks": [
+                {
+                  "name": "executes",
+                  "passed": false,
+                  "detail": "SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+                }
+              ],
+              "counterexamples": [
+                "holdout-1 (holdout): SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+              ]
+            },
+            {
+              "case_id": "holdout-2",
+              "suite": "holdout",
+              "passed": false,
+              "checks": [
+                {
+                  "name": "executes",
+                  "passed": false,
+                  "detail": "SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+                }
+              ],
+              "counterexamples": [
+                "holdout-2 (holdout): SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+              ]
+            },
+            {
+              "case_id": "holdout-3",
+              "suite": "holdout",
+              "passed": false,
+              "checks": [
+                {
+                  "name": "executes",
+                  "passed": false,
+                  "detail": "SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+                }
+              ],
+              "counterexamples": [
+                "holdout-3 (holdout): SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+              ]
+            },
+            {
+              "case_id": "holdout-4",
+              "suite": "holdout",
+              "passed": false,
+              "checks": [
+                {
+                  "name": "executes",
+                  "passed": false,
+                  "detail": "SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+                }
+              ],
+              "counterexamples": [
+                "holdout-4 (holdout): SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+              ]
+            },
+            {
+              "case_id": "adversarial-1",
+              "suite": "adversarial",
+              "passed": false,
+              "checks": [
+                {
+                  "name": "executes",
+                  "passed": false,
+                  "detail": "SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+                }
+              ],
+              "counterexamples": [
+                "adversarial-1 (adversarial): SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+              ]
+            },
+            {
+              "case_id": "adversarial-2",
+              "suite": "adversarial",
+              "passed": false,
+              "checks": [
+                {
+                  "name": "executes",
+                  "passed": false,
+                  "detail": "SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+                }
+              ],
+              "counterexamples": [
+                "adversarial-2 (adversarial): SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+              ]
+            },
+            {
+              "case_id": "adversarial-3",
+              "suite": "adversarial",
+              "passed": false,
+              "checks": [
+                {
+                  "name": "executes",
+                  "passed": false,
+                  "detail": "SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+                }
+              ],
+              "counterexamples": [
+                "adversarial-3 (adversarial): SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+              ]
+            },
+            {
+              "case_id": "adversarial-4",
+              "suite": "adversarial",
+              "passed": false,
+              "checks": [
+                {
+                  "name": "executes",
+                  "passed": false,
+                  "detail": "SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+                }
+              ],
+              "counterexamples": [
+                "adversarial-4 (adversarial): SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "attempt": 2,
+        "generation": {
+          "ok": true,
+          "wall_ms": 68944.1,
+          "model": "qwen3.5:4b",
+          "error": null,
+          "eval_count": 900,
+          "prompt_eval_count": 615,
+          "done_reason": "length"
+        },
+        "raw_text": "```python\nimport math\nimport random\nfrom collections import defaultdict\n\ndef solve(inputs: dict) -> dict:\n    raw_text = inputs[\"raw\"][\"text\"]\n    lines = raw_text.strip().split('\\n')\n    if not lines:\n        return {\"report\": {\"decision\": \"not_coupled\", \"is_coupled\": False, \"lag_samples\": None, \"lag_seconds\": None, \"signed_lag\": None, \"observed_corr\": 0.0, \"max_abs_corr\": 0.0, \"p_value\": 1.0, \"alpha\": 0.004, \"min_effect\": 0.2, \"confidence\": 1.0, \"method\": \"calibrated_lagged_coupling\", \"evidence\": {\"null_q95\": 0.0, \"null_mean\": 0.0, \"permutations\": 249}, \"limitations\": [\"No data provided\"]}}\n    \n    header = lines[0].split(',')\n    timestamp_idx = header.index('timestamp')\n    sensor_a_idx = header.index('sensor_a')\n    sensor_b_idx = header.index('sensor_b')\n    \n    raw_data = []\n    for line in lines[1:]:\n        if not line.strip():\n            continue\n        parts = line.split(',')\n        ts = float(parts[timestamp_idx])\n        a_val = float(parts[sensor_a_idx])\n        b_val = float(parts[sensor_b_idx])\n        raw_data.append({'ts': ts, 'a': a_val, 'b': b_val})\n    \n    if not raw_data:\n        return {\"report\": {\"decision\": \"not_coupled\", \"is_coupled\": False, \"lag_samples\": None, \"lag_seconds\": None, \"signed_lag\": None, \"observed_corr\": 0.0, \"max_abs_corr\": 0.0, \"p_value\": 1.0, \"alpha\": 0.004, \"min_effect\": 0.2, \"confidence\": 1.0, \"method\": \"calibrated_lagged_coupling\", \"evidence\": {\"null_q95\": 0.0, \"null_mean\": 0.0, \"permutations\": 249}, \"limitations\": [\"No data provided\"]}}\n    \n    ts_min = raw_data[0]['ts']\n    ts_max = raw_data[-1]['ts']\n    dt = 1.0\n    \n    # Interpolation: linear interpolation between consecutive points\n    # If gap > 8.0s, bridge the gap (linearly interpolate across the gap)\n    # We create a regular grid from ts_min to ts_max with step 1.0\n    n_points = int(math.ceil((ts_max - ts_min) / dt)) + 1\n    \n    # Map timestamps to indices for interpolation\n    # Actually, we need to map each original point to the grid index it falls on\n    # Grid points: ts_min + i*dt for i in 0..n_points-1\n    \n    a_interp = []\n    b_interp = []\n    \n    # We will store values at grid indices\n    # First, let's find which grid points correspond to our data points\n    # Then interpolate\n    \n    # Simpler approach: create a dictionary mapping ts -> value for each channel\n    # Then iterate through the grid and interpolate\n    \n    a_dict = {}\n    b_dict = {}\n    for item in raw_data:\n        a_dict[item['ts']] = item['a']\n        b_dict[item['ts']] = item['b']\n    \n    # Interpolation function\n    def linear_interp(val_dict, t):\n        if t not in val_dict:\n            return 0.0\n        # Find surrounding points\n        keys = sorted(val_dict.keys())\n        if len(keys) < 2:\n            return val_dict[t]\n        \n        # Binary search for position\n        lo_idx = 0\n        hi_idx = len(keys) - 1\n        \n        while lo_idx < hi_idx:\n            mid = (lo_idx + hi_idx) // 2\n            if keys[mid] < t:\n                lo_idx = mid + 1",
+        "code": "```python\nimport math\nimport random\nfrom collections import defaultdict\n\ndef solve(inputs: dict) -> dict:\n    raw_text = inputs[\"raw\"][\"text\"]\n    lines = raw_text.strip().split('\\n')\n    if not lines:\n        return {\"report\": {\"decision\": \"not_coupled\", \"is_coupled\": False, \"lag_samples\": None, \"lag_seconds\": None, \"signed_lag\": None, \"observed_corr\": 0.0, \"max_abs_corr\": 0.0, \"p_value\": 1.0, \"alpha\": 0.004, \"min_effect\": 0.2, \"confidence\": 1.0, \"method\": \"calibrated_lagged_coupling\", \"evidence\": {\"null_q95\": 0.0, \"null_mean\": 0.0, \"permutations\": 249}, \"limitations\": [\"No data provided\"]}}\n    \n    header = lines[0].split(',')\n    timestamp_idx = header.index('timestamp')\n    sensor_a_idx = header.index('sensor_a')\n    sensor_b_idx = header.index('sensor_b')\n    \n    raw_data = []\n    for line in lines[1:]:\n        if not line.strip():\n            continue\n        parts = line.split(',')\n        ts = float(parts[timestamp_idx])\n        a_val = float(parts[sensor_a_idx])\n        b_val = float(parts[sensor_b_idx])\n        raw_data.append({'ts': ts, 'a': a_val, 'b': b_val})\n    \n    if not raw_data:\n        return {\"report\": {\"decision\": \"not_coupled\", \"is_coupled\": False, \"lag_samples\": None, \"lag_seconds\": None, \"signed_lag\": None, \"observed_corr\": 0.0, \"max_abs_corr\": 0.0, \"p_value\": 1.0, \"alpha\": 0.004, \"min_effect\": 0.2, \"confidence\": 1.0, \"method\": \"calibrated_lagged_coupling\", \"evidence\": {\"null_q95\": 0.0, \"null_mean\": 0.0, \"permutations\": 249}, \"limitations\": [\"No data provided\"]}}\n    \n    ts_min = raw_data[0]['ts']\n    ts_max = raw_data[-1]['ts']\n    dt = 1.0\n    \n    # Interpolation: linear interpolation between consecutive points\n    # If gap > 8.0s, bridge the gap (linearly interpolate across the gap)\n    # We create a regular grid from ts_min to ts_max with step 1.0\n    n_points = int(math.ceil((ts_max - ts_min) / dt)) + 1\n    \n    # Map timestamps to indices for interpolation\n    # Actually, we need to map each original point to the grid index it falls on\n    # Grid points: ts_min + i*dt for i in 0..n_points-1\n    \n    a_interp = []\n    b_interp = []\n    \n    # We will store values at grid indices\n    # First, let's find which grid points correspond to our data points\n    # Then interpolate\n    \n    # Simpler approach: create a dictionary mapping ts -> value for each channel\n    # Then iterate through the grid and interpolate\n    \n    a_dict = {}\n    b_dict = {}\n    for item in raw_data:\n        a_dict[item['ts']] = item['a']\n        b_dict[item['ts']] = item['b']\n    \n    # Interpolation function\n    def linear_interp(val_dict, t):\n        if t not in val_dict:\n            return 0.0\n        # Find surrounding points\n        keys = sorted(val_dict.keys())\n        if len(keys) < 2:\n            return val_dict[t]\n        \n        # Binary search for position\n        lo_idx = 0\n        hi_idx = len(keys) - 1\n        \n        while lo_idx < hi_idx:\n            mid = (lo_idx + hi_idx) // 2\n            if keys[mid] < t:\n                lo_idx = mid + 1",
+        "code_chars": 3016,
+        "execution": {
+          "verified": false,
+          "passed": 0,
+          "total": 11,
+          "pass_rate": 0.0,
+          "suites": {
+            "visible": {
+              "passed": 0,
+              "total": 3
+            },
+            "holdout": {
+              "passed": 0,
+              "total": 4
+            },
+            "adversarial": {
+              "passed": 0,
+              "total": 4
+            }
+          },
+          "failures": [
+            "visible-1 (visible): SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+          ],
+          "wall_ms": 264.092,
+          "worker": {
+            "pid": 2430,
+            "python": "3.12.16",
+            "peak_rss_bytes": 38076416,
+            "limits": {
+              "cpu_seconds": 10,
+              "fsize_bytes": 0,
+              "nofile": 256
+            },
+            "guards": [
+              "socket_disabled",
+              "file_write_disabled",
+              "stdout_captured"
+            ],
+            "sandbox_ok": true,
+            "wall_ms_parent": 264.092,
+            "returncode": 0
+          },
+          "first_failure": {
+            "case_id": "visible-1",
+            "suite": "visible",
+            "counterexamples": [
+              "visible-1 (visible): SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+            ]
+          },
+          "cases": [
+            {
+              "case_id": "visible-1",
+              "suite": "visible",
+              "passed": false,
+              "checks": [
+                {
+                  "name": "executes",
+                  "passed": false,
+                  "detail": "SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+                }
+              ],
+              "counterexamples": [
+                "visible-1 (visible): SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+              ]
+            },
+            {
+              "case_id": "visible-2",
+              "suite": "visible",
+              "passed": false,
+              "checks": [
+                {
+                  "name": "executes",
+                  "passed": false,
+                  "detail": "SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+                }
+              ],
+              "counterexamples": [
+                "visible-2 (visible): SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+              ]
+            },
+            {
+              "case_id": "visible-3",
+              "suite": "visible",
+              "passed": false,
+              "checks": [
+                {
+                  "name": "executes",
+                  "passed": false,
+                  "detail": "SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+                }
+              ],
+              "counterexamples": [
+                "visible-3 (visible): SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+              ]
+            },
+            {
+              "case_id": "holdout-1",
+              "suite": "holdout",
+              "passed": false,
+              "checks": [
+                {
+                  "name": "executes",
+                  "passed": false,
+                  "detail": "SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+                }
+              ],
+              "counterexamples": [
+                "holdout-1 (holdout): SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+              ]
+            },
+            {
+              "case_id": "holdout-2",
+              "suite": "holdout",
+              "passed": false,
+              "checks": [
+                {
+                  "name": "executes",
+                  "passed": false,
+                  "detail": "SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+                }
+              ],
+              "counterexamples": [
+                "holdout-2 (holdout): SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+              ]
+            },
+            {
+              "case_id": "holdout-3",
+              "suite": "holdout",
+              "passed": false,
+              "checks": [
+                {
+                  "name": "executes",
+                  "passed": false,
+                  "detail": "SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+                }
+              ],
+              "counterexamples": [
+                "holdout-3 (holdout): SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+              ]
+            },
+            {
+              "case_id": "holdout-4",
+              "suite": "holdout",
+              "passed": false,
+              "checks": [
+                {
+                  "name": "executes",
+                  "passed": false,
+                  "detail": "SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+                }
+              ],
+              "counterexamples": [
+                "holdout-4 (holdout): SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+              ]
+            },
+            {
+              "case_id": "adversarial-1",
+              "suite": "adversarial",
+              "passed": false,
+              "checks": [
+                {
+                  "name": "executes",
+                  "passed": false,
+                  "detail": "SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+                }
+              ],
+              "counterexamples": [
+                "adversarial-1 (adversarial): SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+              ]
+            },
+            {
+              "case_id": "adversarial-2",
+              "suite": "adversarial",
+              "passed": false,
+              "checks": [
+                {
+                  "name": "executes",
+                  "passed": false,
+                  "detail": "SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+                }
+              ],
+              "counterexamples": [
+                "adversarial-2 (adversarial): SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+              ]
+            },
+            {
+              "case_id": "adversarial-3",
+              "suite": "adversarial",
+              "passed": false,
+              "checks": [
+                {
+                  "name": "executes",
+                  "passed": false,
+                  "detail": "SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+                }
+              ],
+              "counterexamples": [
+                "adversarial-3 (adversarial): SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+              ]
+            },
+            {
+              "case_id": "adversarial-4",
+              "suite": "adversarial",
+              "passed": false,
+              "checks": [
+                {
+                  "name": "executes",
+                  "passed": false,
+                  "detail": "SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+                }
+              ],
+              "counterexamples": [
+                "adversarial-4 (adversarial): SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "best_attempt": 1,
+    "cases": [
+      {
+        "case_id": "visible-1",
+        "suite": "visible",
+        "passed": false,
+        "checks": [
+          {
+            "name": "executes",
+            "passed": false,
+            "detail": "SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+          }
+        ],
+        "counterexamples": [
+          "visible-1 (visible): SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+        ]
+      },
+      {
+        "case_id": "visible-2",
+        "suite": "visible",
+        "passed": false,
+        "checks": [
+          {
+            "name": "executes",
+            "passed": false,
+            "detail": "SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+          }
+        ],
+        "counterexamples": [
+          "visible-2 (visible): SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+        ]
+      },
+      {
+        "case_id": "visible-3",
+        "suite": "visible",
+        "passed": false,
+        "checks": [
+          {
+            "name": "executes",
+            "passed": false,
+            "detail": "SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+          }
+        ],
+        "counterexamples": [
+          "visible-3 (visible): SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+        ]
+      },
+      {
+        "case_id": "holdout-1",
+        "suite": "holdout",
+        "passed": false,
+        "checks": [
+          {
+            "name": "executes",
+            "passed": false,
+            "detail": "SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+          }
+        ],
+        "counterexamples": [
+          "holdout-1 (holdout): SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+        ]
+      },
+      {
+        "case_id": "holdout-2",
+        "suite": "holdout",
+        "passed": false,
+        "checks": [
+          {
+            "name": "executes",
+            "passed": false,
+            "detail": "SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+          }
+        ],
+        "counterexamples": [
+          "holdout-2 (holdout): SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+        ]
+      },
+      {
+        "case_id": "holdout-3",
+        "suite": "holdout",
+        "passed": false,
+        "checks": [
+          {
+            "name": "executes",
+            "passed": false,
+            "detail": "SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+          }
+        ],
+        "counterexamples": [
+          "holdout-3 (holdout): SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+        ]
+      },
+      {
+        "case_id": "holdout-4",
+        "suite": "holdout",
+        "passed": false,
+        "checks": [
+          {
+            "name": "executes",
+            "passed": false,
+            "detail": "SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+          }
+        ],
+        "counterexamples": [
+          "holdout-4 (holdout): SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+        ]
+      },
+      {
+        "case_id": "adversarial-1",
+        "suite": "adversarial",
+        "passed": false,
+        "checks": [
+          {
+            "name": "executes",
+            "passed": false,
+            "detail": "SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+          }
+        ],
+        "counterexamples": [
+          "adversarial-1 (adversarial): SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+        ]
+      },
+      {
+        "case_id": "adversarial-2",
+        "suite": "adversarial",
+        "passed": false,
+        "checks": [
+          {
+            "name": "executes",
+            "passed": false,
+            "detail": "SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+          }
+        ],
+        "counterexamples": [
+          "adversarial-2 (adversarial): SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+        ]
+      },
+      {
+        "case_id": "adversarial-3",
+        "suite": "adversarial",
+        "passed": false,
+        "checks": [
+          {
+            "name": "executes",
+            "passed": false,
+            "detail": "SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+          }
+        ],
+        "counterexamples": [
+          "adversarial-3 (adversarial): SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+        ]
+      },
+      {
+        "case_id": "adversarial-4",
+        "suite": "adversarial",
+        "passed": false,
+        "checks": [
+          {
+            "name": "executes",
+            "passed": false,
+            "detail": "SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+          }
+        ],
+        "counterexamples": [
+          "adversarial-4 (adversarial): SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+        ]
+      }
+    ],
+    "best_first_failure": {
+      "case_id": "visible-1",
+      "suite": "visible",
+      "counterexamples": [
+        "visible-1 (visible): SyntaxError: SyntaxError: invalid syntax (<coding-agent-solution>, line 1)"
+      ]
+    },
+    "best_code": "```python\nimport math\nimport itertools\nimport collections\nimport statistics\nimport random\nimport json\n\ndef solve(inputs: dict) -> dict:\n    raw_text = inputs[\"raw\"][\"text\"]\n    lines = raw_text.strip().split('\\n')\n    if not lines:\n        return {\"report\": {\"decision\": \"not_coupled\", \"is_coupled\": False, \"lag_samples\": None, \"lag_seconds\": None, \"signed_lag\": None, \"observed_corr\": 0.0, \"max_abs_corr\": 0.0, \"p_value\": 1.0, \"alpha\": 0.004, \"min_effect\": 0.2, \"confidence\": 0.0, \"method\": \"calibrated_lagged_coupling\", \"evidence\": {\"null_q95\": 0.0, \"null_mean\": 0.0, \"permutations\": 249}, \"limitations\": [\"Insufficient data\"]}}\n    \n    header = lines[0].split(',')\n    col_idx_a = header.index('sensor_a')\n    col_idx_b = header.index('sensor_b')\n    \n    # Parse rows\n    data = []\n    for line in lines[1:]:\n        if not line.strip():\n            continue\n        parts = line.split(',')\n        timestamp = float(parts[0])\n        val_a = float(parts[col_idx_a])\n        val_b = float(parts[col_idx_b])\n        data.append((timestamp, val_a, val_b))\n    \n    if len(data) < 2:\n        return {\"report\": {\"decision\": \"not_coupled\", \"is_coupled\": False, \"lag_samples\": None, \"lag_seconds\": None, \"signed_lag\": None, \"observed_corr\": 0.0, \"max_abs_corr\": 0.0, \"p_value\": 1.0, \"alpha\": 0.004, \"min_effect\": 0.2, \"confidence\": 0.0, \"method\": \"calibrated_lagged_coupling\", \"evidence\": {\"null_q95\": 0.0, \"null_mean\": 0.0, \"permutations\": 249}, \"limitations\": [\"Insufficient data\"]}}\n    \n    # Sort by timestamp\n    data.sort(key=lambda x: x[0])\n    \n    timestamps = [x[0] for x in data]\n    vals_a = [x[1] for x in data]\n    vals_b = [x[2] for x in data]\n    \n    t_min = timestamps[0]\n    t_max = timestamps[-1]\n    dt = 1.0\n    \n    # Interpolate onto regular grid from first to last timestamp\n    # If consecutive samples are more than 8.0 s apart, linearly bridge the gap instead of extrapolating\n    # We need to determine the start and end points for interpolation. \n    # The spec says \"from the first to the last timestamp\". \n    # However, if gaps > 8s exist, we bridge them. This implies we might not cover the full range if there's a huge gap?\n    # Actually, \"bridge the gap\" means we fill in the missing data between the two points of the gap.\n    # So the interpolation range is still t_min to t_max.\n    \n    n_points = int(math.ceil((t_max - t_min) / dt)) + 1\n    if n_points < 2:\n        n_points = 2\n    \n    grid_times = [t_min + i * dt for i in range(n_points)]\n    \n    # Interpolation function\n    def linear_interp(vals, times, t):\n        # Find indices\n        idx_start = -1\n        idx_end = -1\n        for i in range(len(times)):\n            if times[i] <= t:\n                idx_start = i\n            else:\n                break\n        if idx_start < 0:\n            idx_start = len(times) - 1\n        if idx_end < 0:\n            idx_end = len(times) - 1\n        \n        # Find the actual range where t is between times[idx_start] and times[idx"
+  }
+}

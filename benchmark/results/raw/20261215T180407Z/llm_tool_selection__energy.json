@@ -1,0 +1,195 @@
+{
+  "method": "llm_tool_selection",
+  "goal_id": "energy",
+  "goal_title": "Battery peak-shaving under a hard import cap",
+  "goal_short_title": "Battery peak-shaving",
+  "goal_family": "Energy",
+  "available": true,
+  "verified": false,
+  "visible_only_success": false,
+  "classification": null,
+  "certified": false,
+  "candidates_proposed": 3,
+  "valid_plans": 0,
+  "invalid_plans": 3,
+  "verified_plans": 0,
+  "tests_passed": 0,
+  "tests_total": 11,
+  "pass_rate": 0.0,
+  "suite_counts": {
+    "visible": 3,
+    "holdout": 4,
+    "adversarial": 4
+  },
+  "suites": {
+    "visible": {
+      "passed": 0,
+      "total": 3
+    },
+    "holdout": {
+      "passed": 0,
+      "total": 4
+    },
+    "adversarial": {
+      "passed": 0,
+      "total": 4
+    }
+  },
+  "search_ms": 79574.4,
+  "execution_ms": null,
+  "total_ms": 79574.4,
+  "states_expanded": null,
+  "llm_ms": 79574.4,
+  "llm_tokens": 7983,
+  "peak_rss_bytes": null,
+  "uses_latent": false,
+  "failures": [],
+  "notes": "No attempt produced a bindable type-correct plan.",
+  "details": {
+    "model": "qwen3.5:4b",
+    "num_ctx": 4096,
+    "attempts": [
+      {
+        "attempt": 1,
+        "strategy": "direct",
+        "generation": {
+          "ok": true,
+          "wall_ms": 27721.4,
+          "model": "qwen3.5:4b",
+          "error": null,
+          "eval_count": 64,
+          "prompt_eval_count": 2594,
+          "done_reason": "stop"
+        },
+        "raw_text": "{\"operators\": [\"csv_parse\", \"load_profile_normalizer\", \"tariff_normalizer\", \"battery_spec_loader\", \"site_policy_loader\", \"compile_objective_lattice\", \"viterbi_decode#layered_argmin_path\", \"realize_battery_schedule\", \"simulate_battery\", \"certify_battery_schedule\"]}",
+        "parsed_operators": [
+          "csv_parse",
+          "load_profile_normalizer",
+          "tariff_normalizer",
+          "battery_spec_loader",
+          "site_policy_loader",
+          "compile_objective_lattice",
+          "viterbi_decode#layered_argmin_path",
+          "realize_battery_schedule",
+          "simulate_battery",
+          "certify_battery_schedule"
+        ],
+        "binding": {
+          "ok": false,
+          "plan": null,
+          "error": "step 3 (tariff_normalizer): input port 'table' needs Table<TariffRow>; no unused artifact matches (available: LoadProfile, RawCSV<LoadRow>, RawCSV<TariffRow>, RawJSON<BatterySpecRaw>, RawJSON<SitePolicyRaw>, Table<LoadRow>)",
+          "sequence": [
+            "csv_parse",
+            "load_profile_normalizer",
+            "tariff_normalizer",
+            "battery_spec_loader",
+            "site_policy_loader",
+            "compile_objective_lattice",
+            "viterbi_decode#layered_argmin_path",
+            "realize_battery_schedule",
+            "simulate_battery",
+            "certify_battery_schedule"
+          ],
+          "node_count": 0,
+          "notes": [
+            "step 7 uses latent role viterbi_decode#layered_argmin_path"
+          ]
+        },
+        "bind_error": "step 3 (tariff_normalizer): input port 'table' needs Table<TariffRow>; no unused artifact matches (available: LoadProfile, RawCSV<LoadRow>, RawCSV<TariffRow>, RawJSON<BatterySpecRaw>, RawJSON<SitePolicyRaw>, Table<LoadRow>)"
+      },
+      {
+        "attempt": 2,
+        "strategy": "backward-planning",
+        "generation": {
+          "ok": true,
+          "wall_ms": 29283.8,
+          "model": "qwen3.5:4b",
+          "error": null,
+          "eval_count": 64,
+          "prompt_eval_count": 2619,
+          "done_reason": "stop"
+        },
+        "raw_text": "{\"operators\": [\"csv_parse\", \"load_profile_normalizer\", \"tariff_normalizer\", \"battery_spec_loader\", \"site_policy_loader\", \"compile_objective_lattice\", \"viterbi_decode#layered_argmin_path\", \"realize_battery_schedule\", \"simulate_battery\", \"certify_battery_schedule\"]}",
+        "parsed_operators": [
+          "csv_parse",
+          "load_profile_normalizer",
+          "tariff_normalizer",
+          "battery_spec_loader",
+          "site_policy_loader",
+          "compile_objective_lattice",
+          "viterbi_decode#layered_argmin_path",
+          "realize_battery_schedule",
+          "simulate_battery",
+          "certify_battery_schedule"
+        ],
+        "binding": {
+          "ok": false,
+          "plan": null,
+          "error": "step 3 (tariff_normalizer): input port 'table' needs Table<TariffRow>; no unused artifact matches (available: LoadProfile, RawCSV<LoadRow>, RawCSV<TariffRow>, RawJSON<BatterySpecRaw>, RawJSON<SitePolicyRaw>, Table<LoadRow>)",
+          "sequence": [
+            "csv_parse",
+            "load_profile_normalizer",
+            "tariff_normalizer",
+            "battery_spec_loader",
+            "site_policy_loader",
+            "compile_objective_lattice",
+            "viterbi_decode#layered_argmin_path",
+            "realize_battery_schedule",
+            "simulate_battery",
+            "certify_battery_schedule"
+          ],
+          "node_count": 0,
+          "notes": [
+            "step 7 uses latent role viterbi_decode#layered_argmin_path"
+          ]
+        },
+        "bind_error": "step 3 (tariff_normalizer): input port 'table' needs Table<TariffRow>; no unused artifact matches (available: LoadProfile, RawCSV<LoadRow>, RawCSV<TariffRow>, RawJSON<BatterySpecRaw>, RawJSON<SitePolicyRaw>, Table<LoadRow>)"
+      },
+      {
+        "attempt": 3,
+        "strategy": "shortest-sequence-schema",
+        "generation": {
+          "ok": true,
+          "wall_ms": 22569.2,
+          "model": "qwen3.5:4b",
+          "error": null,
+          "eval_count": 54,
+          "prompt_eval_count": 2588,
+          "done_reason": "stop"
+        },
+        "raw_text": "{\"operators\": [\"csv_parse\", \"load_profile_normalizer\", \"tariff_normalizer\", \"battery_spec_loader\", \"site_policy_loader\", \"compile_objective_lattice\", \"viterbi_decode#layered_argmin_path\", \"realize_battery_schedule\"]}",
+        "parsed_operators": [
+          "csv_parse",
+          "load_profile_normalizer",
+          "tariff_normalizer",
+          "battery_spec_loader",
+          "site_policy_loader",
+          "compile_objective_lattice",
+          "viterbi_decode#layered_argmin_path",
+          "realize_battery_schedule"
+        ],
+        "binding": {
+          "ok": false,
+          "plan": null,
+          "error": "step 3 (tariff_normalizer): input port 'table' needs Table<TariffRow>; no unused artifact matches (available: LoadProfile, RawCSV<LoadRow>, RawCSV<TariffRow>, RawJSON<BatterySpecRaw>, RawJSON<SitePolicyRaw>, Table<LoadRow>)",
+          "sequence": [
+            "csv_parse",
+            "load_profile_normalizer",
+            "tariff_normalizer",
+            "battery_spec_loader",
+            "site_policy_loader",
+            "compile_objective_lattice",
+            "viterbi_decode#layered_argmin_path",
+            "realize_battery_schedule"
+          ],
+          "node_count": 0,
+          "notes": [
+            "step 7 uses latent role viterbi_decode#layered_argmin_path"
+          ]
+        },
+        "bind_error": "step 3 (tariff_normalizer): input port 'table' needs Table<TariffRow>; no unused artifact matches (available: LoadProfile, RawCSV<LoadRow>, RawCSV<TariffRow>, RawJSON<BatterySpecRaw>, RawJSON<SitePolicyRaw>, Table<LoadRow>)"
+      }
+    ],
+    "bound_plans": []
+  }
+}
