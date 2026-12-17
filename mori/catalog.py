@@ -58,6 +58,20 @@ def compute_edges(registry: Registry = REGISTRY) -> list[dict[str, Any]]:
                         quality = "satisfied" if set(requires).issubset(set(provides)) else "unspecified"
                     else:
                         quality = "unspecified"
+                    stage_order = {s: i for i, s in enumerate(STAGE_ORDER)}
+                    semantic = (
+                        "satisfied"
+                        if requires and set(requires).issubset(set(provides))
+                        else ("unconstrained" if not requires else "unspecified")
+                    )
+                    functional = (
+                        "forward-stage"
+                        if stage_order.get(src.stage, 99) <= stage_order.get(dst.stage, 99)
+                        else "reverse-stage"
+                    )
+                    reliability = float(getattr(src, "reliability", 1.0) or 1.0) * float(getattr(dst, "reliability", 1.0) or 1.0)
+                    combined_cost = round(float(getattr(src, "cost_units", 0) or 0) + float(getattr(dst, "cost_units", 0) or 0), 2)
+                    combined_latency = round(float(getattr(src, "latency_ms", 0) or 0) + float(getattr(dst, "latency_ms", 0) or 0), 2)
                     edges.append(
                         {
                             "id": f"{src.id}->{dst.id}:{sp['port'].name}:{dp['port'].name}:{sp['lane']}:{dp['lane']}",
@@ -74,6 +88,23 @@ def compute_edges(registry: Registry = REGISTRY) -> list[dict[str, Any]]:
                             "quality": quality,
                             "requires": list(requires),
                             "provides": list(provides),
+                            "compatibility": {
+                                "dimensions": {
+                                    "data": "type-unifies",
+                                    "semantic": semantic,
+                                    "functional": functional,
+                                    "operational": f"combined cost {combined_cost}u · latency {combined_latency}ms · reliability {reliability:.3f}",
+                                    "dependency": (
+                                        "no declared preconditions"
+                                        if not list(getattr(dst, "preconditions", []) or [])
+                                        else f"check {len(list(dst.preconditions))} declared precondition(s) on target"
+                                    ),
+                                },
+                                "combined_cost_units": combined_cost,
+                                "combined_latency_ms": combined_latency,
+                                "combined_reliability": round(reliability, 4),
+                                "note": "Static contract comparison from declared metadata only; not execution evidence.",
+                            },
                         }
                     )
     return edges

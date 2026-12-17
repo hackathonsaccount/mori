@@ -130,9 +130,17 @@ The other verified plans:
 - `GET /api/catalog`, `GET /api/components/{component_id}` — typed library inspection and edges.
 - `POST /api/discover` → `{status, match, run}`; `GET /api/discover/stream` — SSE stage/log/progress events and final run.
 - `GET /api/runs`, `GET /api/runs/{run_id}` — persisted runs from SQLite (`data/mori.sqlite3`).
+- `GET /api/runs/{run_id}/interpretation|dna|replay|lineage` — deterministic interpretation, Discovery DNA, recorded-event replay, structural-overlap lineage.
+- `GET /api/runs/{run_id}/certificate?format=json|markdown|html` and `/bundle` — proof certificate exports and a reproduction bundle.
+- `POST /api/runs/{run_id}/reproduce` — fresh-worker re-execution of the verified plan with a comparison report.
+- `GET|PUT /api/runs/{run_id}/annotation` — persisted star, research note and tags (`run_notes` table).
+- `GET /api/atlas`, `/api/archive/failed`, `/api/connections`, `/api/challenges` — recorded-run atlas, failed-run archive, hypothesis-only contract connections and challenge progress computed from stored runs.
+- `POST /api/counterfactual/predict`, `POST /api/counterfactual/compare`, `POST /api/counterfactual` — evidence-based prediction, comparison of two recorded runs, and a real fresh counterfactual discovery run. Requests validate ids and require at least one component exclusion or `include_latent: false`.
 - `GET /api/benchmark`, `/api/benchmark/report`, `/api/benchmark/raw` — latest benchmark JSON (flat), Markdown report, raw logs.
 - `GET /api/method` — tagline, definition, `not_claimed`, six pipeline stages, classifications, nine references.
 - Catch-all serves `frontend/dist`, so one process serves the whole product.
+
+The studio logic lives in `mori/reasoning.py` (non-certifying deterministic interpretation), `mori/studio_core.py` (evidence profile, candidate science, DNA, replay, compare, counterfactual prediction, reproduce, annotations), `mori/studio_exports.py` (JSON/Markdown/HTML certificate and bundle) and `mori/studio_library.py` (atlas, lineage, connections, failed archive, challenges), exposed through the `mori/studio.py` façade.
 
 **CLI:** `mori serve [--host --port --reload]`, `mori discover --goal <id> | --prompt "..." [--exclude COMPONENT ...] [--json] [--verbose]`, `mori benchmark [--skip-llm] [--skip-coding-agent] [--output-dir DIR] [--notes TEXT]`, `mori catalog`.
 
@@ -140,12 +148,18 @@ The other verified plans:
 
 React 19 + Vite 6 + strict TypeScript, custom CSS and Fontsource variable fonts (Fraunces, Instrument Sans, JetBrains Mono). Hash routes:
 
-- `#/discover` — landing + discovery workspace: goal cards, free-text request (matches or refuses with suggestions), live stage timeline via SSE, candidate list with rejections/counterexamples, verified plan graph, certificate and proof panels, validator audit, ablation, fresh-worker reproducibility, artifact preview, counterfactual box, recent runs.
+- `#/discover` — one-box request ("What would you like to make possible?") with debounced deterministic matcher preview, refusal with suggestions, pinned goals, recent runs, goal cards, optional guided tour and persisted Beginner/Researcher mode. Submitting streams a live discovery run via SSE.
+- `#/run/:id` — Discovery Studio with tabs: Overview (interpretation, requirement map, capability landscape, plan graph, certificate/proof), Candidates (plain-language exploration + candidate science), Experiments (validator audit, ablation, singleton/surface closure, reproducibility), Evidence (evidence ladder/ledger, exports, reproduce, annotation), Replay, DNA, Counterfactual Laboratory, Lineage. Deep links survive reload and show "Loaded from record".
+- `#/atlas` — Discovery Atlas: search/filter recorded runs, star/annotate, compare two runs.
+- `#/connections` — hypothesis-only Unexpected Connections with expandable detail and kind filters.
+- `#/challenges` — four guided experiments with hints, one possible route, launch and progress/best run derived from stored runs.
 - `#/map` / `#/map/:componentId` — capability map: typed edges between components, family/stage filters, component inspector showing surface contract and latent role (e.g. `viterbi_decode`).
 - `#/benchmark` — headline cards, method scoreboard, per-goal rows, failure notes, provenance; states unavailable LLM/coding-agent rows honestly.
 - `#/method` — definition, what is not claimed, six-stage pipeline, classifications, references.
 
-Design language: warm ivory paper, soft charcoal ink, muted lavender / pale blue / sage / clay accents, serif display with italic emphasis, mono micro-labels, hairline rules, calm motion. The product was browser-QA'd (Chromium 1000×700, zero console errors) across all routes including live runs and counterfactuals.
+State: `UiProvider` persists `mori.mode`, `mori.onboarded` and pinned `mori.savedGoals` in `localStorage`. Onboarding is optional and skippable, traps focus, closes on Escape, and can launch a goal directly. DiscoveryStudio contains reusable `components/studio/*` modules (requirement map, run landscape, evidence ladder, DNA, replay, counterfactual lab, lineage, candidate science); graph views include textual/alternative representations.
+
+Design language: warm ivory paper, soft charcoal ink, muted lavender / pale blue / sage / clay accents, serif display with italic emphasis, mono micro-labels, hairline rules, calm motion with `prefers-reduced-motion` support. The product was browser-QA'd in Chromium across all routes, live runs, replay, annotations, exports, compare, counterfactual fresh runs, onboarding, keyboard `/` focus, mode switching and responsive widths (390, 768, 1024, 1440 px) with zero console/page errors and no horizontal overflow.
 
 ## Benchmark harness
 

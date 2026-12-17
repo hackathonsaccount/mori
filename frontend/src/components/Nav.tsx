@@ -1,14 +1,18 @@
-import { Compass, Network, BarChart3, BookOpen } from 'lucide-react';
+import { BarChart3, BookOpen, CircleHelp, Compass, LibraryBig, Network, Target, Waypoints } from 'lucide-react';
 import type { Health } from '../types';
 import { cx } from '../lib';
+import { useUi } from '../ui';
 
-export type ViewId = 'discover' | 'map' | 'benchmark' | 'method';
+export type ViewId = 'discover' | 'run' | 'atlas' | 'connections' | 'challenges' | 'map' | 'benchmark' | 'method';
 
-const TABS: { id: ViewId; label: string; icon: typeof Compass }[] = [
-  { id: 'discover', label: 'Discover', icon: Compass },
-  { id: 'map', label: 'Capability Map', icon: Network },
-  { id: 'benchmark', label: 'Benchmark', icon: BarChart3 },
-  { id: 'method', label: 'Method', icon: BookOpen },
+const TABS: { id: ViewId; label: string; short: string; icon: typeof Compass }[] = [
+  { id: 'discover', label: 'Discover', short: 'Discover', icon: Compass },
+  { id: 'atlas', label: 'Atlas', short: 'Atlas', icon: LibraryBig },
+  { id: 'connections', label: 'Connections', short: 'Links', icon: Waypoints },
+  { id: 'challenges', label: 'Challenges', short: 'Challenges', icon: Target },
+  { id: 'map', label: 'Capability Map', short: 'Map', icon: Network },
+  { id: 'benchmark', label: 'Benchmark', short: 'Benchmark', icon: BarChart3 },
+  { id: 'method', label: 'Method', short: 'Method', icon: BookOpen },
 ];
 
 export default function Nav({
@@ -20,6 +24,9 @@ export default function Nav({
   onNavigate: (view: ViewId) => void;
   health: Health | null;
 }) {
+  const { mode, setMode, openOnboarding } = useUi();
+  const activeTab = view === 'run' ? 'discover' : view;
+
   return (
     <header className="topbar">
       <div className="topbar__inner">
@@ -38,24 +45,50 @@ export default function Nav({
         <nav className="nav" aria-label="Primary">
           {TABS.map((tab) => {
             const Icon = tab.icon;
+            const active = activeTab === tab.id;
             return (
               <button
                 key={tab.id}
                 type="button"
-                className={cx('nav__tab', view === tab.id && 'nav__tab--active')}
+                className={cx('nav__tab', active && 'nav__tab--active')}
                 onClick={() => onNavigate(tab.id)}
-                aria-current={view === tab.id ? 'page' : undefined}
+                aria-current={active ? 'page' : undefined}
+                title={tab.label}
               >
-                <Icon size={15} strokeWidth={1.8} />
-                <span>{tab.label}</span>
+                <Icon size={14} strokeWidth={1.8} />
+                <span className="nav__label-full">{tab.label}</span>
+                <span className="nav__label-short">{tab.short}</span>
               </button>
             );
           })}
         </nav>
 
         <div className="topbar__meta">
+          <div className="mode-switch" role="group" aria-label="Explanation mode">
+            <button
+              type="button"
+              className={cx('mode-switch__btn', mode === 'beginner' && 'is-active')}
+              onClick={() => setMode('beginner')}
+              aria-pressed={mode === 'beginner'}
+              title="Beginner: plain-language explanations first"
+            >
+              Beginner
+            </button>
+            <button
+              type="button"
+              className={cx('mode-switch__btn', mode === 'researcher' && 'is-active')}
+              onClick={() => setMode('researcher')}
+              aria-pressed={mode === 'researcher'}
+              title="Researcher: dense evidence visible by default"
+            >
+              Researcher
+            </button>
+          </div>
+          <button type="button" className="icon-btn topbar__help" onClick={openOnboarding} aria-label="Open tour and help" title="Tour & help">
+            <CircleHelp size={17} strokeWidth={1.8} />
+          </button>
           {health ? (
-            <span className="engine-chip" title="All computation runs locally; no external services.">
+            <span className="engine-chip" title={`${health.components} components · ${health.operators} operators · all computation runs locally`}>
               <span className="engine-chip__dot" />
               <span className="engine-chip__text">{health.components} components</span>
             </span>

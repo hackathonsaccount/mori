@@ -43,12 +43,48 @@ export async function postJSON<T>(url: string, body: unknown, signal?: AbortSign
   return (await res.json()) as T;
 }
 
-export function streamUrl(params: { prompt?: string; goalId?: string; exclude?: string[] }): string {
+export async function putJSON<T>(url: string, body: unknown, signal?: AbortSignal): Promise<T> {
+  const res = await fetch(url, {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+    body: JSON.stringify(body),
+    signal,
+  });
+  if (!res.ok) {
+    let detail = `${res.status} ${res.statusText}`;
+    try {
+      const data = await res.json();
+      if (data?.detail) detail = String(data.detail);
+    } catch {
+      /* ignore */
+    }
+    throw new ApiError(detail, res.status);
+  }
+  return (await res.json()) as T;
+}
+
+export interface DiscoveryParams {
+  prompt?: string;
+  goalId?: string;
+  exclude?: string[];
+  includeLatent?: boolean;
+  maxCandidates?: number;
+}
+
+export function streamUrl(params: DiscoveryParams): string {
   const q = new URLSearchParams();
   if (params.goalId) q.set('goal_id', params.goalId);
   else if (params.prompt) q.set('prompt', params.prompt);
   for (const ex of params.exclude ?? []) q.append('exclude', ex);
+  if (params.includeLatent === false) q.set('include_latent', 'false');
+  if (params.maxCandidates && params.maxCandidates !== 10) q.set('max_candidates', String(params.maxCandidates));
   return `/api/discover/stream?${q.toString()}`;
+}
+
+export function certificateUrl(runId: string, format: 'json' | 'markdown' | 'html', download = false): string {
+  const q = new URLSearchParams({ format });
+  if (download) q.set('download', 'true');
+  return `/api/runs/${encodeURIComponent(runId)}/certificate?${q.toString()}`;
 }
 
 export interface StreamHandlers {
@@ -66,7 +102,7 @@ export interface StreamHandlers {
  * closes the underlying EventSource (which also cancels the server-side run).
  */
 export function openDiscoveryStream(
-  params: { prompt?: string; goalId?: string; exclude?: string[] },
+  params: DiscoveryParams,
   handlers: StreamHandlers,
 ): () => void {
   let finished = false;

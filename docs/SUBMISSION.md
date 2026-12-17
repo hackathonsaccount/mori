@@ -8,21 +8,22 @@
 
 | Deliverable | Location | Status |
 |---|---|---|
-| Working product (backend API + built frontend) | `mori/`, `frontend/`, `frontend/dist/` | complete; 58 tests passing; browser-QA'd |
+| Working product (backend API + built frontend) | `mori/`, `frontend/`, `frontend/dist/` | complete; 64 tests passing; browser-QA'd desktop/tablet/mobile |
+| Discovery Studio + signature features | `mori/reasoning.py`, `studio_core.py`, `studio_exports.py`, `studio_library.py`, `studio.py`, `frontend/src/components/studio/` | interpretation, requirement map, landscape, candidate science, DNA, replay, lineage, counterfactual lab, reproduce, certificate exports, atlas, connections (hypotheses), failed archive, challenges |
 | Discovery engine + proof lab | `mori/planner.py`, `executor.py`, `sandbox_worker.py`, `adversary.py`, `pipeline.py`, `goals/`, `components/` | complete |
 | Component library | `mori/components/` (+ `mori/algorithms.py`) | 53 components, 55 operators, 2 latent roles |
 | Goal contracts & hidden suites | `mori/goals/` | 4 goals, 43 cases (visible / holdout / adversarial), independent oracles |
 | Benchmark harness + recorded results | `mori/benchmark/`, `benchmark/results/latest.json`, `REPORT.md`, `raw/20261216T131748Z/` | recorded 2026-12-16; 4 deterministic methods run, 2 LLM-based methods honestly recorded unavailable |
 | Demo film + captions | `film/MORI-demo.mp4`, `film/MORI-demo.srt` | **2:52.30**, 1920×1080, 30 fps, H.264/AAC, narrated + captioned |
 | Film source (reproducible) | `film/` (script, timeline, canvas scenes, audio mix, renderer) | complete |
-| Documentation | `README.md`, `docs/` (6 documents) | complete |
+| Documentation | `README.md`, `docs/` (7 documents) | complete |
 | Submission archive | `MORI-project.zip` | refreshed from final tree |
 
 ## How to run / verify in 5 minutes
 
 ```bash
 # tests
-uv run pytest -q                              # 58 passed
+uv run pytest -q                              # 64 passed
 # product
 uv run mori serve --port 8000                 # open http://127.0.0.1:8000
 # CLI demo (latent vs counterfactual)
@@ -34,7 +35,7 @@ uv run mori benchmark --skip-llm
 open film/MORI-demo.mp4
 ```
 
-In the product: `#/discover` runs energy (latent) and features (latent), shows rejected greedy candidates with counterexamples, the verified plan graph, certificate checks, validator audit, ablation, fresh-worker hash table and counterfactual. `#/map` inspects the component library and `viterbi_decode`'s latent role. `#/benchmark` is the scoreboard. `#/method` is the definition and references. Unsupported prompts are refused with suggestions.
+In the product: `#/discover` starts from one box or a goal card and streams a real run; `#/run/:id` is the Discovery Studio (overview with requirement map and landscape, candidate science, experiments, evidence ledger with JSON/Markdown/HTML/bundle exports, replay, DNA, Counterfactual Laboratory, lineage); `#/atlas` searches, annotates and compares recorded runs; `#/connections` shows hypothesis-only contract overlaps; `#/challenges` computes progress from stored runs; `#/map` inspects the component library and `viterbi_decode`'s latent role; `#/benchmark` is the scoreboard; `#/method` is the definition and references. Unsupported prompts are refused with suggestions. Onboarding is optional and skippable; Beginner/Researcher modes share the same engine and preserve work.
 
 ## Recorded evidence (capture 2026-12-16)
 
@@ -60,6 +61,11 @@ In the product: `#/discover` runs energy (latent) and features (latent), shows r
 
 Runner wall clock 7.22 s. LLM and coding-agent baselines are recorded as unavailable because no local Ollama runtime was reachable at capture time; they are never estimated. 58/58 validator mutants rejected and 12/12 clean controls accepted across the four MORI goal audits. Zero visible-only successes and zero false-positive declarations for MORI.
 
+### Product QA
+
+- `uv run pytest -q`: 64 passed (including studio API contracts in `tests/test_studio.py`).
+- Browser QA in Chromium: landing preview/refusal, SSE discovery launch, all studio tabs, certificate exports (JSON/Markdown/HTML/bundle), annotation persistence, replay controls, reproduce (identical outcome, 5 checks), counterfactual prediction + real fresh run + comparison + open new run, Discovery Atlas search/star/note/compare, Connections expand/filter, Challenges hint/route/launch, Capability Map, Benchmark, Method, onboarding full flow + Escape + focus trap, mode switch preserving draft, pinned goals across reload, keyboard `/` shortcut, reduced motion, responsive widths 390/768/1024/1440 with no horizontal overflow and zero console/page errors.
+
 ### Demo film
 
 - `film/MORI-demo.mp4` — 2:52.30, 1920×1080, 30 fps, H.264 High yuv420p bt709 + AAC 192 kb/s stereo 48 kHz, faststart, ~75 MB, sha256 `a81714f4…4811c63`.
@@ -81,10 +87,14 @@ Runner wall clock 7.22 s. LLM and coding-agent baselines are recorded as unavail
 | "Language-model and coding-agent baselines are unavailable; never estimated." | `environment.ollama.available=false`, connection refused; rows marked unavailable with zeros/nulls and explicit note. | Small local model target; absence of runtime is a limitation of this capture, not a result about those methods. |
 | "Runs locally and deterministically; no paid services or API keys." | Engine/pipeline/proof lab run offline via `uv`; validation in local subprocess; no network/LLM calls in MORI. | Film production used free `edge-tts` for narration at build time; finished film/MORI runtime needs no network. |
 | "No viable capability discovered when a needed component is removed." | Real counterfactual re-runs of the full pipeline, 1 candidate each rejected 0/11 and 0/10, certificate not issued. | Search is bounded; not a proof no plan exists outside the bound. |
+| "Interpretation is deterministic and never certifies." | `mori/reasoning.py` rule-based templates explicitly marked non-certifying; all verification remains in search/execution/proof lab. | Template decomposition over four contracts, not open-ended understanding. |
+| "Unexpected Connections are hypotheses only." | `/api/connections` compares static declared contracts (types, preconditions, guarantees, roles) and labels pairs HYPOTHESIS ONLY with no evidence level. | Untested proposals; not capabilities or evidence. |
+| "Counterfactual predictions are separated from real re-runs." | `POST /api/counterfactual/predict` returns a prediction from recorded evidence; `POST /api/counterfactual` executes a fresh run with new id and comparison. | Predictions can be wrong for the fresh search; only fresh runs are evidence. |
+| "Certificates are necessity evidence, not independent scientific certification." | Exported JSON/Markdown/HTML and bundles package recorded case evidence, proof-lab checks and scope note. | Relative to the declared 53-component library and tested cases. |
 
 ## Packaging
 
-`MORI-project.zip` is built from the final tree with sources, tests, built frontend, benchmark results (latest + report + latest raw logs), film source + final MP4/SRT + captured data/fonts, docs and README. Excluded from the archive: `.venv/`, `node_modules/`, caches, QA/preview/render intermediates, narration WAV/MP3 working files, SQLite runtime store and WAL/SHM files, and `.DS_Store`.
+`MORI-project.zip` is built from the final tree (`git archive --format=zip --prefix=MORI/ -o MORI-project.zip HEAD`) with sources, tests, built frontend, benchmark results (latest + report + latest raw logs), film source + final MP4/SRT + captured data/fonts, docs and README. Excluded from the archive: `.venv/`, `node_modules/`, caches, QA/preview/render intermediates, narration WAV/MP3 working files, SQLite runtime store and WAL/SHM files, and `.DS_Store`.
 
 ## Credits and licenses
 
@@ -99,12 +109,13 @@ Runner wall clock 7.22 s. LLM and coding-agent baselines are recorded as unavail
 ## Final status checklist
 
 - [x] Working local product (`uv run mori serve`) with built frontend and persistent run history
-- [x] 58/58 tests passing (`uv run pytest -q`)
+- [x] 64/64 tests passing (`uv run pytest -q`)
 - [x] Four goals verified by independent oracles; no fabricated or staged outputs
 - [x] Deterministic, reproducible proof pipeline; certificate earned from real checks
-- [x] Counterfactual refusal path demonstrated (`no_viable_capability`)
+- [x] Discovery Studio: interpretation/requirement map/landscape, candidate science, DNA, replay, reproducibility, exports, atlas, connections (hypotheses), failed archive, challenges, lineage, counterfactual lab
+- [x] Counterfactual refusal path demonstrated (`no_viable_capability`) and fresh-run comparison UI verified
 - [x] Benchmark recorded with honest unavailable rows; raw logs and report archived
 - [x] 2:52 narrated, captioned, 1080p demo film rendered and QA'd
-- [x] README + six docs (`RESEARCH`, `ARCHITECTURE`, `BENCHMARK`, `DEMO_SCRIPT`, `LIMITATIONS`, `SUBMISSION`)
+- [x] README + seven docs (`RESEARCH`, `ARCHITECTURE`, `STUDIO`, `BENCHMARK`, `DEMO_SCRIPT`, `LIMITATIONS`, `SUBMISSION`)
 - [x] `.gitignore` updated to exclude derived/cache/runtime artifacts
 - [x] `MORI-project.zip` refreshed

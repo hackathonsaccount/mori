@@ -560,7 +560,7 @@ class ProofLab:
             "search": self._search_stats(res),
         }
 
-    def ablation_check(self, primary: PlanEvaluation) -> dict[str, Any]:
+    def ablation_check(self, primary: PlanEvaluation, *, include_latent: bool = True) -> dict[str, Any]:
         """Leave-one-out: remove each distinct component used by the verified plan."""
         groups: list[dict[str, Any]] = []
         index: dict[str, dict[str, Any]] = {}
@@ -584,7 +584,7 @@ class ProofLab:
         seen_digests: set[str] = set()
         search_ms_total = 0.0
         for g in groups:
-            res = self._search(include_latent=True, excluded_ops=[g["component_id"]], max_candidates=10)
+            res = self._search(include_latent=include_latent, excluded_ops=[g["component_id"]], max_candidates=10)
             searches[g["component_id"]] = {"result": res, "stats": self._search_stats(res)}
             search_ms_total += res.stats.elapsed_ms
             for cand in res.candidates:
@@ -661,6 +661,7 @@ class ProofLab:
             "tests": tests,
             "search_ms_total": round(search_ms_total, 3),
             "replacement_plans_evaluated": len(evaluated),
+            "include_latent": include_latent,
         }
 
     def counterfactual(self, exclude_components: Sequence[str], *, max_candidates: int = 10) -> dict[str, Any]:

@@ -15,7 +15,7 @@ The demo film is at [`film/MORI-demo.mp4`](film/MORI-demo.mp4) (2:52, 1080p, nar
 - **An adversarial proof lab.** Singleton closure, advertised-only closure, leave-one-out ablation of every component, fresh-worker hash reproducibility, and a mutation audit of the validator itself.
 - **Three honest outcomes.** `latent` (a certified emergent capability that needs a latent role), `composed` (advertised contracts suffice; no latent claim), and `no_viable_capability` (every candidate rejected with concrete counterexamples).
 - **A measured benchmark.** MORI and available baselines run on the same 43 cases and are judged by the same validators. Unavailable baselines are recorded as unavailable, never estimated.
-- **A working product.** FastAPI backend + React frontend: landing, discovery workspace with live stages, proof/certificate view, counterfactual re-runs, capability map, benchmark report, method page.
+- **A working product.** FastAPI backend + React frontend: one-box discovery launch, optional guided tour, Beginner/Researcher modes, live stages, requirement map, interactive capability landscape, candidate science, evidence ledger with JSON/Markdown/HTML/bundle exports, replay, Reproduce, counterfactual laboratory (prediction separated from real fresh re-runs), Discovery DNA, Lineage, Discovery Atlas with notes and compare, hypothesis-only Unexpected Connections, Failed Discovery Archive, Challenges, capability map, benchmark report and method page. See [`docs/STUDIO.md`](docs/STUDIO.md).
 - **A deterministic demo film.** Every number on screen is read from captured API payloads and `benchmark/results/latest.json`; the stage is code (`film/js/`) rendered frame-by-frame at 1920×1080 / 30 fps.
 
 ## Quick start
@@ -34,7 +34,7 @@ The built frontend is in `frontend/dist` and is served by FastAPI. To rebuild it
 cd frontend && npm install && npm run build
 ```
 
-Run the tests (58 passing):
+Run the tests (64 passing):
 
 ```bash
 uv run pytest -q
@@ -50,7 +50,7 @@ uv run mori discover --goal energy --exclude viterbi_decode   # counterfactual: 
 uv run mori benchmark --skip-llm                      # deterministic 4-method benchmark
 ```
 
-API endpoints: `/api/health`, `/api/goals`, `/api/goals/{id}`, `POST /api/match`, `/api/catalog`, `/api/components/{id}`, `POST /api/discover`, `GET /api/discover/stream` (SSE), `/api/runs`, `/api/runs/{id}`, `/api/benchmark`, `/api/benchmark/report`, `/api/benchmark/raw`, `/api/method`.
+API endpoints: `/api/health`, `/api/goals`, `/api/goals/{id}`, `POST /api/match`, `/api/catalog`, `/api/components/{id}`, `POST /api/discover`, `GET /api/discover/stream` (SSE), `/api/runs`, `/api/runs/{id}`, `/api/runs/{id}/interpretation|dna|replay|lineage|bundle`, `/api/runs/{id}/certificate?format=json|markdown|html`, `POST /api/runs/{id}/reproduce`, `GET|PUT /api/runs/{id}/annotation`, `/api/atlas`, `/api/archive/failed`, `/api/connections`, `/api/challenges`, `POST /api/counterfactual/predict|compare`, `POST /api/counterfactual`, `/api/benchmark`, `/api/benchmark/report`, `/api/benchmark/raw`, `/api/method`. Full descriptions are in [`docs/STUDIO.md`](docs/STUDIO.md) and [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
 
 ## How it works
 
@@ -110,10 +110,10 @@ mori/                 discovery engine, goals, proof lab, pipeline, API, CLI, be
   benchmark/          runner + 5 baseline implementations
   api.py cli.py pipeline.py storage.py catalog.py
 frontend/             React 19 + Vite + TypeScript product UI (source + built dist)
-tests/                58 tests across core, planner, components, goals, executor, proof, API
+tests/                64 tests across core, planner, components, goals, executor, proof, API, studio
 benchmark/results/    latest.json, REPORT.md, raw logs
 film/                 demo film: script, timeline, canvas scenes, audio mix, renderer, MP4/SRT
-docs/                 research, architecture, benchmark, demo script, limitations, submission
+docs/                 research, architecture, studio, benchmark, demo script, limitations, submission
 ```
 
 ## Reproducing the film
@@ -142,6 +142,7 @@ See [`docs/DEMO_SCRIPT.md`](docs/DEMO_SCRIPT.md) for the scene-by-scene script, 
 - Natural-language entry is a deterministic matcher over four goal contracts; unsupported requests are refused with suggestions. It is not open-ended language understanding.
 - LLM and coding-agent baselines are **unavailable** in the recorded benchmark because no local Ollama runtime was present at capture time; they are reported as unavailable, never estimated.
 - The sandbox is designed for trusted registered operators and declarative plan DAGs. The coding-agent baseline's generated Python runs in a separate restricted worker, never in MORI's engine.
+- Goal interpretation is deterministic, rule-based and non-certifying. Unexpected Connections are **hypotheses only**; Lineage is structural overlap, not causal ancestry; counterfactual predictions are labelled predictions until a fresh experiment is run; certificates are necessity evidence relative to the declared library and tested cases, not independent scientific certification.
 - The film is code-rendered motion graphics with synthetic voiceover (`edge-tts`, `en-US-AndrewNeural`); the ambient music bed is original and synthesised with numpy.
 
 See [`docs/LIMITATIONS.md`](docs/LIMITATIONS.md) for the full list and [`docs/RESEARCH.md`](docs/RESEARCH.md) for positioning and references.
@@ -150,6 +151,7 @@ See [`docs/LIMITATIONS.md`](docs/LIMITATIONS.md) for the full list and [`docs/RE
 
 - [`docs/RESEARCH.md`](docs/RESEARCH.md) — landscape, gap, operational definition, references
 - [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) — engine, goals, proof lab, API, frontend, film pipeline
+- [`docs/STUDIO.md`](docs/STUDIO.md) — Discovery Studio features, layer separation, API additions and boundaries
 - [`docs/BENCHMARK.md`](docs/BENCHMARK.md) — protocol, baselines, results, caveats
 - [`docs/DEMO_SCRIPT.md`](docs/DEMO_SCRIPT.md) — film narration, timings, data provenance, production commands
 - [`docs/LIMITATIONS.md`](docs/LIMITATIONS.md) — what MORI does not claim or do

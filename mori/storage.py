@@ -6,6 +6,7 @@ import json
 import os
 import sqlite3
 import threading
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
@@ -27,6 +28,13 @@ CREATE TABLE IF NOT EXISTS runs (
 );
 CREATE INDEX IF NOT EXISTS idx_runs_created ON runs(created_at DESC);
 CREATE INDEX IF NOT EXISTS idx_runs_goal ON runs(goal_id, created_at DESC);
+CREATE TABLE IF NOT EXISTS run_notes (
+    run_id TEXT PRIMARY KEY,
+    starred INTEGER NOT NULL DEFAULT 0,
+    note TEXT NOT NULL DEFAULT '',
+    tags TEXT NOT NULL DEFAULT '',
+    updated_at TEXT NOT NULL
+);
 """
 
 
@@ -118,6 +126,60 @@ class RunStore:
                 }
             )
         return out
+
+    def list_full_runs(self, limit: int = 200, goal_id: str | None = None) -> list[dict[str, Any]]:
+        self.init()
+        limit = max(1, min(500, int(limit)))
+        with self._connect() as conn:
+            if goal_id:
+                rows = conn.execute(
+                    "SELECT payload FROM runs WHERE goal_id = ? ORDER BY created_at DESC, rowid DESC LIMIT ?",
+                    (goal_id, limit),
+                ).fetchall()
+            else:
+                rows = conn.execute(
+                    "SELECT payload FROM runs ORDER BY created_at DESC, rowid DESC LIMIT ?",
+                    (limit,),
+                ).fetchall()
+        return [json.loads(row["payload"]) for row in rows]
+
+    def get_annotation(self, run_id: str) -> dict[str, Any] | None:
+        self.init()
+        with self._connect() as conn:
+            row = conn.execute("SELECT run_id, starred, note, tags, updated_at FROM run_notes WHERE run_id = ?", (run_id,)).fetchone()
+        if row is None:
+            return None
+        tags = [t for t in (row["tags"] or "").split(",") if t]
+        return {"run_id": row["run_id"], "starred": bool(row["starred"]), "note": row["note"] or "", "tags": tags, "updated_at": row["updated_at"]}
+
+    def all_annotations(self) -> dict[str, dict[str, Any]]:
+        self.init()
+        with self._connect() as conn:
+            rows = conn.execute("SELECT run_id, starred, note, tags, updated_at FROM run_notes").fetchall()
+        out: dict[str, dict[str, Any]] = {}
+        for row in rows:
+            out[row["run_id"]] = {
+                "run_id": row["run_id"],
+                "starred": bool(row["starred"]),
+                "note": row["note"] or "",
+                "tags": [t for t in (row["tags"] or "").split(",") if t],
+                "updated_at": row["updated_at"],
+            }
+        return out
+
+    def set_annotation(self, run_id: str, *, starred: bool | None = None, note: str | None = None, tags: list[str] | None = None) -> dict[str, Any]:
+        self.init()
+        current = self.get_annotation(run_id) or {"run_id": run_id, "starred": False, "note": "", "tags": [], "updated_at": ""}
+        new_starred = current["starred"] if starred is None else bool(starred)
+        new_note = current["note"] if note is None else str(note)
+        new_tags = current["tags"] if tags is None else [str(t).strip() for t in tags if str(t).strip()]
+        now = datetime.now(timezone.utc).isoformat(timespec="milliseconds")
+        with self._lock, self._connect() as conn:
+            conn.execute(
+                "INSERT OR REPLACE INTO run_notes (run_id, starred, note, tags, updated_at) VALUES (?, ?, ?, ?, ?)",
+                (run_id, 1 if new_starred else 0, new_note, ",".join(new_tags), now),
+            )
+        return {"run_id": run_id, "starred": new_starred, "note": new_note, "tags": new_tags, "updated_at": now}
 
     def count(self) -> int:
         self.init()

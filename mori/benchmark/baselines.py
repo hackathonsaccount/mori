@@ -299,7 +299,7 @@ def run_mori(goal_id: str) -> tuple[dict[str, Any], dict[str, Any]]:
         row["tests_total"] = int(primary["total"])
         row["pass_rate"] = round(row["tests_passed"] / max(1, row["tests_total"]), 4)
         row["suites"] = suites
-        row["uses_latent"] = bool(cert.get("verified_plan", {}).get("uses_latent"))
+        row["uses_latent"] = bool((cert.get("verified_plan") or {}).get("uses_latent"))
         row["details"]["verified_sequence"] = primary["sequence"]
         row["details"]["cases"] = checks
     else:

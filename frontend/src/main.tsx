@@ -6,9 +6,12 @@ import '@fontsource-variable/instrument-sans/index.css';
 import '@fontsource-variable/jetbrains-mono/index.css';
 import './styles.css';
 import App from './App';
+import { UiProvider } from './ui';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <App />
+    <UiProvider>
+      <App />
+    </UiProvider>
   </StrictMode>,
 );

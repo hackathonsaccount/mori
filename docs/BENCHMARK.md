@@ -105,7 +105,7 @@ It does **not** support claims of world-first novelty, frontier-LLM comparison, 
 ## Reproduce
 
 ```bash
-uv run pytest -q                      # 58 tests
+uv run pytest -q                      # 64 tests
 uv run mori benchmark --skip-llm      # deterministic 4-method benchmark (skips LLM/coding agent)
 uv run mori benchmark                 # full harness; LLM rows recorded unavailable if Ollama is unreachable
 ```

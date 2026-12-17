@@ -3,73 +3,94 @@ import {
   ArrowLeft,
   ArrowRight,
   ArrowUpRight,
+  BookOpen,
   Check,
+  CircleHelp,
   CornerDownLeft,
   History,
   Info,
+  LibraryBig,
+  Network,
   Play,
-  RotateCcw,
   ShieldCheck,
   Sparkles,
+  Star,
+  Target,
+  Waypoints,
   X,
 } from 'lucide-react';
 import type {
-  Candidate,
   GoalMatch,
   GoalSummary,
   Health,
+  LaunchSpec,
   LogEntry,
   RunRecord,
   RunSummary,
   StageInfo,
 } from '../types';
 import { getJSON, openDiscoveryStream, postJSON } from '../api';
-import {
-  classificationBlurb,
-  classificationLabel,
-  clockTime,
-  cx,
-  familyAccent,
-  formatMs,
-  prettyLabel,
-  relTime,
-  shortDigest,
-} from '../lib';
-import { AccentDot, ClassificationPill, EmptyState, Eyebrow, FamilyPill, LatentBadge, Spinner, TypeChip, VerifiedBadge } from './Bits';
+import { classificationLabel, clockTime, cx, formatMs, prettyLabel, relTime, shortDigest } from '../lib';
+import { useUi } from '../ui';
+import { AccentDot, ClassificationPill, Eyebrow, Kbd, Spinner } from './Bits';
 import StageSection, { mergeStage, pendingStages } from './StageSection';
-import PlanGraph from './PlanGraph';
-import ProofView from './ProofView';
 
-type Mode = 'landing' | 'running' | 'result' | 'unsupported' | 'error';
+type Mode = 'landing' | 'running' | 'unsupported' | 'error';
 
 interface DiscoverProps {
   goals: GoalSummary[];
   health: Health | null;
   bootError: string | null;
-  onOpenComponent: (id: string) => void;
+  launch: LaunchSpec | null;
+  onConsumeLaunch: () => void;
+  onRunComplete: (run: RunRecord) => void;
+  onOpenRun: (id: string) => void;
   onOpenMap: () => void;
   onOpenBenchmark: () => void;
   onOpenMethod: () => void;
+  onOpenAtlas: () => void;
+  onOpenConnections: () => void;
+  onOpenChallenges: () => void;
 }
 
-export default function Discover({ goals, health, bootError, onOpenComponent, onOpenMap, onOpenBenchmark, onOpenMethod }: DiscoverProps) {
+interface StartOptions {
+  prompt?: string;
+  goalId?: string;
+  exclude?: string[];
+  includeLatent?: boolean;
+  maxCandidates?: number;
+  requestLabel?: string;
+}
+
+export default function Discover({
+  goals,
+  health,
+  bootError,
+  launch,
+  onConsumeLaunch,
+  onRunComplete,
+  onOpenRun,
+  onOpenMap,
+  onOpenBenchmark,
+  onOpenMethod,
+  onOpenAtlas,
+  onOpenConnections,
+  onOpenChallenges,
+}: DiscoverProps) {
+  const { mode: uiMode, savedGoals, toggleSavedGoal, openOnboarding } = useUi();
   const [mode, setMode] = useState<Mode>('landing');
   const [prompt, setPrompt] = useState('');
   const [preview, setPreview] = useState<GoalMatch | null>(null);
   const [previewLoading, setPreviewLoading] = useState(false);
   const [liveStages, setLiveStages] = useState<StageInfo[]>([]);
   const [liveLogs, setLiveLogs] = useState<LogEntry[]>([]);
-  const [run, setRun] = useState<RunRecord | null>(null);
-  const [fromHistory, setFromHistory] = useState(false);
   const [match, setMatch] = useState<GoalMatch | null>(null);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [runningExclude, setRunningExclude] = useState<string[]>([]);
   const [runningRequest, setRunningRequest] = useState('');
-  const [selectedDigest, setSelectedDigest] = useState<string | null>(null);
-  const [selectedNodeId, setSelectedNodeId] = useState<string | null>(null);
+  const [runningTweaks, setRunningTweaks] = useState<{ includeLatent?: boolean; maxCandidates?: number }>({});
   const [recent, setRecent] = useState<RunSummary[]>([]);
   const [loadingRunId, setLoadingRunId] = useState<string | null>(null);
-  const [cfChoice, setCfChoice] = useState<string>('');
   const streamRef = useRef<(() => void) | null>(null);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
 
@@ -94,6 +115,23 @@ export default function Discover({ goals, health, bootError, onOpenComponent, on
   useEffect(() => {
     if (mode === 'landing') void refreshRecent();
   }, [mode, refreshRecent]);
+
+  // Global "/" shortcut to focus the goal box on the landing screen.
+  useEffect(() => {
+    if (mode !== 'landing') return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== '/' || e.metaKey || e.ctrlKey || e.altKey) return;
+      const el = document.activeElement as HTMLElement | null;
+      const tag = el?.tagName?.toLowerCase();
+      if (tag === 'input' || tag === 'textarea' || tag === 'select' || el?.isContentEditable) return;
+      const dialog = document.querySelector('[role="dialog"]');
+      if (dialog) return;
+      e.preventDefault();
+      textareaRef.current?.focus();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [mode]);
 
   // Debounced deterministic matcher preview on the landing page.
   useEffect(() => {
@@ -124,31 +162,32 @@ export default function Discover({ goals, health, bootError, onOpenComponent, on
   }, [prompt, mode]);
 
   const startDiscovery = useCallback(
-    (opts: { prompt?: string; goalId?: string; exclude?: string[]; requestLabel?: string }) => {
+    (opts: StartOptions) => {
       closeStream();
       setLiveStages(pendingStages());
       setLiveLogs([]);
       setErrorMsg(null);
+      setMatch(null);
       setRunningExclude(opts.exclude ?? []);
       setRunningRequest(opts.requestLabel ?? opts.prompt ?? '');
-      setSelectedNodeId(null);
-      setFromHistory(false);
+      setRunningTweaks({ includeLatent: opts.includeLatent, maxCandidates: opts.maxCandidates });
       setMode('running');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      window.scrollTo({ top: 0, behavior: 'auto' });
       const dispose = openDiscoveryStream(
-        { prompt: opts.prompt, goalId: opts.goalId, exclude: opts.exclude },
+        {
+          prompt: opts.prompt,
+          goalId: opts.goalId,
+          exclude: opts.exclude,
+          includeLatent: opts.includeLatent,
+          maxCandidates: opts.maxCandidates,
+        },
         {
           onStage: (stage: StageInfo) => setLiveStages((prev) => mergeStage(prev, stage)),
           onLog: (log: LogEntry) => setLiveLogs((prev) => [...prev, log]),
           onResult: (payload) => {
             const r = payload.run as RunRecord;
-            setRun(r);
-            setSelectedDigest(r.verified_candidate ?? r.candidates?.[0]?.digest ?? null);
-            setSelectedNodeId(null);
-            setMatch(payload.match ?? null);
-            setMode('result');
             streamRef.current = null;
-            void refreshRecent();
+            onRunComplete(r);
           },
           onUnsupported: ({ match: m }) => {
             setMatch(m);
@@ -167,8 +206,27 @@ export default function Discover({ goals, health, bootError, onOpenComponent, on
       );
       streamRef.current = dispose;
     },
-    [closeStream, refreshRecent],
+    [closeStream, onRunComplete],
   );
+
+  // Pre-launched discoveries from onboarding, challenges and saved goals.
+  useEffect(() => {
+    if (!launch) return;
+    const spec = launch;
+    if (spec.goalId || spec.prompt) {
+      setPrompt(spec.prompt || '');
+      startDiscovery({
+        goalId: spec.goalId,
+        prompt: spec.prompt,
+        exclude: spec.exclude,
+        includeLatent: spec.includeLatent,
+        maxCandidates: spec.maxCandidates,
+        requestLabel: spec.requestLabel ?? spec.prompt,
+      });
+    }
+    onConsumeLaunch();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [launch?.nonce]);
 
   const submitPrompt = useCallback(() => {
     const text = prompt.trim();
@@ -182,61 +240,27 @@ export default function Discover({ goals, health, bootError, onOpenComponent, on
   const resetToLanding = useCallback(() => {
     closeStream();
     setMode('landing');
-    setRun(null);
     setMatch(null);
     setErrorMsg(null);
     setPreview(null);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: 'auto' });
   }, [closeStream]);
 
-  const loadRun = useCallback(async (id: string) => {
-    setLoadingRunId(id);
-    try {
-      const r = await getJSON<RunRecord>(`/api/runs/${id}`);
-      setRun(r);
-      setSelectedDigest(r.verified_candidate ?? r.candidates?.[0]?.digest ?? null);
-      setSelectedNodeId(null);
-      setFromHistory(true);
-      setMode('result');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    } catch (err) {
-      setErrorMsg(err instanceof Error ? err.message : String(err));
-      setMode('error');
-    } finally {
-      setLoadingRunId(null);
-    }
-  }, []);
-
-  const counterfactual = useCallback(
-    (componentId: string) => {
-      if (!run) return;
-      startDiscovery({
-        goalId: run.goal_id,
-        prompt: run.request,
-        exclude: [componentId],
-        requestLabel: run.request,
-      });
+  const loadRun = useCallback(
+    async (id: string) => {
+      setLoadingRunId(id);
+      try {
+        const r = await getJSON<RunRecord>(`/api/runs/${encodeURIComponent(id)}`);
+        onRunComplete(r);
+      } catch (err) {
+        setErrorMsg(err instanceof Error ? err.message : String(err));
+        setMode('error');
+      } finally {
+        setLoadingRunId(null);
+      }
     },
-    [run, startDiscovery],
+    [onRunComplete],
   );
-
-  const restoreLibrary = useCallback(() => {
-    if (!run) return;
-    startDiscovery({ goalId: run.goal_id, prompt: run.request, requestLabel: run.request });
-  }, [run, startDiscovery]);
-
-  const candidate: Candidate | null = useMemo(() => {
-    if (!run) return null;
-    if (!run.candidates?.length) return null;
-    return run.candidates.find((c) => c.digest === selectedDigest) ?? run.candidates[0];
-  }, [run, selectedDigest]);
-
-  const essential = run?.ablation?.essential_components ?? [];
-  useEffect(() => {
-    if (essential.length > 0 && !essential.includes(cfChoice)) {
-      setCfChoice(essential[0]);
-    }
-  }, [essential, cfChoice]);
 
   if (mode === 'landing') {
     return (
@@ -256,6 +280,13 @@ export default function Discover({ goals, health, bootError, onOpenComponent, on
           onOpenMap={onOpenMap}
           onOpenBenchmark={onOpenBenchmark}
           onOpenMethod={onOpenMethod}
+          onOpenAtlas={onOpenAtlas}
+          onOpenConnections={onOpenConnections}
+          onOpenChallenges={onOpenChallenges}
+          onOpenOnboarding={openOnboarding}
+          savedGoals={savedGoals}
+          toggleSavedGoal={toggleSavedGoal}
+          uiMode={uiMode}
           health={health}
           bootError={bootError}
         />
@@ -279,6 +310,11 @@ export default function Discover({ goals, health, bootError, onOpenComponent, on
                   </span>
                   <span>Counterfactual: re-running the full proof pipeline</span>
                 </>
+              ) : runningTweaks.includeLatent === false ? (
+                <>
+                  <span className="cf-chip">advertised-only</span>
+                  <span>Searching advertised contracts only — no latent roles</span>
+                </>
               ) : (
                 <>
                   <Spinner size={14} />
@@ -296,7 +332,8 @@ export default function Discover({ goals, health, bootError, onOpenComponent, on
             <Info size={15} />
             <p>
               Every candidate plan is executed in a fresh isolated worker and judged by independent validators on visible,
-              held-out and adversarial cases. Nothing is reported until it actually runs.
+              held-out and adversarial cases. Nothing is reported until it actually runs. Keep this tab open while the run
+              executes — closing the stream cancels it before it is recorded.
             </p>
           </div>
         </div>
@@ -368,49 +405,26 @@ export default function Discover({ goals, health, bootError, onOpenComponent, on
     );
   }
 
-  if (mode === 'error' || !run) {
-    return (
-      <div className="discover discover--workspace">
-        <div className="page-shell">
-          <div className="ws-topbar">
-            <button type="button" className="back-btn" onClick={resetToLanding}>
-              <ArrowLeft size={15} /> Back
+  return (
+    <div className="discover discover--workspace">
+      <div className="page-shell">
+        <div className="ws-topbar">
+          <button type="button" className="back-btn" onClick={resetToLanding}>
+            <ArrowLeft size={15} /> Back
+          </button>
+        </div>
+        <div className="error-card card">
+          <Eyebrow tone="accent">Run failed</Eyebrow>
+          <h1>The discovery run could not complete.</h1>
+          <p>{errorMsg || 'An unknown error occurred.'}</p>
+          <div className="error-card__actions">
+            <button type="button" className="btn btn--primary" onClick={resetToLanding}>
+              Start again
             </button>
-          </div>
-          <div className="error-card card">
-            <Eyebrow tone="accent">Run failed</Eyebrow>
-            <h1>The discovery run could not complete.</h1>
-            <p>{errorMsg || 'An unknown error occurred.'}</p>
-            <div className="error-card__actions">
-              <button type="button" className="btn btn--primary" onClick={resetToLanding}>
-                Start again
-              </button>
-            </div>
           </div>
         </div>
       </div>
-    );
-  }
-
-  return (
-    <Workspace
-      run={run}
-      candidate={candidate}
-      selectedDigest={selectedDigest}
-      onSelectDigest={(d) => {
-        setSelectedDigest(d);
-        setSelectedNodeId(null);
-      }}
-      selectedNodeId={selectedNodeId}
-      onSelectNode={setSelectedNodeId}
-      fromHistory={fromHistory}
-      cfChoice={cfChoice}
-      setCfChoice={setCfChoice}
-      onCounterfactual={counterfactual}
-      onRestore={restoreLibrary}
-      onReset={resetToLanding}
-      onOpenComponent={onOpenComponent}
-    />
+    </div>
   );
 }
 
@@ -433,6 +447,13 @@ function Landing({
   onOpenMap,
   onOpenBenchmark,
   onOpenMethod,
+  onOpenAtlas,
+  onOpenConnections,
+  onOpenChallenges,
+  onOpenOnboarding,
+  savedGoals,
+  toggleSavedGoal,
+  uiMode,
   health,
   bootError,
 }: {
@@ -450,9 +471,19 @@ function Landing({
   onOpenMap: () => void;
   onOpenBenchmark: () => void;
   onOpenMethod: () => void;
+  onOpenAtlas: () => void;
+  onOpenConnections: () => void;
+  onOpenChallenges: () => void;
+  onOpenOnboarding: () => void;
+  savedGoals: string[];
+  toggleSavedGoal: (id: string) => void;
+  uiMode: 'beginner' | 'researcher';
   health: Health | null;
   bootError: string | null;
 }) {
+  const saved = useMemo(() => goals.filter((g) => savedGoals.includes(g.id)), [goals, savedGoals]);
+  const ordered = useMemo(() => [...goals].sort((a, b) => Number(savedGoals.includes(b.id)) - Number(savedGoals.includes(a.id))), [goals, savedGoals]);
+
   return (
     <div className="landing">
       <section className="hero">
@@ -475,8 +506,9 @@ function Landing({
             Discover what becomes <em>possible.</em>
           </h1>
           <p className="hero__lede">
-            MORI searches a library of typed computational components — including the uses they were never advertised for — then
-            proves the result is a real, necessary capability. If nothing survives, it says so.
+            {uiMode === 'beginner'
+              ? 'Describe what you want to make possible in plain words. MORI searches a library of computational components — including uses they were never advertised for — then runs and proves the result. If nothing survives, it says so.'
+              : 'MORI searches 53 typed components across advertised and latent contracts, executes candidate DAGs in an isolated worker against independent oracles, and certifies necessity relative to the declared library — or records a negative result.'}
           </p>
 
           <div className="composer">
@@ -519,7 +551,7 @@ function Landing({
                   )
                 ) : (
                   <span className="composer__preview composer__preview--idle">
-                    <CornerDownLeft size={13} /> Deterministic matcher · any unsupported request gets a clear no
+                    <CornerDownLeft size={13} /> Deterministic matcher · press <Kbd>/</Kbd> to focus, <Kbd>Enter</Kbd> to run
                   </span>
                 )}
               </div>
@@ -534,91 +566,171 @@ function Landing({
               The API is not reachable yet ({bootError}). Start it with <code>uv run mori serve</code>.
             </p>
           )}
+          <div className="hero__helpers">
+            <button type="button" className="text-btn hero__tour-link" onClick={onOpenOnboarding}>
+              <CircleHelp size={14} /> Not sure where to start? Take the 3-step tour
+            </button>
+            {health && (
+              <span className="hero__engine-note">
+                {health.components} components · {health.operators} operators · {health.latent_roles} latent roles · runs locally
+              </span>
+            )}
+          </div>
         </div>
       </section>
 
-      <section className="challenges page-shell">
+      {saved.length > 0 && (
+        <section className="saved-goals page-shell">
+          <div className="saved-goals__head">
+            <Eyebrow>
+              <Star size={12} /> Pinned goals
+            </Eyebrow>
+            <p>Starred goals stay at the top of the list and are remembered on this device.</p>
+          </div>
+          <div className="saved-goals__row">
+            {saved.map((g) => (
+              <div key={g.id} className={cx('saved-goal', `tone-edge-${g.accent}`)}>
+                <button type="button" className="saved-goal__main" onClick={() => onPickGoal(g)}>
+                  <AccentDot tone={g.accent} size={7} />
+                  <span>
+                    <strong>{g.question}</strong>
+                    <small>{g.family} · {g.expected_class === 'latent' ? 'latent target' : 'composed target'}</small>
+                  </span>
+                  <ArrowRight size={14} />
+                </button>
+                <button
+                  type="button"
+                  className="star-btn star-btn--sm is-saved"
+                  onClick={() => toggleSavedGoal(g.id)}
+                  aria-label={`Unpin ${g.short_title}`}
+                  title="Unpin goal"
+                >
+                  <Star size={14} fill="currentColor" />
+                </button>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
+      <section className="challenges page-shell" id="goal-contracts">
         <div className="challenges__head">
           <div>
-            <Eyebrow>Four working challenges</Eyebrow>
+            <Eyebrow>{saved.length > 0 ? 'Goal contracts' : 'Four working challenges'}</Eyebrow>
             <h2 className="challenges__title">Pick a capability to discover.</h2>
           </div>
           <p className="challenges__note">
-            Each challenge runs the same live pipeline: typed search, isolated execution, adversarial proof, and a necessity
-            certificate.
+            Each one runs the same live pipeline: typed search, isolated execution, adversarial proof and a necessity certificate.
+            Star a goal to pin it above.
           </p>
         </div>
-        <div className="challenge-grid">
-          {goals.map((g, i) => {
-            const counts = g.suite_counts || {};
-            const total = Object.values(counts).reduce((a, b) => a + b, 0);
-            return (
-              <button
-                key={g.id}
-                type="button"
-                className={cx('challenge', `tone-edge-${g.accent}`)}
-                onClick={() => onPickGoal(g)}
-              >
-                <div className="challenge__top">
-                  <span className="challenge__num">{String(i + 1).padStart(2, '0')}</span>
-                  <span className="challenge__family">
-                    <AccentDot tone={g.accent} size={7} /> {g.family}
-                  </span>
-                  <span className={cx('challenge__class', g.expected_class === 'latent' ? 'is-latent' : 'is-composed')}>
-                    {g.expected_class === 'latent' ? (
-                      <>
-                        <Sparkles size={11} /> latent target
-                      </>
-                    ) : (
-                      'composed target'
-                    )}
-                  </span>
-                </div>
-                <h3 className="challenge__question">{g.question}</h3>
-                <p className="challenge__summary">{g.summary}</p>
-                <div className="challenge__foot">
-                  <span className="challenge__meta">
-                    {counts.visible ?? 0} visible · {counts.holdout ?? 0} held-out · {counts.adversarial ?? 0} adversarial
-                    {total ? ` · ${total} cases` : ''}
-                  </span>
-                  <span className="challenge__go">
-                    Run discovery <ArrowUpRight size={15} />
-                  </span>
-                </div>
-              </button>
-            );
-          })}
-        </div>
-        {goals.length === 0 && (
+        {goals.length === 0 ? (
           <div className="challenges__empty">
             {bootError ? 'Waiting for the MORI API…' : 'Loading goal contracts…'}
           </div>
+        ) : (
+          <div className="challenge-grid">
+            {ordered.map((g, i) => {
+              const counts = g.suite_counts || {};
+              const total = Object.values(counts).reduce((a, b) => a + b, 0);
+              const isSaved = savedGoals.includes(g.id);
+              return (
+                <article key={g.id} className={cx('challenge', `tone-edge-${g.accent}`)}>
+                  <button type="button" className="challenge__main" onClick={() => onPickGoal(g)}>
+                    <span className="challenge__top">
+                      <span className="challenge__num">{String(i + 1).padStart(2, '0')}</span>
+                      <span className="challenge__family">
+                        <AccentDot tone={g.accent} size={7} /> {g.family}
+                      </span>
+                      <span className={cx('challenge__class', g.expected_class === 'latent' ? 'is-latent' : 'is-composed')}>
+                        {g.expected_class === 'latent' ? (
+                          <>
+                            <Sparkles size={11} /> latent target
+                          </>
+                        ) : (
+                          'composed target'
+                        )}
+                      </span>
+                    </span>
+                    <span className="challenge__question" role="heading" aria-level={3}>
+                      {g.question}
+                    </span>
+                    <span className="challenge__summary">{g.summary}</span>
+                    <span className="challenge__foot">
+                      <span className="challenge__meta">
+                        {counts.visible ?? 0} visible · {counts.holdout ?? 0} held-out · {counts.adversarial ?? 0} adversarial
+                        {total ? ` · ${total} cases` : ''}
+                      </span>
+                      <span className="challenge__go">
+                        Run discovery <ArrowUpRight size={15} />
+                      </span>
+                    </span>
+                  </button>
+                  <button
+                    type="button"
+                    className={cx('challenge__star', isSaved && 'is-saved')}
+                    onClick={() => toggleSavedGoal(g.id)}
+                    aria-pressed={isSaved}
+                    aria-label={isSaved ? `Unpin ${g.short_title} from saved goals` : `Save ${g.short_title} to pinned goals`}
+                    title={isSaved ? 'Pinned goal' : 'Pin this goal'}
+                  >
+                    <Star size={16} fill={isSaved ? 'currentColor' : 'none'} />
+                  </button>
+                </article>
+              );
+            })}
+          </div>
         )}
+      </section>
+
+      <section className="explore-strip page-shell" aria-label="Explore MORI">
+        <div className="explore-strip__head">
+          <Eyebrow>The studio around the search</Eyebrow>
+          <h2>More than a one-shot answer.</h2>
+        </div>
+        <div className="explore-grid">
+          <button type="button" className="explore-card explore-card--atlas" onClick={onOpenAtlas}>
+            <span className="explore-card__icon"><LibraryBig size={17} /></span>
+            <strong>Discovery Atlas</strong>
+            <span>Every recorded run: verified, composed, failed or counterfactual. Star, annotate and compare.</span>
+            <span className="explore-card__go">Open Atlas <ArrowRight size={13} /></span>
+          </button>
+          <button type="button" className="explore-card explore-card--connections" onClick={onOpenConnections}>
+            <span className="explore-card__icon"><Waypoints size={17} /></span>
+            <strong>Unexpected Connections</strong>
+            <span>Pairings derived from declared contracts — always labelled hypothesis, never shown as validated.</span>
+            <span className="explore-card__go">Browse hypotheses <ArrowRight size={13} /></span>
+          </button>
+          <button type="button" className="explore-card explore-card--challenges" onClick={onOpenChallenges}>
+            <span className="explore-card__icon"><Target size={17} /></span>
+            <strong>Challenges</strong>
+            <span>Four guided experiments. Progress is computed from real runs in your library.</span>
+            <span className="explore-card__go">Take a challenge <ArrowRight size={13} /></span>
+          </button>
+        </div>
       </section>
 
       <section className="how page-shell">
         <div className="how__steps">
           <div className="how__step">
             <span className="how__num">01</span>
+            <h4>Interpret the goal</h4>
+            <p>A deterministic reading maps your request to a formal contract and the requirements that must be bound to real evidence.</p>
+          </div>
+          <div className="how__step">
+            <span className="how__num">02</span>
             <h4>Search two contracts</h4>
             <p>Every component declares what it is advertised to do — and, where sound, the latent role its algorithm already satisfies.</p>
           </div>
           <div className="how__step">
-            <span className="how__num">02</span>
-            <h4>Validate in isolation</h4>
-            <p>Candidates become declarative DAGs, executed in a fresh guarded worker and judged by independent oracles on hidden suites.</p>
-          </div>
-          <div className="how__step">
             <span className="how__num">03</span>
-            <h4>Certify necessity</h4>
-            <p>No singleton, no advertised-only plan, every component essential under ablation, bit-identical replay, tested validator.</p>
+            <h4>Validate and certify</h4>
+            <p>Candidates run in a fresh guarded worker, judged by independent oracles on hidden suites, then tested for necessity.</p>
           </div>
         </div>
         <div className="how__links">
           <button type="button" className="link-card" onClick={onOpenMap}>
-            <span className="link-card__icon">
-              <Sparkles size={16} />
-            </span>
+            <span className="link-card__icon"><Network size={16} /></span>
             <span>
               <strong>Explore the capability map</strong>
               <span>{health ? `${health.components} components · ${health.operators} operators · ${health.latent_roles} latent roles` : 'Browse components and their typed contracts'}</span>
@@ -626,9 +738,7 @@ function Landing({
             <ArrowUpRight size={16} />
           </button>
           <button type="button" className="link-card" onClick={onOpenBenchmark}>
-            <span className="link-card__icon">
-              <ShieldCheck size={16} />
-            </span>
+            <span className="link-card__icon"><ShieldCheck size={16} /></span>
             <span>
               <strong>Read the measured benchmark</strong>
               <span>Six methods, the same hidden cases, real numbers and honest boundaries</span>
@@ -636,12 +746,10 @@ function Landing({
             <ArrowUpRight size={16} />
           </button>
           <button type="button" className="link-card" onClick={onOpenMethod}>
-            <span className="link-card__icon">
-              <Info size={16} />
-            </span>
+            <span className="link-card__icon"><BookOpen size={16} /></span>
             <span>
               <strong>Read the method</strong>
-              <span>Operational definition, formal contract, limitations and references</span>
+              <span>Operational definition, evidence levels, reasoning separation and limitations</span>
             </span>
             <ArrowUpRight size={16} />
           </button>
@@ -654,6 +762,9 @@ function Landing({
             <Eyebrow>
               <History size={12} /> Recent runs · persisted locally
             </Eyebrow>
+            <button type="button" className="text-btn" onClick={onOpenAtlas}>
+              View all in Atlas <ArrowRight size={12} />
+            </button>
           </div>
           <div className="recent__list">
             {recent.map((r) => (
@@ -677,549 +788,5 @@ function Landing({
         </section>
       )}
     </div>
-  );
-}
-
-// ---------------------------------------------------------------------------
-// Workspace
-// ---------------------------------------------------------------------------
-
-function Workspace({
-  run,
-  candidate,
-  selectedDigest,
-  onSelectDigest,
-  selectedNodeId,
-  onSelectNode,
-  fromHistory,
-  cfChoice,
-  setCfChoice,
-  onCounterfactual,
-  onRestore,
-  onReset,
-  onOpenComponent,
-}: {
-  run: RunRecord;
-  candidate: Candidate | null;
-  selectedDigest: string | null;
-  onSelectDigest: (d: string) => void;
-  selectedNodeId: string | null;
-  onSelectNode: (id: string | null) => void;
-  fromHistory: boolean;
-  cfChoice: string;
-  setCfChoice: (v: string) => void;
-  onCounterfactual: (id: string) => void;
-  onRestore: () => void;
-  onReset: () => void;
-  onOpenComponent: (id: string) => void;
-}) {
-  const isCF = run.mode === 'counterfactual';
-  const tone = run.classification === 'latent' ? 'lavender' : run.classification === 'composed' ? 'sage' : 'clay';
-  const cert = run.certificate;
-  const essential = run.ablation?.essential_components ?? [];
-  const staleChoice = !essential.includes(cfChoice);
-  const cfId = staleChoice ? essential[0] ?? '' : cfChoice;
-
-  return (
-    <div className={cx('discover discover--workspace', `ws-tone-${tone}`)}>
-      <div className="page-shell page-shell--wide">
-        <div className="ws-topbar">
-          <button type="button" className="back-btn" onClick={onReset}>
-            <ArrowLeft size={15} /> New discovery
-          </button>
-          <div className="ws-topbar__meta">
-            {fromHistory && <span className="meta-chip">Loaded from history</span>}
-            {isCF && (
-              <span className="cf-chip">
-                <X size={12} /> counterfactual · without {run.excluded_components.join(', ')}
-              </span>
-            )}
-            <span className="meta-chip meta-chip--mono">{run.id}</span>
-            <span className="meta-chip">{clockTime(run.created_at)}</span>
-          </div>
-        </div>
-
-        <header className="ws-request">
-          <div className="ws-request__main">
-            <Eyebrow tone="accent">
-              <AccentDot tone={run.accent} size={7} /> {run.family} · {run.goal_short_title}
-            </Eyebrow>
-            <h1>{run.request}</h1>
-          </div>
-          <div className="ws-request__stats">
-            <div className="stat">
-              <span className="stat__val">{formatMs(run.timings?.total_ms)}</span>
-              <span className="stat__label">total wall time</span>
-            </div>
-            <div className="stat">
-              <span className="stat__val">{formatMs(run.timings?.search_ms)}</span>
-              <span className="stat__label">typed search</span>
-            </div>
-            <div className="stat">
-              <span className="stat__val">{String(run.search?.states_expanded ?? '—')}</span>
-              <span className="stat__label">states expanded</span>
-            </div>
-            <div className="stat">
-              <span className="stat__val">{run.candidates.length}</span>
-              <span className="stat__label">candidate{run.candidates.length === 1 ? '' : 's'}</span>
-            </div>
-          </div>
-        </header>
-
-        <CertificateCard run={run} tone={tone} onRestore={onRestore} />
-
-        <StageSection stages={run.stages} logs={run.logs} running={false} accent={run.accent} />
-
-        <div className="ws-grid">
-          <div className="ws-col ws-col--main">
-            <section className="card arch-card" aria-label="Synthesised architecture">
-              <div className="card__head">
-                <div>
-                  <Eyebrow>Synthesised architecture</Eyebrow>
-                  <h2>{candidate ? candidate.label : 'No candidate'}</h2>
-                </div>
-                {candidate && (
-                  <div className="arch-card__meta">
-                    <VerifiedBadge verified={candidate.verified} />
-                    {candidate.uses_latent && <LatentBadge label={`${candidate.latent_ops.length} latent operator${candidate.latent_ops.length === 1 ? '' : 's'}`} />}
-                    <span className="mono-label">{candidate.node_count} nodes</span>
-                  </div>
-                )}
-              </div>
-              {candidate ? (
-                <>
-                  <p className="arch-card__sequence">
-                    {candidate.sequence.map((op, i) => (
-                      <span key={`${op}-${i}`}>
-                        {i > 0 && <span className="seq-arrow">→</span>}
-                        <code className={op.includes('#') ? 'is-latent' : undefined}>{op}</code>
-                      </span>
-                    ))}
-                  </p>
-                  <PlanGraph candidate={candidate} goal={run.goal} selectedNodeId={selectedNodeId} onSelectNode={onSelectNode} />
-                </>
-              ) : (
-                <EmptyState title="No architecture to show">
-                  <p>The search found no type-valid plan over the available operators.</p>
-                </EmptyState>
-              )}
-            </section>
-
-            <div className="ws-col-row">
-              <section className="card candidates-card" aria-label="Candidates">
-                <div className="card__head">
-                  <div>
-                    <Eyebrow>Candidates</Eyebrow>
-                    <h2>{run.candidates.length} proposed</h2>
-                  </div>
-                  <span className="mono-label">post-ranked</span>
-                </div>
-                {run.candidates.length === 0 ? (
-                  <EmptyState title="No candidates">
-                    <p>Search exhausted the relevant operators without binding the inputs to every required output.</p>
-                  </EmptyState>
-                ) : (
-                  <div className="cand-list">
-                    {run.candidates.map((c) => {
-                      const active = candidate?.digest === c.digest;
-                      return (
-                        <button
-                          key={c.digest}
-                          type="button"
-                          className={cx('cand', active && 'cand--active', c.verified ? 'cand--ok' : 'cand--no')}
-                          onClick={() => onSelectDigest(c.digest)}
-                          aria-pressed={active}
-                        >
-                          <div className="cand__top">
-                            <span className="cand__label">{c.label}</span>
-                            <VerifiedBadge verified={c.verified} />
-                          </div>
-                          <div className="cand__bar" aria-hidden>
-                            <span className="cand__bar-fill" style={{ width: `${Math.round((c.passed / Math.max(1, c.total)) * 100)}%` }} />
-                          </div>
-                          <div className="cand__stats">
-                            <span>
-                              <strong>{c.passed}</strong>/{c.total} cases
-                            </span>
-                            <span>{c.node_count} nodes</span>
-                            <span>cost {c.cost_units.toFixed(1)}u</span>
-                            {c.uses_latent && <span className="cand__latent">latent</span>}
-                          </div>
-                          <div className="cand__suites">
-                            {(['visible', 'holdout', 'adversarial'] as const).map((s) => (
-                              <span key={s} className={cx('cand__suite', `suite-tag--${s}`, c.suites?.[s]?.fully_passed && 'is-full')}>
-                                {s === 'visible' ? 'vis' : s === 'holdout' ? 'hold' : 'adv'} {c.suites?.[s]?.passed ?? 0}/{c.suites?.[s]?.total ?? 0}
-                              </span>
-                            ))}
-                          </div>
-                          {!c.verified && c.first_failure?.counterexamples?.[0] && (
-                            <div className="cand__failure">{c.first_failure.counterexamples[0]}</div>
-                          )}
-                          <div className="cand__digest">
-                            <code>{shortDigest(c.digest, 16)}</code>
-                            <span>{c.wall_ms ? formatMs(c.wall_ms) : ''}</span>
-                          </div>
-                        </button>
-                      );
-                    })}
-                  </div>
-                )}
-                {run.surface_closure && run.certificate.classification === 'latent' && (
-                  <div className="cand-footnote">
-                    <div className="mini-label">Advertised-only alternative</div>
-                    {run.surface_closure.evaluated && run.surface_closure.evaluated.length > 0 ? (
-                      run.surface_closure.evaluated.map((e) => (
-                        <div key={e.digest} className="surface-mini-row">
-                          <span className="cand__label">{e.label}</span>
-                          <span>
-                            {e.passed}/{e.total} cases
-                          </span>
-                          <VerifiedBadge verified={e.verified} label={e.verified ? 'Verified' : 'Rejected'} />
-                        </div>
-                      ))
-                    ) : (
-                      <p>No type-valid advertised-only composition exists.</p>
-                    )}
-                    <p className="cand-footnote__text">
-                      The same planner with latent roles disabled cannot solve the goal; the rejection is real, not assumed.
-                    </p>
-                  </div>
-                )}
-              </section>
-
-              <NecessityCard
-                run={run}
-                essential={essential}
-                cfId={cfId}
-                setCfChoice={setCfChoice}
-                onCounterfactual={onCounterfactual}
-                onRestore={onRestore}
-              />
-            </div>
-          </div>
-
-          <div className="ws-col ws-col--proof">
-            <ProofView run={run} candidate={candidate} onExclude={onCounterfactual} excludeBusy={false} />
-            {candidate && candidate.verified && (
-              <div className="next-step card">
-                <div>
-                  <Eyebrow>Keep going</Eyebrow>
-                  <p>Inspect the components behind this capability, or see how the six methods compare on the same hidden cases.</p>
-                </div>
-                <div className="next-step__actions">
-                  <button type="button" className="btn btn--ghost" onClick={() => onOpenComponent(candidate.nodes.find((n) => n.is_latent)?.component_id ?? candidate.nodes[0].component_id)}>
-                    Inspect a component <ArrowUpRight size={15} />
-                  </button>
-                </div>
-              </div>
-            )}
-          </div>
-        </div>
-
-        <div className="scope-note">
-          <Info size={14} />
-          <p>
-            <strong>Scope of the claim.</strong> {cert.scope_note || 'Emergence and necessity are certified relative to the declared 53-component library and this goal contract — not as a claim of world-first novelty.'}
-          </p>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-// ---------------------------------------------------------------------------
-// Certificate banner
-// ---------------------------------------------------------------------------
-
-function CertificateCard({ run, tone, onRestore }: { run: RunRecord; tone: string; onRestore: () => void }) {
-  const cert = run.certificate;
-  const isNoViable = run.classification === 'no_viable_capability';
-  const isCF = run.mode === 'counterfactual';
-  const [showAllChecks, setShowAllChecks] = useState(false);
-
-  return (
-    <section className={cx('cert', `cert--${tone}`, `tone-edge-${tone}`)} aria-label="Necessity certificate">
-      <div className="cert__badge">
-        {run.classification === 'latent' ? <Sparkles size={18} strokeWidth={1.7} /> : run.classification === 'composed' ? <Check size={18} strokeWidth={2} /> : <X size={18} strokeWidth={2} />}
-      </div>
-      <div className="cert__main">
-        <div className="cert__eyebrow-row">
-          <Eyebrow>{isCF ? 'Counterfactual result' : 'Necessity certificate'}</Eyebrow>
-          <span className={cx('cert__stamp', cert.all_passed ? 'is-ok' : 'is-no')}>
-            {cert.all_passed ? (
-              <>
-                <Check size={11} strokeWidth={2.8} /> {cert.checks.length}/{cert.checks.length} checks passed
-              </>
-            ) : (
-              <>
-                <X size={11} strokeWidth={2.8} /> not certified
-              </>
-            )}
-          </span>
-        </div>
-        <h2 className="cert__headline">
-          {isNoViable ? (
-            <>
-              No viable capability <em>discovered.</em>
-            </>
-          ) : run.classification === 'latent' ? (
-            <>
-              A latent capability, <em>certified.</em>
-            </>
-          ) : (
-            <>
-              A composed capability, <em>verified.</em>
-            </>
-          )}
-        </h2>
-        <p className="cert__claim">{isCF && run.counterfactual ? run.counterfactual.reason : cert.claim}</p>
-
-        {isNoViable && isCF && (
-          <div className="cert__cf">
-            <div className="cert__cf-row">
-              <span className="mini-label">Removed from library</span>
-              <div className="cert__chips">
-                {run.excluded_components.map((c) => (
-                  <code key={c} className="exclude-chip">
-                    {c}
-                  </code>
-                ))}
-              </div>
-            </div>
-            <div className="cert__cf-row">
-              <span className="mini-label">What survived validation</span>
-              <span className="cert__cf-value">
-                {run.counterfactual?.candidates_found ?? 0} proposed · {run.counterfactual?.verified ?? 0} verified
-              </span>
-            </div>
-            {run.counterfactual?.candidates && run.counterfactual.candidates.length > 0 && (
-              <div className="cert__cf-row cert__cf-row--col">
-                <span className="mini-label">Why each candidate was rejected</span>
-                {run.counterfactual.candidates.map((c) => (
-                  <div key={c.digest} className="cf-rejected">
-                    <div className="cf-rejected__head">
-                      <span className="cand__label">{c.label}</span>
-                      <span>
-                        {c.passed}/{c.total} cases
-                      </span>
-                      <span className="mono-label">{shortDigest(c.digest)}</span>
-                    </div>
-                    {c.failures && c.failures[0] && <p className="cf-rejected__msg">{c.failures[0].counterexamples?.[0] || c.failures[0].failed_checks?.join(', ')}</p>}
-                  </div>
-                ))}
-              </div>
-            )}
-            <div className="cert__cf-actions">
-              <button type="button" className="btn btn--primary" onClick={onRestore}>
-                <RotateCcw size={14} /> Restore full library &amp; re-run
-              </button>
-              <span className="cert__cf-note">
-                A clear negative is a result. The excluded operator was necessary for this capability.
-              </span>
-            </div>
-          </div>
-        )}
-
-        {!isNoViable && cert.verified_plan && (
-          <div className="cert__verified">
-            <div className="cert__sig">
-              <span className="mini-label">Verified plan · {cert.verified_plan.node_count} operators</span>
-              <div className="seq-inline">
-                {cert.verified_plan.sequence.map((op, i) => (
-                  <span key={`${op}-${i}`}>
-                    {i > 0 && <span className="seq-arrow">→</span>}
-                    <code className={op.includes('#') ? 'is-latent' : undefined}>{op}</code>
-                  </span>
-                ))}
-              </div>
-            </div>
-            {cert.latent_contributions && cert.latent_contributions.length > 0 && (
-              <div className="cert__latent">
-                {cert.latent_contributions.map((lc) => (
-                  <div key={lc.node_id} className="latent-callout">
-                    <div className="latent-callout__head">
-                      <LatentBadge label="Latent contribution" />
-                      <span className="latent-callout__node">{lc.node_id}</span>
-                    </div>
-                    <div className="latent-callout__title">{lc.title}</div>
-                    <p className="latent-callout__summary">{lc.contribution}.</p>
-                    {lc.guarantee && (
-                      <p className="latent-callout__guarantee">
-                        <strong>Guarantee:</strong> {lc.guarantee}
-                      </p>
-                    )}
-                  </div>
-                ))}
-              </div>
-            )}
-          </div>
-        )}
-
-        {!isNoViable && cert.latent_contributions && cert.latent_contributions.length > 0 && (
-          <details className="cert__rationale">
-            <summary>Why the latent reuse is sound</summary>
-            {cert.latent_contributions.map((lc) => (
-              <div key={lc.node_id} className="cert__rationale-body">
-                <p>{lc.rationale}</p>
-                {lc.assumptions?.length > 0 && (
-                  <ul>
-                    {lc.assumptions.map((a, i) => (
-                      <li key={i}>{a}</li>
-                    ))}
-                  </ul>
-                )}
-              </div>
-            ))}
-          </details>
-        )}
-      </div>
-
-      <div className="cert__checks">
-        <div className="mini-label">Certificate checks</div>
-        <ul className="cert-check-list">
-          {(showAllChecks || isNoViable ? cert.checks : cert.checks.slice(0, 5)).map((chk) => (
-            <li key={chk.name}>
-              <span className={cx('cert-check__mark', chk.passed ? 'is-ok' : 'is-no')}>
-                {chk.passed ? <Check size={11} strokeWidth={2.8} /> : <X size={11} strokeWidth={2.8} />}
-              </span>
-              <div>
-                <span className="cert-check__name">{prettyLabel(chk.name)}</span>
-                <span className="cert-check__detail">{chk.detail}</span>
-              </div>
-            </li>
-          ))}
-        </ul>
-        {!isNoViable && cert.checks.length > 5 && (
-          <button type="button" className="text-btn" onClick={() => setShowAllChecks((v) => !v)}>
-            {showAllChecks ? 'Show fewer checks' : `Show all ${cert.checks.length} checks`}
-          </button>
-        )}
-      </div>
-    </section>
-  );
-}
-
-// ---------------------------------------------------------------------------
-// Necessity / counterfactual card
-// ---------------------------------------------------------------------------
-
-function NecessityCard({
-  run,
-  essential,
-  cfId,
-  setCfChoice,
-  onCounterfactual,
-  onRestore,
-}: {
-  run: RunRecord;
-  essential: string[];
-  cfId: string;
-  setCfChoice: (v: string) => void;
-  onCounterfactual: (id: string) => void;
-  onRestore: () => void;
-}) {
-  const isNoViable = run.classification === 'no_viable_capability';
-  const sing = run.singleton;
-  const surf = run.surface_closure;
-  const abl = run.ablation;
-  const repro = run.reproducibility;
-  const audit = run.validator_audit;
-
-  return (
-    <section className="card necessity-card" aria-label="Necessity and counterfactual">
-      <div className="card__head">
-        <div>
-          <Eyebrow>Necessity</Eyebrow>
-          <h2>{isNoViable ? 'Counterfactual' : 'Why it is emergent'}</h2>
-        </div>
-      </div>
-
-      {isNoViable ? (
-        <>
-          <p className="necessity__lede">
-            With <code>{run.excluded_components.join(', ')}</code> removed from the library, the planner proposed{' '}
-            {run.counterfactual?.candidates_found ?? 0} candidate{(run.counterfactual?.candidates_found ?? 0) === 1 ? '' : 's'} and{' '}
-            <strong>none survived validation</strong>. That is what necessity looks like from the other side.
-          </p>
-          <ul className="necessity-facts">
-            <li className="is-fail">
-              <X size={13} strokeWidth={2.4} />
-              <span>Verified capability without the removed component</span>
-            </li>
-            <li className="is-fail">
-              <X size={13} strokeWidth={2.4} />
-              <span>Surface or latent substitute found</span>
-            </li>
-            <li className="is-ok">
-              <Check size={13} strokeWidth={2.4} />
-              <span>Rejected candidates carry concrete counterexamples</span>
-            </li>
-          </ul>
-          <button type="button" className="btn btn--ghost btn--full" onClick={onRestore}>
-            <RotateCcw size={14} /> Restore the full library
-          </button>
-        </>
-      ) : (
-        <>
-          <ul className="necessity-facts">
-            <li className={sing?.pass ? 'is-ok' : 'is-fail'}>
-              {sing?.pass ? <Check size={13} /> : <X size={13} />}
-              <span>
-                <strong>No singleton</strong> — {sing?.candidates_found ?? 0} single-operator plans bind inputs to outputs
-              </span>
-            </li>
-            <li className={surf?.pass ? 'is-ok' : 'is-fail'}>
-              {surf?.pass ? <Check size={13} /> : <X size={13} />}
-              <span>
-                <strong>No advertised-only plan</strong> — {surf ? `${surf.verified}/${surf.candidates_evaluated} surface candidates verified` : 'not run'}
-              </span>
-            </li>
-            <li className={abl?.all_essential ? 'is-ok' : 'is-fail'}>
-              {abl?.all_essential ? <Check size={13} /> : <X size={13} />}
-              <span>
-                <strong>{abl ? `${abl.essential_components.length}/${abl.components_tested}` : '—'} essential</strong> — every component
-                needed under leave-one-out ablation
-              </span>
-            </li>
-            <li className={repro?.reproducible ? 'is-ok' : 'is-fail'}>
-              {repro?.reproducible ? <Check size={13} /> : <X size={13} />}
-              <span>
-                <strong>Reproducible</strong> — identical hashes in fresh worker {repro?.rerun_worker_pid ?? '—'}
-              </span>
-            </li>
-            <li className={audit?.all_correct ? 'is-ok' : 'is-fail'}>
-              {audit?.all_correct ? <Check size={13} /> : <X size={13} />}
-              <span>
-                <strong>Validator tested</strong> — {audit?.mutants_rejected ?? 0}/{audit?.mutants_tested ?? 0} corrupted outputs rejected
-              </span>
-            </li>
-          </ul>
-
-          {essential.length > 0 && (
-            <div className="cf-box">
-              <div className="mini-label">Counterfactual lab</div>
-              <p className="cf-box__text">Remove a component and watch the capability disappear — run the full pipeline for real.</p>
-              <div className="cf-box__controls">
-                <select
-                  aria-label="Component to remove"
-                  value={cfId}
-                  onChange={(e) => setCfChoice(e.target.value)}
-                  className="select"
-                >
-                  {essential.map((id) => (
-                    <option key={id} value={id}>
-                      {id}
-                    </option>
-                  ))}
-                </select>
-                <button type="button" className="btn btn--primary btn--sm" onClick={() => cfId && onCounterfactual(cfId)} disabled={!cfId}>
-                  <Play size={13} /> Re-run without it
-                </button>
-              </div>
-            </div>
-          )}
-        </>
-      )}
-    </section>
   );
 }

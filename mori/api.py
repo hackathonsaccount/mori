@@ -12,7 +12,7 @@ from typing import Any
 
 from fastapi import FastAPI, HTTPException, Query, Request
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse, JSONResponse, PlainTextResponse, StreamingResponse
+from fastapi.responses import FileResponse, JSONResponse, PlainTextResponse, Response, StreamingResponse
 from pydantic import BaseModel, Field
 
 from . import __version__
@@ -22,6 +22,21 @@ from .goals import GOALS, GOAL_ORDER, goal_summary, get_goal, match_goal
 from .json_safe import sanitize_json
 from .pipeline import DiscoveryCancelled, run_discovery
 from .storage import RunStore, default_store
+from .studio_core import (
+    attach_studio_fields,
+    compare_runs,
+    predict_counterfactual,
+    replay_events,
+    reproduce_compare,
+)
+from .studio_exports import certificate_html, certificate_markdown, certificate_report, repro_bundle
+from .studio_library import (
+    atlas_entries,
+    build_challenges,
+    build_connections,
+    failed_archive,
+    lineage_for_run,
+)
 
 ROOT = Path(__file__).resolve().parents[1]
 BENCHMARK_DIR = ROOT / "benchmark" / "results"
@@ -123,13 +138,27 @@ def component(component_id: str) -> dict[str, Any]:
 class DiscoverRequest(BaseModel):
     prompt: str | None = Field(None, max_length=2000)
     goal_id: str | None = None
-    exclude_components: list[str] = Field(default_factory=list)
+    exclude_components: list[str] = Field(default_factory=list, max_length=20)
+    include_latent: bool = True
+    max_candidates: int = Field(10, ge=1, le=20)
+
+
+def _validate_excludes(exclude_components: list[str]) -> list[str]:
+    cleaned = list(dict.fromkeys(c.strip() for c in exclude_components if isinstance(c, str) and c.strip()))
+    if len(cleaned) > 20:
+        raise HTTPException(status_code=400, detail="At most 20 components can be removed in one counterfactual")
+    known = {c["id"] for c in build_catalog()["components"]}
+    unknown = [c for c in cleaned if c not in known]
+    if unknown:
+        raise HTTPException(status_code=400, detail=f"Unknown component(s): {', '.join(unknown)}. They are not in the declared library.")
+    return cleaned
 
 
 @app.post("/api/discover")
 def discover_sync(body: DiscoverRequest) -> dict[str, Any]:
     match: dict[str, Any] | None = None
     goal_id = body.goal_id
+    excluded = _validate_excludes(body.exclude_components)
     if goal_id is None:
         if not body.prompt:
             raise HTTPException(status_code=400, detail="Provide either prompt or goal_id")
@@ -148,8 +177,12 @@ def discover_sync(body: DiscoverRequest) -> dict[str, Any]:
     run = run_discovery(
         goal_id,
         request=(body.prompt or goal.question).strip(),
-        exclude_components=body.exclude_components,
+        exclude_components=excluded,
+        include_latent=body.include_latent,
+        max_candidates=body.max_candidates,
+        match=match,
     )
+    run = attach_studio_fields(run, match=match)
     _store().save_run(run)
     return sanitize_json({"status": "ok", "match": match, "run": run})
 
@@ -160,10 +193,13 @@ async def discover_stream(
     prompt: str | None = Query(None, max_length=2000),
     goal_id: str | None = Query(None),
     exclude: list[str] = Query(default_factory=list),
+    include_latent: bool = Query(True),
+    max_candidates: int = Query(10, ge=1, le=20),
 ) -> StreamingResponse:
     loop = asyncio.get_running_loop()
     match_payload: dict[str, Any] | None = None
     resolved_goal_id = goal_id
+    exclude = _validate_excludes(exclude)
 
     if resolved_goal_id is None:
         if not prompt:
@@ -205,9 +241,13 @@ async def discover_stream(
                 resolved_goal_id,
                 request=run_request,
                 exclude_components=list(exclude),
+                include_latent=include_latent,
+                max_candidates=max_candidates,
+                match=match_payload,
                 on_event=emit,
                 should_cancel=cancelled.is_set,
             )
+            run = attach_studio_fields(run, match=match_payload)
             _store().save_run(run)
             emit(
                 {
@@ -232,7 +272,7 @@ async def discover_stream(
 
     async def event_stream():
         try:
-            yield _sse("open", {"type": "open", "goal_id": resolved_goal_id, "exclude": list(exclude)})
+            yield _sse("open", {"type": "open", "goal_id": resolved_goal_id, "exclude": list(exclude), "include_latent": include_latent})
             while True:
                 if await request.is_disconnected():
                     cancelled.set()
@@ -265,6 +305,17 @@ async def discover_stream(
 # ---------------------------------------------------------------------------
 
 
+def _get_run_or_404(run_id: str) -> dict[str, Any]:
+    run = _store().get_run(run_id)
+    if run is None:
+        raise HTTPException(status_code=404, detail=f"Unknown run: {run_id}")
+    return run
+
+
+def _enriched_run(run_id: str) -> dict[str, Any]:
+    return attach_studio_fields(_get_run_or_404(run_id))
+
+
 @app.get("/api/runs")
 def runs(limit: int = Query(20, ge=1, le=100), goal_id: str | None = None) -> dict[str, Any]:
     return {"runs": _store().list_runs(limit=limit, goal_id=goal_id)}
@@ -272,10 +323,243 @@ def runs(limit: int = Query(20, ge=1, le=100), goal_id: str | None = None) -> di
 
 @app.get("/api/runs/{run_id}")
 def run_detail(run_id: str) -> dict[str, Any]:
-    run = _store().get_run(run_id)
-    if run is None:
-        raise HTTPException(status_code=404, detail=f"Unknown run: {run_id}")
-    return run
+    return sanitize_json(_enriched_run(run_id))
+
+
+# ---------------------------------------------------------------------------
+# Discovery Studio: interpretation, DNA, replay, lineage, exports, reproduce
+# ---------------------------------------------------------------------------
+
+
+@app.get("/api/runs/{run_id}/interpretation")
+def run_interpretation(run_id: str) -> dict[str, Any]:
+    return sanitize_json(_enriched_run(run_id)["interpretation"])
+
+
+@app.get("/api/runs/{run_id}/dna")
+def run_dna(run_id: str) -> dict[str, Any]:
+    return sanitize_json(_enriched_run(run_id)["dna"])
+
+
+@app.get("/api/runs/{run_id}/replay")
+def run_replay(run_id: str) -> dict[str, Any]:
+    return sanitize_json(replay_events(_enriched_run(run_id)))
+
+
+@app.get("/api/runs/{run_id}/lineage")
+def run_lineage(run_id: str) -> dict[str, Any]:
+    run = _enriched_run(run_id)
+    others = _store().list_full_runs(limit=300)
+    return sanitize_json(lineage_for_run(run, others))
+
+
+@app.get("/api/runs/{run_id}/certificate")
+def run_certificate(
+    run_id: str,
+    format: str = Query("json", pattern="^(json|markdown|html)$"),
+    download: bool = Query(False),
+) -> Response:
+    run = _enriched_run(run_id)
+    report = certificate_report(run)
+    if format == "markdown":
+        content, media, ext = certificate_markdown(report), "text/markdown; charset=utf-8", "md"
+    elif format == "html":
+        content, media, ext = certificate_html(report), "text/html; charset=utf-8", "html"
+    else:
+        content, media, ext = json.dumps(sanitize_json(report), indent=2, ensure_ascii=False), "application/json", "json"
+    headers = {"Content-Disposition": f'attachment; filename="mori-certificate-{run_id}.{ext}"'} if download else {}
+    return Response(content=content, media_type=media, headers=headers)
+
+
+@app.get("/api/runs/{run_id}/bundle")
+def run_bundle(run_id: str) -> Response:
+    run = _enriched_run(run_id)
+    bundle = sanitize_json(repro_bundle(run))
+    content = json.dumps(bundle, indent=2, ensure_ascii=False)
+    return Response(
+        content=content,
+        media_type="application/json",
+        headers={"Content-Disposition": f'attachment; filename="mori-repro-{run_id}.json"'},
+    )
+
+
+@app.post("/api/runs/{run_id}/reproduce")
+def run_reproduce(run_id: str) -> dict[str, Any]:
+    original = _enriched_run(run_id)
+    fresh = run_discovery(
+        original["goal_id"],
+        request=original.get("request") or get_goal(original["goal_id"]).question,
+        exclude_components=list(original.get("excluded_components") or []),
+        include_latent=bool(original.get("include_latent", True)),
+    )
+    fresh = attach_studio_fields(fresh)
+    _store().save_run(fresh)
+    comparison = reproduce_compare(original, fresh)
+    return sanitize_json(
+        {
+            "original_run_id": run_id,
+            "fresh_run": fresh,
+            "comparison": comparison,
+        }
+    )
+
+
+class AnnotationRequest(BaseModel):
+    starred: bool | None = None
+    note: str | None = Field(None, max_length=4000)
+    tags: list[str] | None = Field(None, max_length=20)
+
+
+@app.get("/api/runs/{run_id}/annotation")
+def get_annotation(run_id: str) -> dict[str, Any]:
+    _get_run_or_404(run_id)
+    ann = _store().get_annotation(run_id)
+    return ann or {"run_id": run_id, "starred": False, "note": "", "tags": [], "updated_at": None}
+
+
+@app.put("/api/runs/{run_id}/annotation")
+def put_annotation(run_id: str, body: AnnotationRequest) -> dict[str, Any]:
+    _get_run_or_404(run_id)
+    if body.tags is not None:
+        for t in body.tags:
+            if len(str(t)) > 40:
+                raise HTTPException(status_code=400, detail="Each tag must be at most 40 characters")
+    return sanitize_json(_store().set_annotation(run_id, starred=body.starred, note=body.note, tags=body.tags))
+
+
+# ---------------------------------------------------------------------------
+# Atlas, connections, challenges, failed archive
+# ---------------------------------------------------------------------------
+
+
+@app.get("/api/atlas")
+def atlas(
+    q: str | None = Query(None, max_length=200),
+    classification: str | None = Query(None, max_length=40),
+    goal_id: str | None = Query(None, max_length=40),
+    starred: bool | None = Query(None),
+) -> dict[str, Any]:
+    all_runs = _store().list_full_runs(limit=300)
+    notes = _store().all_annotations()
+    payload = atlas_entries(all_runs, notes)
+    entries = payload["entries"]
+    if q:
+        needle = q.strip().lower()
+        entries = [
+            e
+            for e in entries
+            if needle in " ".join(
+                [
+                    e.get("name") or "",
+                    e.get("description") or "",
+                    e.get("request") or "",
+                    " ".join(e.get("tags") or []),
+                    " ".join(e["architecture"].get("component_names") or []),
+                    e["architecture"].get("sequence") and " ".join(e["architecture"]["sequence"]) or "",
+                ]
+            ).lower()
+        ]
+    if classification:
+        entries = [e for e in entries if e.get("classification") == classification]
+    if goal_id:
+        entries = [e for e in entries if e.get("goal_id") == goal_id]
+    if starred is not None:
+        entries = [e for e in entries if bool(e.get("starred")) == starred]
+    return sanitize_json({"entries": entries, "stats": payload["stats"], "total": payload["total"], "filtered": len(entries)})
+
+
+@app.put("/api/annotations/{run_id}")
+def put_annotation_alias(run_id: str, body: AnnotationRequest) -> dict[str, Any]:
+    return put_annotation(run_id, body)
+
+
+@app.get("/api/connections")
+def connections() -> dict[str, Any]:
+    return sanitize_json(build_connections())
+
+
+@app.get("/api/archive/failed")
+def archive_failed() -> dict[str, Any]:
+    return sanitize_json(failed_archive(_store().list_full_runs(limit=300)))
+
+
+@app.get("/api/challenges")
+def challenges() -> dict[str, Any]:
+    return sanitize_json(build_challenges(_store().list_full_runs(limit=300)))
+
+
+# ---------------------------------------------------------------------------
+# Counterfactual Laboratory
+# ---------------------------------------------------------------------------
+
+
+class CounterfactualPredictRequest(BaseModel):
+    run_id: str
+    exclude_components: list[str] = Field(default_factory=list, max_length=20)
+    include_latent: bool = True
+
+
+@app.post("/api/counterfactual/predict")
+def counterfactual_predict(body: CounterfactualPredictRequest) -> dict[str, Any]:
+    run = _enriched_run(body.run_id)
+    excluded = _validate_excludes(body.exclude_components)
+    return sanitize_json(predict_counterfactual(run, excluded, body.include_latent))
+
+
+class CounterfactualCompareRequest(BaseModel):
+    a_run_id: str
+    b_run_id: str
+
+
+@app.post("/api/counterfactual/compare")
+def counterfactual_compare(body: CounterfactualCompareRequest) -> dict[str, Any]:
+    a = _enriched_run(body.a_run_id)
+    b = _enriched_run(body.b_run_id)
+    return sanitize_json(compare_runs(a, b))
+
+
+class CounterfactualRequest(BaseModel):
+    base_run_id: str | None = None
+    goal_id: str | None = None
+    prompt: str | None = Field(None, max_length=2000)
+    exclude_components: list[str] = Field(default_factory=list, max_length=20)
+    include_latent: bool = True
+    max_candidates: int = Field(10, ge=1, le=20)
+
+
+@app.post("/api/counterfactual")
+def counterfactual_run(body: CounterfactualRequest) -> dict[str, Any]:
+    base: dict[str, Any] | None = None
+    if body.base_run_id:
+        base = _enriched_run(body.base_run_id)
+        base = attach_studio_fields(base)
+    goal_id = body.goal_id or (base.get("goal_id") if base else None)
+    if not goal_id:
+        raise HTTPException(status_code=400, detail="Provide base_run_id or goal_id")
+    if goal_id not in GOALS:
+        raise HTTPException(status_code=404, detail=f"Unknown goal: {goal_id}")
+    excluded = _validate_excludes(body.exclude_components)
+    if not excluded and body.include_latent:
+        raise HTTPException(status_code=400, detail="Choose at least one component to remove, or disable latent roles for an advertised-only experiment.")
+    request = (body.prompt or (base.get("request") if base else None) or get_goal(goal_id).question).strip()
+    run = run_discovery(
+        goal_id,
+        request=request,
+        exclude_components=excluded,
+        include_latent=body.include_latent,
+        max_candidates=body.max_candidates,
+    )
+    run = attach_studio_fields(run)
+    _store().save_run(run)
+    comparison = compare_runs(base, run) if base else None
+    return sanitize_json(
+        {
+            "status": "ok",
+            "run": run,
+            "baseline_run_id": base.get("id") if base else None,
+            "comparison": comparison,
+        }
+    )
 
 
 # ---------------------------------------------------------------------------
@@ -352,6 +636,31 @@ def method() -> dict[str, Any]:
             "composed": "A verified plan exists that uses only advertised contracts (or a surface-only verified plan exists). No necessity-of-latent claim is made.",
             "no_viable_capability": "No candidate plan survived validation. Rejections are reported with concrete counterexamples.",
         },
+        "evidence_levels": {
+            "note": "KNOWN, COMPOSED, EMERGENT and VERIFIED are separate claims and are never used interchangeably.",
+            "known": "Achievable by a single existing component/operator; tested by the singleton search. KNOWN can coexist with VERIFIED.",
+            "composed": "Produced by a verified combination of advertised component contracts. Makes no latent-necessity claim.",
+            "emergent": "Relative to the declared library: a verified plan relies on a latent affordance, no advertised-only composition survives, and every used component is essential under leave-one-out ablation, with fresh-worker reproducibility and a mutation-audited validator.",
+            "verified": "The candidate plan passed every recorded visible, held-out and adversarial case in independent validation. VERIFIED is orthogonal to COMPOSED/EMERGENT.",
+        },
+        "reasoning_separation": {
+            "reasoning_layer": "Deterministic local goal interpretation, requirement decomposition and explanation. It may describe the contract and suggest hypotheses; it never executes or certifies a capability.",
+            "deterministic_engine": "Typed best-first search, type unification, constraint checks, candidate ranking, execution sandbox and adversarial proof lab. No AI output is used as validation evidence.",
+            "proof_lab": "Independent goal oracles, fresh isolated worker execution, mutation audit, reproducibility replay, singleton/advertised-only closure and leave-one-out ablation produce the certificate.",
+            "rule": "No model certifies its own output and no unrestricted generated code is executed: plans are declarative DAGs of registered deterministic operators.",
+        },
+        "studio_features": [
+            "Discovery Studio: goal space, requirement map, interactive capability landscape, candidate science cards and evidence views.",
+            "Discovery DNA: deterministic visual fingerprint of a recorded discovery and its construction decisions.",
+            "Discovery Replay: play/pause/step/scrub timeline built only from recorded stage and log events.",
+            "Counterfactual Laboratory: prediction clearly separated from real re-executed experiments; multi-component removal and advertised-only search.",
+            "Discovery Atlas: searchable, sortable, comparable library with annotations persisted in SQLite.",
+            "Discovery Lineage: structural relationships between recorded experiments, not claims of scientific lineage.",
+            "Unexpected Connections: explicitly labelled hypotheses derived from declared contracts only.",
+            "Proof Certificates: JSON, Markdown and printable HTML reports plus reproducibility bundles and one-click re-verification.",
+            "Failed Discovery Archive: rejected candidates and counterfactual failures preserved with counterexamples and next steps.",
+            "Discovery Challenges: goal-based challenges whose progress is computed from real stored runs.",
+        ],
         "references": [
             {"title": "ToolLLM: Facilitating Large Language Models to Master 16000+ Real-world APIs", "venue": "ICLR 2024", "url": "https://arxiv.org/abs/2307.16789"},
             {"title": "AFlow: Automating Agentic Workflow Generation", "venue": "ICLR 2025", "url": "https://arxiv.org/abs/2410.10762"},

@@ -32,6 +32,7 @@ from .goals import Goal, goal_summary, get_goal
 from .goals.base import TestCase, suite_counts
 from .json_safe import sanitize_json
 from .planner import PlannedCandidate, Plan, SearchResult, discover
+from .studio_core import attach_studio_fields
 
 STAGE_ORDER = ("decompose", "search", "synthesise", "execute", "adversarial", "certify")
 
@@ -317,6 +318,8 @@ def run_discovery(
     should_cancel: Callable[[], bool] | None = None,
     registry: Registry = REGISTRY,
     max_candidates: int = 10,
+    include_latent: bool = True,
+    match: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Run the full discovery + proof pipeline and return the persisted run shape."""
     goal = get_goal(goal_id)
@@ -346,8 +349,9 @@ def run_discovery(
         "goal_short_title": goal.short_title,
         "family": goal.family,
         "accent": goal.accent,
-        "mode": "counterfactual" if excluded else "discovery",
+        "mode": "counterfactual" if (excluded or not include_latent) else "discovery",
         "excluded_components": excluded,
+        "include_latent": include_latent,
         "status": "running",
         "classification": None,
         "goal": goal_summary(goal),
@@ -397,6 +401,7 @@ def run_discovery(
             "output_ports": [{"key": p.key, "type": str(p.type), "qualities": list(p.qualities)} for p in goal.outputs],
             "suite_counts": counts,
             "excluded_components": excluded,
+            "include_latent": include_latent,
             "goal": goal_public,
         },
     )
@@ -404,19 +409,26 @@ def run_discovery(
     rec.log("decompose", f"Test plan: {counts['visible']} visible + {counts['holdout']} holdout + {counts['adversarial']} adversarial cases (hidden expected values are never shown to the planner or executor).")
     if excluded:
         rec.log("decompose", f"Counterfactual mode: removing {', '.join(excluded)} from the operator library before search.", kind="warn")
+    if not include_latent:
+        rec.log("decompose", "Counterfactual mode: latent roles disabled — only advertised component contracts are visible to the planner.", kind="warn")
     run["timings"]["decompose_ms"] = _ms(t_stage)
 
     # ------------------------------------------------------------------
     # 2. Search
     # ------------------------------------------------------------------
     t_stage = time.perf_counter()
-    rec.stage("search", "running", f"Searching {len(registry)} components · {len(registry.operators(include_latent=True))} operators (surface + latent)")
+    rec.stage(
+        "search",
+        "running",
+        f"Searching {len(registry)} components · {len(registry.operators(include_latent=include_latent))} operators "
+        + ("(advertised only)" if not include_latent else "(surface + latent)"),
+    )
     rec.check_cancelled()
     search: SearchResult = discover(
         registry,
         goal.inputs,
         goal.outputs,
-        include_latent=True,
+        include_latent=include_latent,
         excluded_ops=excluded,
         max_candidates=max_candidates,
     )
@@ -632,7 +644,7 @@ def run_discovery(
     rec.check_cancelled()
     ablation: dict[str, Any] | None = None
     if primary is not None:
-        ablation = lab.ablation_check(primary)
+        ablation = lab.ablation_check(primary, include_latent=include_latent)
         essential = len(ablation["essential_components"])
         total_components = ablation["components_tested"]
         for t in ablation["tests"]:
@@ -645,15 +657,22 @@ def run_discovery(
         )
         run["ablation"] = ablation
     counterfactual: dict[str, Any] | None = None
-    if excluded:
+    if excluded or not include_latent:
+        conditions = []
+        if excluded:
+            conditions.append(f"removing {', '.join(excluded)}")
+        if not include_latent:
+            conditions.append("disabling latent roles (advertised-only search)")
+        condition_text = " and ".join(conditions)
         counterfactual = {
             "excluded_components": excluded,
+            "include_latent": include_latent,
             "classification": "viable" if primary is not None else "no_viable_capability",
             "reason": (
-                f"A verified replacement plan remains after removing {', '.join(excluded)}."
+                f"A verified replacement plan remains after {condition_text}."
                 if primary is not None
                 else (
-                    f"After removing {', '.join(excluded)}, "
+                    f"After {condition_text}, "
                     + (
                         "the planner produced no type-valid plan."
                         if not search.candidates
@@ -733,4 +752,5 @@ def run_discovery(
     run["status"] = "complete"
     run["completed_at"] = _now_iso()
     rec._cancel.set()  # stop the cancellation watcher thread, if any
+    run = attach_studio_fields(run, match=match)
     return sanitize_json(run)

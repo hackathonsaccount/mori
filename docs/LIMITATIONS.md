@@ -31,7 +31,7 @@ MORI is built to make precise, checkable claims. This page states what those cla
 - The validator mutation audit confirms the validators catch specific plausible corruptions; it cannot prove they catch every possible corruption.
 - Sensor p-values use a deterministic circular-shift surrogate with 249 permutations and a fixed seed (1729). This is a calibrated permutation test for the modelled cases, not a universal statistical guarantee; small-sample or unusual autocorrelation cases could differ.
 - Energy depends on `scipy.optimize.milp` (HiGHS) for its reference optimum; results are checked within declared policy tolerance on the deterministic cases. MIP solver versions could affect edge cases in other scenarios.
-- All 58 repository tests and the recorded 43-case benchmark pass on the capture machine; determinism is verified via identical fresh-worker output hashes, but floating-point/platform details could vary on other BLAS/LAPACK builds.
+- All 64 repository tests and the recorded 43-case benchmark pass on the capture machine; determinism is verified via identical fresh-worker output hashes, but floating-point/platform details could vary on other BLAS/LAPACK builds.
 
 ## 5. Sandbox and security scope
 
@@ -64,7 +64,20 @@ MORI is built to make precise, checkable claims. This page states what those cla
 
 ## 8. Product scope
 
-- Local-first single-user tool: no accounts, auth, rate limiting or cloud deployment hardening. `data/mori.sqlite3` is local state; clearing it resets recent runs.
+- Local-first single-user tool: no accounts, auth, rate limiting or cloud deployment hardening. `data/mori.sqlite3` is local state; clearing it resets recent runs, pins/notes stored with runs, and challenge progress computed from stored runs.
 - No streaming of partial component results; discovery runs synchronously in the API process (or via SSE for progress) with the worker subprocess doing plan execution.
-- Frontend offers no light/dark toggle, mobile-optimized touch layouts beyond responsive CSS, or i18n; it is optimized for the local desktop demo.
+- The frontend is responsive and browser-QA'd at desktop, tablet and mobile widths, with keyboard focus handling, Escape-to-dismiss onboarding and `prefers-reduced-motion` support. It offers no dark-mode toggle or i18n.
 - No external tool marketplace or dynamic component loading; the registry is populated by trusted package imports at startup.
+
+## 9. Discovery Studio boundaries
+
+- **Interpretation is not understanding.** `mori/reasoning.py` is deterministic, rule-based decomposition into requirement templates. It is explicitly non-certifying and does not add open-ended language understanding.
+- **No AI self-certification.** Any AI reasoning layer can only interpret or propose hypotheses. Verification comes from deterministic search, execution in the sandboxed worker, independent goal oracles and the proof lab.
+- **Unexpected Connections are hypotheses only.** The `/api/connections` and Connections page compare declared static contracts (types, preconditions, guarantees, latent roles) across the 53 components and propose untested pairs. They are labelled HYPOTHESIS ONLY and carry no evidence level; they must be run through discovery to be tested.
+- **Lineage is structural overlap.** It compares recorded plan architectures and component overlaps; it is not causal ancestry or evidence of conceptual influence.
+- **Counterfactual predictions are not results.** `/api/counterfactual/predict` extrapolates from recorded evidence and is labelled as a prediction. Only `POST /api/counterfactual` runs a fresh pipeline execution; its new run id, candidate results and comparison are shown separately. Predictions can be wrong for the new search path.
+- **Replay is a record viewer.** It steps through stored stage events and checks; it does not re-run the plan. Reproduce re-executes the verified plan in fresh workers and reports the comparison.
+- **Certificates and bundles are scoped.** Exported JSON/Markdown/HTML certificates and reproduction bundles package recorded evidence for inspection. They are necessity evidence relative to the declared 53-component library and tested cases, not independent scientific certification or external audit.
+- **Failed Discovery Archive is bounded negative evidence.** It lists stored `no_viable_capability` runs with their rejected candidates; because search is bounded, absence of a verified run is not a proof that no plan exists outside the configured bounds.
+- **Candidate labels are assigned only from real data.** `KNOWN` means a single registered component; `COMPOSED` means advertised contracts; `EMERGENT` means a verified plan using a declared latent role; `VERIFIED` requires passed validation in the stored run.
+- **Challenges are computed, not tracked separately.** Progress and best runs are derived from runs actually stored in `data/mori.sqlite3`.
