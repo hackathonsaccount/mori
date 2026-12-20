@@ -22,7 +22,16 @@ from dataclasses import dataclass, field
 from typing import Any, Iterable, Sequence
 
 from .executor import run_jobs
-from .goals.base import CaseCheck, Goal, TestCase, aggregate_checks, check
+from .goals.base import (
+    CaseCheck,
+    Goal,
+    TestCase,
+    aggregate_checks,
+    check,
+    ordered_suite_names,
+    is_context_suite,
+    suite_rank,
+)
 from .planner import PlannedCandidate, Plan, SearchResult, discover
 
 REPRO_TIMEOUT_S = 90.0
@@ -273,8 +282,7 @@ class ProofLab:
 
     @staticmethod
     def _first_failure(raw_cases: list[dict[str, Any]], checks: list[CaseCheck]) -> dict[str, Any] | None:
-        # Prefer a visible failure for reporting, otherwise the first failure in suite order.
-        priority = {"visible": 0, "holdout": 1, "adversarial": 2}
+        # Prefer a context-suite failure for reporting, otherwise the first failure in canonical suite order.
         failed = [
             (c, raw)
             for c, raw in zip(checks, raw_cases)
@@ -282,7 +290,7 @@ class ProofLab:
         ]
         if not failed:
             return None
-        failed.sort(key=lambda pair: (priority.get(pair[0].suite, 3), pair[0].case_id))
+        failed.sort(key=lambda pair: (suite_rank(pair[0].suite), pair[0].case_id))
         c, raw = failed[0]
         return {
             "case_id": c.case_id,
@@ -313,7 +321,7 @@ class ProofLab:
             "execution_ms": raw.get("wall_ms"),
             "output_hashes": raw.get("output_hashes"),
         }
-        if case.suite == "visible":
+        if is_context_suite(case.suite):
             detail["context"] = self.goal.public_context(case)
         else:
             detail["context"] = None
@@ -345,7 +353,7 @@ class ProofLab:
     def validator_audit(self, ev: PlanEvaluation, max_cases_per_suite: int = 1) -> dict[str, Any]:
         """Run the goal's mutants through the validator and check it catches every one."""
         chosen: list[TestCase] = []
-        for suite in ("visible", "holdout", "adversarial"):
+        for suite in ordered_suite_names(self.cases):
             suite_cases = [c for c in self.cases if c.suite == suite]
             chosen.extend(suite_cases[:max_cases_per_suite])
         records: list[dict[str, Any]] = []
@@ -523,6 +531,9 @@ class ProofLab:
             "candidates_found": s.candidates_found,
             "exhausted": s.exhausted,
             "max_expansions": 2400,
+            "prune_reasons": dict(getattr(s, "prune_reasons", {}) or {}),
+            "unique_recipes": int(getattr(s, "unique_recipes", 0) or 0),
+            "unique_sequences": int(getattr(s, "unique_sequences", 0) or 0),
         }
 
     def singleton_check(self) -> dict[str, Any]:
@@ -671,9 +682,10 @@ class ProofLab:
         evals = self.evaluate_many(res.candidates) if res.candidates else []
         verified = [e for e in evals if e.verified]
         if res.candidates:
+            suite_names = ordered_suite_names(self.cases)
             reason = (
-                f"{len(verified)} of {len(evals)} synthesised candidate(s) survived all visible, holdout and "
-                f"adversarial tests."
+                f"{len(verified)} of {len(evals)} synthesised candidate(s) survived all "
+                f"{', '.join(suite_names[:-1])}{' and ' if len(suite_names) > 1 else ''}{suite_names[-1] if suite_names else 'declared'} tests."
                 if verified
                 else f"All {len(evals)} synthesised candidate(s) were rejected by independent validation; none "
                 "satisfies the goal across every test suite."
@@ -702,7 +714,9 @@ class ProofLab:
 def _suites_detail(agg: dict[str, Any]) -> str:
     suites = agg.get("suites") or {}
     parts = []
-    for name in ("visible", "holdout", "adversarial"):
+    names = [n for n in suites.keys() if n in ("visible", "development", "public", "holdout", "heldout", "adversarial")]
+    names += [n for n in suites.keys() if n not in names]
+    for name in names:
         s = suites.get(name)
         if s:
             parts.append(f"{name} {s['passed']}/{s['total']}")
@@ -929,11 +943,18 @@ def build_certificate(
             "verified plan. Novelty is claimed only with respect to this library's declared surface contracts."
         )
     elif classification == "composed":
-        claim = (
-            "This capability is a validated composition of advertised component contracts: it passes every visible, "
-            "held-out and adversarial test, reproduces in a fresh worker and is not solved by any single operator. "
-            "It is classified as composed, not latent."
-        )
+        if singleton_ok and gem_ok:
+            claim = (
+                "This capability is a validated composition of advertised component contracts: it passes every visible, "
+                "held-out and adversarial test, reproduces in a fresh worker and is not solved by any single operator. "
+                "It is classified as composed, not latent."
+            )
+        else:
+            claim = (
+                "This capability is classified as composed, not latent: a verified plan passes every visible, held-out "
+                "and adversarial test and reproduces in a fresh worker, but one or more full emergence/necessity checks "
+                "did not pass (for example, a single operator also solves the goal). No latent-emergence claim is made."
+            )
     else:
         claim = (
             "The plan passes validation, but the full necessity claim could not be certified. "

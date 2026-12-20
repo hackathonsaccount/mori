@@ -1,0 +1,64 @@
+{
+  "method": "surface_graph_search",
+  "goal_id": "cargo_latent_selection",
+  "goal_title": "Solve an additive budget selection problem via the latent knapsack role",
+  "goal_short_title": "Latent budget selection",
+  "goal_family": "Optimization",
+  "available": true,
+  "verified": false,
+  "visible_only_success": false,
+  "classification": null,
+  "certified": false,
+  "candidates_proposed": 0,
+  "valid_plans": 0,
+  "invalid_plans": 0,
+  "verified_plans": 0,
+  "tests_passed": 0,
+  "tests_total": 11,
+  "pass_rate": 0.0,
+  "suite_counts": {
+    "development": 2,
+    "public": 3,
+    "heldout": 4,
+    "adversarial": 2
+  },
+  "suites": {
+    "development": {
+      "passed": 0,
+      "total": 2
+    },
+    "public": {
+      "passed": 0,
+      "total": 3
+    },
+    "heldout": {
+      "passed": 0,
+      "total": 4
+    },
+    "adversarial": {
+      "passed": 0,
+      "total": 2
+    }
+  },
+  "search_ms": 0.291,
+  "execution_ms": null,
+  "total_ms": 0.29,
+  "states_expanded": 1,
+  "llm_ms": null,
+  "llm_tokens": null,
+  "peak_rss_bytes": null,
+  "uses_latent": false,
+  "failures": [],
+  "notes": "Surface-only search produced no type-valid plan.",
+  "details": {
+    "search": {
+      "states_generated": 1,
+      "states_expanded": 1,
+      "states_pruned": 0,
+      "operators_available": 0,
+      "candidates_found": 0
+    },
+    "proposed": [],
+    "all_candidates": []
+  }
+}

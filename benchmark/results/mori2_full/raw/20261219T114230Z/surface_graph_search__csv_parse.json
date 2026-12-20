@@ -1,0 +1,403 @@
+{
+  "method": "surface_graph_search",
+  "goal_id": "csv_parse",
+  "goal_title": "Parse a raw CSV file into a typed table",
+  "goal_short_title": "Typed CSV ingest",
+  "goal_family": "Data & text",
+  "available": true,
+  "verified": true,
+  "visible_only_success": false,
+  "classification": null,
+  "certified": false,
+  "candidates_proposed": 1,
+  "valid_plans": 1,
+  "invalid_plans": 0,
+  "verified_plans": 1,
+  "tests_passed": 11,
+  "tests_total": 11,
+  "pass_rate": 1.0,
+  "suite_counts": {
+    "development": 2,
+    "public": 3,
+    "heldout": 4,
+    "adversarial": 2
+  },
+  "suites": {
+    "development": {
+      "passed": 2,
+      "total": 2
+    },
+    "public": {
+      "passed": 3,
+      "total": 3
+    },
+    "heldout": {
+      "passed": 4,
+      "total": 4
+    },
+    "adversarial": {
+      "passed": 2,
+      "total": 2
+    }
+  },
+  "search_ms": 0.695,
+  "execution_ms": 92.79,
+  "total_ms": 93.48,
+  "states_expanded": 1,
+  "llm_ms": null,
+  "llm_tokens": null,
+  "peak_rss_bytes": 31571968,
+  "uses_latent": false,
+  "failures": [],
+  "notes": "",
+  "details": {
+    "cases": [
+      {
+        "case_id": "csv_parse-development-01",
+        "suite": "development",
+        "passed": true,
+        "checks": [
+          {
+            "name": "outputs_are_object",
+            "passed": true,
+            "detail": "plan returned a structured output object"
+          },
+          {
+            "name": "required_outputs_present",
+            "passed": true,
+            "detail": "all required goal outputs are present"
+          },
+          {
+            "name": "no_unexpected_outputs",
+            "passed": true,
+            "detail": "output keys match the goal contract"
+          },
+          {
+            "name": "table_matches_oracle",
+            "passed": true,
+            "detail": "table matches the independent reference oracle"
+          }
+        ],
+        "counterexamples": []
+      },
+      {
+        "case_id": "csv_parse-development-02",
+        "suite": "development",
+        "passed": true,
+        "checks": [
+          {
+            "name": "outputs_are_object",
+            "passed": true,
+            "detail": "plan returned a structured output object"
+          },
+          {
+            "name": "required_outputs_present",
+            "passed": true,
+            "detail": "all required goal outputs are present"
+          },
+          {
+            "name": "no_unexpected_outputs",
+            "passed": true,
+            "detail": "output keys match the goal contract"
+          },
+          {
+            "name": "table_matches_oracle",
+            "passed": true,
+            "detail": "table matches the independent reference oracle"
+          }
+        ],
+        "counterexamples": []
+      },
+      {
+        "case_id": "csv_parse-public-01",
+        "suite": "public",
+        "passed": true,
+        "checks": [
+          {
+            "name": "outputs_are_object",
+            "passed": true,
+            "detail": "plan returned a structured output object"
+          },
+          {
+            "name": "required_outputs_present",
+            "passed": true,
+            "detail": "all required goal outputs are present"
+          },
+          {
+            "name": "no_unexpected_outputs",
+            "passed": true,
+            "detail": "output keys match the goal contract"
+          },
+          {
+            "name": "table_matches_oracle",
+            "passed": true,
+            "detail": "table matches the independent reference oracle"
+          }
+        ],
+        "counterexamples": []
+      },
+      {
+        "case_id": "csv_parse-public-02",
+        "suite": "public",
+        "passed": true,
+        "checks": [
+          {
+            "name": "outputs_are_object",
+            "passed": true,
+            "detail": "plan returned a structured output object"
+          },
+          {
+            "name": "required_outputs_present",
+            "passed": true,
+            "detail": "all required goal outputs are present"
+          },
+          {
+            "name": "no_unexpected_outputs",
+            "passed": true,
+            "detail": "output keys match the goal contract"
+          },
+          {
+            "name": "table_matches_oracle",
+            "passed": true,
+            "detail": "table matches the independent reference oracle"
+          }
+        ],
+        "counterexamples": []
+      },
+      {
+        "case_id": "csv_parse-public-03",
+        "suite": "public",
+        "passed": true,
+        "checks": [
+          {
+            "name": "outputs_are_object",
+            "passed": true,
+            "detail": "plan returned a structured output object"
+          },
+          {
+            "name": "required_outputs_present",
+            "passed": true,
+            "detail": "all required goal outputs are present"
+          },
+          {
+            "name": "no_unexpected_outputs",
+            "passed": true,
+            "detail": "output keys match the goal contract"
+          },
+          {
+            "name": "table_matches_oracle",
+            "passed": true,
+            "detail": "table matches the independent reference oracle"
+          }
+        ],
+        "counterexamples": []
+      },
+      {
+        "case_id": "csv_parse-heldout-01",
+        "suite": "heldout",
+        "passed": true,
+        "checks": [
+          {
+            "name": "outputs_are_object",
+            "passed": true,
+            "detail": "plan returned a structured output object"
+          },
+          {
+            "name": "required_outputs_present",
+            "passed": true,
+            "detail": "all required goal outputs are present"
+          },
+          {
+            "name": "no_unexpected_outputs",
+            "passed": true,
+            "detail": "output keys match the goal contract"
+          },
+          {
+            "name": "table_matches_oracle",
+            "passed": true,
+            "detail": "table matches the independent reference oracle"
+          }
+        ],
+        "counterexamples": []
+      },
+      {
+        "case_id": "csv_parse-heldout-02",
+        "suite": "heldout",
+        "passed": true,
+        "checks": [
+          {
+            "name": "outputs_are_object",
+            "passed": true,
+            "detail": "plan returned a structured output object"
+          },
+          {
+            "name": "required_outputs_present",
+            "passed": true,
+            "detail": "all required goal outputs are present"
+          },
+          {
+            "name": "no_unexpected_outputs",
+            "passed": true,
+            "detail": "output keys match the goal contract"
+          },
+          {
+            "name": "table_matches_oracle",
+            "passed": true,
+            "detail": "table matches the independent reference oracle"
+          }
+        ],
+        "counterexamples": []
+      },
+      {
+        "case_id": "csv_parse-heldout-03",
+        "suite": "heldout",
+        "passed": true,
+        "checks": [
+          {
+            "name": "outputs_are_object",
+            "passed": true,
+            "detail": "plan returned a structured output object"
+          },
+          {
+            "name": "required_outputs_present",
+            "passed": true,
+            "detail": "all required goal outputs are present"
+          },
+          {
+            "name": "no_unexpected_outputs",
+            "passed": true,
+            "detail": "output keys match the goal contract"
+          },
+          {
+            "name": "table_matches_oracle",
+            "passed": true,
+            "detail": "table matches the independent reference oracle"
+          }
+        ],
+        "counterexamples": []
+      },
+      {
+        "case_id": "csv_parse-heldout-04",
+        "suite": "heldout",
+        "passed": true,
+        "checks": [
+          {
+            "name": "outputs_are_object",
+            "passed": true,
+            "detail": "plan returned a structured output object"
+          },
+          {
+            "name": "required_outputs_present",
+            "passed": true,
+            "detail": "all required goal outputs are present"
+          },
+          {
+            "name": "no_unexpected_outputs",
+            "passed": true,
+            "detail": "output keys match the goal contract"
+          },
+          {
+            "name": "table_matches_oracle",
+            "passed": true,
+            "detail": "table matches the independent reference oracle"
+          }
+        ],
+        "counterexamples": []
+      },
+      {
+        "case_id": "csv_parse-adversarial-01",
+        "suite": "adversarial",
+        "passed": true,
+        "checks": [
+          {
+            "name": "outputs_are_object",
+            "passed": true,
+            "detail": "plan returned a structured output object"
+          },
+          {
+            "name": "required_outputs_present",
+            "passed": true,
+            "detail": "all required goal outputs are present"
+          },
+          {
+            "name": "no_unexpected_outputs",
+            "passed": true,
+            "detail": "output keys match the goal contract"
+          },
+          {
+            "name": "table_matches_oracle",
+            "passed": true,
+            "detail": "table matches the independent reference oracle"
+          }
+        ],
+        "counterexamples": []
+      },
+      {
+        "case_id": "csv_parse-adversarial-02",
+        "suite": "adversarial",
+        "passed": true,
+        "checks": [
+          {
+            "name": "outputs_are_object",
+            "passed": true,
+            "detail": "plan returned a structured output object"
+          },
+          {
+            "name": "required_outputs_present",
+            "passed": true,
+            "detail": "all required goal outputs are present"
+          },
+          {
+            "name": "no_unexpected_outputs",
+            "passed": true,
+            "detail": "output keys match the goal contract"
+          },
+          {
+            "name": "table_matches_oracle",
+            "passed": true,
+            "detail": "table matches the independent reference oracle"
+          }
+        ],
+        "counterexamples": []
+      }
+    ],
+    "sequence": [
+      "csv_parse"
+    ],
+    "node_count": 1,
+    "latent_ops": [],
+    "sandbox_ok": true,
+    "search": {
+      "states_generated": 1,
+      "states_expanded": 1,
+      "states_pruned": 0,
+      "operators_available": 3,
+      "candidates_found": 1
+    },
+    "proposed": [
+      {
+        "sequence": [
+          "csv_parse"
+        ],
+        "node_count": 1,
+        "latent_ops": [],
+        "cost_units": 1.0
+      }
+    ],
+    "all_candidates": [
+      {
+        "label": "candidate-1",
+        "digest": "e337c50b944a663ff793f55397bc80d175ee8288d911647df64fceef48fcd432",
+        "verified": true,
+        "passed": 11,
+        "total": 11,
+        "sequence": [
+          "csv_parse"
+        ],
+        "uses_latent": false,
+        "latent_ops": [],
+        "first_failure": null
+      }
+    ]
+  }
+}

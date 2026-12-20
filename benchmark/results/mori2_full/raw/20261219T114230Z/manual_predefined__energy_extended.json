@@ -1,0 +1,509 @@
+{
+  "method": "manual_predefined",
+  "goal_id": "energy_extended",
+  "goal_title": "Battery peak-shaving under a hard import cap (extended split)",
+  "goal_short_title": "Battery peak-shaving (extended)",
+  "goal_family": "Energy",
+  "available": true,
+  "verified": true,
+  "visible_only_success": false,
+  "classification": null,
+  "certified": false,
+  "candidates_proposed": 1,
+  "valid_plans": 1,
+  "invalid_plans": 0,
+  "verified_plans": 1,
+  "tests_passed": 10,
+  "tests_total": 10,
+  "pass_rate": 1.0,
+  "suite_counts": {
+    "development": 2,
+    "public": 3,
+    "heldout": 3,
+    "adversarial": 2
+  },
+  "suites": {
+    "development": {
+      "passed": 2,
+      "total": 2
+    },
+    "public": {
+      "passed": 3,
+      "total": 3
+    },
+    "heldout": {
+      "passed": 3,
+      "total": 3
+    },
+    "adversarial": {
+      "passed": 2,
+      "total": 2
+    }
+  },
+  "search_ms": 0.0,
+  "execution_ms": 2051.19,
+  "total_ms": 2051.2,
+  "states_expanded": null,
+  "llm_ms": null,
+  "llm_tokens": null,
+  "peak_rss_bytes": 65110016,
+  "uses_latent": true,
+  "failures": [],
+  "notes": "Hand-authored plan encodes the answer. Upper bound, not discovery; planning time is 0 by definition.",
+  "details": {
+    "cases": [
+      {
+        "case_id": "ext-dev-1",
+        "suite": "development",
+        "passed": true,
+        "checks": [
+          {
+            "name": "schedule_present",
+            "passed": true,
+            "detail": "Schedule<Battery> artifact is present"
+          },
+          {
+            "name": "certificate_present",
+            "passed": true,
+            "detail": "ScheduleCertificate<Battery> artifact is present"
+          },
+          {
+            "name": "setpoint_count",
+            "passed": true,
+            "detail": "24 hourly setpoints"
+          },
+          {
+            "name": "physical_feasibility",
+            "passed": true,
+            "detail": "all hourly power limits, import bounds, state-of-charge bounds and the terminal reserve hold"
+          },
+          {
+            "name": "certificate_consistent",
+            "passed": true,
+            "detail": "certificate claims match independent replay"
+          },
+          {
+            "name": "optimality_vs_milp",
+            "passed": true,
+            "detail": "cost $148.74 is within 0.01% of the $148.72 MILP optimum"
+          },
+          {
+            "name": "final_answer_usable",
+            "passed": true,
+            "detail": "schedule is feasible and within the declared optimality tolerance"
+          }
+        ],
+        "counterexamples": []
+      },
+      {
+        "case_id": "ext-dev-2",
+        "suite": "development",
+        "passed": true,
+        "checks": [
+          {
+            "name": "schedule_present",
+            "passed": true,
+            "detail": "Schedule<Battery> artifact is present"
+          },
+          {
+            "name": "certificate_present",
+            "passed": true,
+            "detail": "ScheduleCertificate<Battery> artifact is present"
+          },
+          {
+            "name": "setpoint_count",
+            "passed": true,
+            "detail": "24 hourly setpoints"
+          },
+          {
+            "name": "physical_feasibility",
+            "passed": true,
+            "detail": "all hourly power limits, import bounds, state-of-charge bounds and the terminal reserve hold"
+          },
+          {
+            "name": "certificate_consistent",
+            "passed": true,
+            "detail": "certificate claims match independent replay"
+          },
+          {
+            "name": "optimality_vs_milp",
+            "passed": true,
+            "detail": "cost $139.90 is within 0.01% of the $139.88 MILP optimum"
+          },
+          {
+            "name": "final_answer_usable",
+            "passed": true,
+            "detail": "schedule is feasible and within the declared optimality tolerance"
+          }
+        ],
+        "counterexamples": []
+      },
+      {
+        "case_id": "ext-pub-1",
+        "suite": "public",
+        "passed": true,
+        "checks": [
+          {
+            "name": "schedule_present",
+            "passed": true,
+            "detail": "Schedule<Battery> artifact is present"
+          },
+          {
+            "name": "certificate_present",
+            "passed": true,
+            "detail": "ScheduleCertificate<Battery> artifact is present"
+          },
+          {
+            "name": "setpoint_count",
+            "passed": true,
+            "detail": "24 hourly setpoints"
+          },
+          {
+            "name": "physical_feasibility",
+            "passed": true,
+            "detail": "all hourly power limits, import bounds, state-of-charge bounds and the terminal reserve hold"
+          },
+          {
+            "name": "certificate_consistent",
+            "passed": true,
+            "detail": "certificate claims match independent replay"
+          },
+          {
+            "name": "optimality_vs_milp",
+            "passed": true,
+            "detail": "cost $165.07 is within 0.03% of the $165.02 MILP optimum"
+          },
+          {
+            "name": "final_answer_usable",
+            "passed": true,
+            "detail": "schedule is feasible and within the declared optimality tolerance"
+          }
+        ],
+        "counterexamples": []
+      },
+      {
+        "case_id": "ext-pub-2",
+        "suite": "public",
+        "passed": true,
+        "checks": [
+          {
+            "name": "schedule_present",
+            "passed": true,
+            "detail": "Schedule<Battery> artifact is present"
+          },
+          {
+            "name": "certificate_present",
+            "passed": true,
+            "detail": "ScheduleCertificate<Battery> artifact is present"
+          },
+          {
+            "name": "setpoint_count",
+            "passed": true,
+            "detail": "24 hourly setpoints"
+          },
+          {
+            "name": "physical_feasibility",
+            "passed": true,
+            "detail": "all hourly power limits, import bounds, state-of-charge bounds and the terminal reserve hold"
+          },
+          {
+            "name": "certificate_consistent",
+            "passed": true,
+            "detail": "certificate claims match independent replay"
+          },
+          {
+            "name": "optimality_vs_milp",
+            "passed": true,
+            "detail": "cost $140.71 is within 0.02% of the $140.69 MILP optimum"
+          },
+          {
+            "name": "final_answer_usable",
+            "passed": true,
+            "detail": "schedule is feasible and within the declared optimality tolerance"
+          }
+        ],
+        "counterexamples": []
+      },
+      {
+        "case_id": "ext-pub-3",
+        "suite": "public",
+        "passed": true,
+        "checks": [
+          {
+            "name": "schedule_present",
+            "passed": true,
+            "detail": "Schedule<Battery> artifact is present"
+          },
+          {
+            "name": "certificate_present",
+            "passed": true,
+            "detail": "ScheduleCertificate<Battery> artifact is present"
+          },
+          {
+            "name": "setpoint_count",
+            "passed": true,
+            "detail": "24 hourly setpoints"
+          },
+          {
+            "name": "physical_feasibility",
+            "passed": true,
+            "detail": "all hourly power limits, import bounds, state-of-charge bounds and the terminal reserve hold"
+          },
+          {
+            "name": "certificate_consistent",
+            "passed": true,
+            "detail": "certificate claims match independent replay"
+          },
+          {
+            "name": "optimality_vs_milp",
+            "passed": true,
+            "detail": "cost $182.95 is within 0.00% of the $182.95 MILP optimum"
+          },
+          {
+            "name": "final_answer_usable",
+            "passed": true,
+            "detail": "schedule is feasible and within the declared optimality tolerance"
+          }
+        ],
+        "counterexamples": []
+      },
+      {
+        "case_id": "ext-hold-1",
+        "suite": "heldout",
+        "passed": true,
+        "checks": [
+          {
+            "name": "schedule_present",
+            "passed": true,
+            "detail": "Schedule<Battery> artifact is present"
+          },
+          {
+            "name": "certificate_present",
+            "passed": true,
+            "detail": "ScheduleCertificate<Battery> artifact is present"
+          },
+          {
+            "name": "setpoint_count",
+            "passed": true,
+            "detail": "24 hourly setpoints"
+          },
+          {
+            "name": "physical_feasibility",
+            "passed": true,
+            "detail": "all hourly power limits, import bounds, state-of-charge bounds and the terminal reserve hold"
+          },
+          {
+            "name": "certificate_consistent",
+            "passed": true,
+            "detail": "certificate claims match independent replay"
+          },
+          {
+            "name": "optimality_vs_milp",
+            "passed": true,
+            "detail": "cost $156.42 is within 0.03% of the $156.37 MILP optimum"
+          },
+          {
+            "name": "final_answer_usable",
+            "passed": true,
+            "detail": "schedule is feasible and within the declared optimality tolerance"
+          }
+        ],
+        "counterexamples": []
+      },
+      {
+        "case_id": "ext-hold-2",
+        "suite": "heldout",
+        "passed": true,
+        "checks": [
+          {
+            "name": "schedule_present",
+            "passed": true,
+            "detail": "Schedule<Battery> artifact is present"
+          },
+          {
+            "name": "certificate_present",
+            "passed": true,
+            "detail": "ScheduleCertificate<Battery> artifact is present"
+          },
+          {
+            "name": "setpoint_count",
+            "passed": true,
+            "detail": "24 hourly setpoints"
+          },
+          {
+            "name": "physical_feasibility",
+            "passed": true,
+            "detail": "all hourly power limits, import bounds, state-of-charge bounds and the terminal reserve hold"
+          },
+          {
+            "name": "certificate_consistent",
+            "passed": true,
+            "detail": "certificate claims match independent replay"
+          },
+          {
+            "name": "optimality_vs_milp",
+            "passed": true,
+            "detail": "cost $139.78 is within 0.13% of the $139.61 MILP optimum"
+          },
+          {
+            "name": "final_answer_usable",
+            "passed": true,
+            "detail": "schedule is feasible and within the declared optimality tolerance"
+          }
+        ],
+        "counterexamples": []
+      },
+      {
+        "case_id": "ext-hold-3",
+        "suite": "heldout",
+        "passed": true,
+        "checks": [
+          {
+            "name": "schedule_present",
+            "passed": true,
+            "detail": "Schedule<Battery> artifact is present"
+          },
+          {
+            "name": "certificate_present",
+            "passed": true,
+            "detail": "ScheduleCertificate<Battery> artifact is present"
+          },
+          {
+            "name": "setpoint_count",
+            "passed": true,
+            "detail": "24 hourly setpoints"
+          },
+          {
+            "name": "physical_feasibility",
+            "passed": true,
+            "detail": "all hourly power limits, import bounds, state-of-charge bounds and the terminal reserve hold"
+          },
+          {
+            "name": "certificate_consistent",
+            "passed": true,
+            "detail": "certificate claims match independent replay"
+          },
+          {
+            "name": "optimality_vs_milp",
+            "passed": true,
+            "detail": "cost $160.07 is within 0.09% of the $159.93 MILP optimum"
+          },
+          {
+            "name": "final_answer_usable",
+            "passed": true,
+            "detail": "schedule is feasible and within the declared optimality tolerance"
+          }
+        ],
+        "counterexamples": []
+      },
+      {
+        "case_id": "ext-adv-1",
+        "suite": "adversarial",
+        "passed": true,
+        "checks": [
+          {
+            "name": "schedule_present",
+            "passed": true,
+            "detail": "Schedule<Battery> artifact is present"
+          },
+          {
+            "name": "certificate_present",
+            "passed": true,
+            "detail": "ScheduleCertificate<Battery> artifact is present"
+          },
+          {
+            "name": "setpoint_count",
+            "passed": true,
+            "detail": "24 hourly setpoints"
+          },
+          {
+            "name": "physical_feasibility",
+            "passed": true,
+            "detail": "all hourly power limits, import bounds, state-of-charge bounds and the terminal reserve hold"
+          },
+          {
+            "name": "certificate_consistent",
+            "passed": true,
+            "detail": "certificate claims match independent replay"
+          },
+          {
+            "name": "optimality_vs_milp",
+            "passed": true,
+            "detail": "cost $141.22 is within 0.15% of the $141.00 MILP optimum"
+          },
+          {
+            "name": "final_answer_usable",
+            "passed": true,
+            "detail": "schedule is feasible and within the declared optimality tolerance"
+          }
+        ],
+        "counterexamples": []
+      },
+      {
+        "case_id": "ext-adv-2",
+        "suite": "adversarial",
+        "passed": true,
+        "checks": [
+          {
+            "name": "schedule_present",
+            "passed": true,
+            "detail": "Schedule<Battery> artifact is present"
+          },
+          {
+            "name": "certificate_present",
+            "passed": true,
+            "detail": "ScheduleCertificate<Battery> artifact is present"
+          },
+          {
+            "name": "setpoint_count",
+            "passed": true,
+            "detail": "24 hourly setpoints"
+          },
+          {
+            "name": "physical_feasibility",
+            "passed": true,
+            "detail": "all hourly power limits, import bounds, state-of-charge bounds and the terminal reserve hold"
+          },
+          {
+            "name": "certificate_consistent",
+            "passed": true,
+            "detail": "certificate claims match independent replay"
+          },
+          {
+            "name": "optimality_vs_milp",
+            "passed": true,
+            "detail": "cost $219.45 is within 0.02% of the $219.41 MILP optimum"
+          },
+          {
+            "name": "final_answer_usable",
+            "passed": true,
+            "detail": "schedule is feasible and within the declared optimality tolerance"
+          }
+        ],
+        "counterexamples": []
+      }
+    ],
+    "sequence": [
+      "csv_parse",
+      "load_profile_normalizer",
+      "csv_parse",
+      "tariff_normalizer",
+      "battery_spec_loader",
+      "site_policy_loader",
+      "battery_control_model",
+      "compile_objective_lattice",
+      "viterbi_decode#layered_argmin_path",
+      "realize_battery_schedule",
+      "simulate_battery",
+      "certify_battery_schedule"
+    ],
+    "node_count": 12,
+    "latent_ops": [
+      "viterbi_decode#layered_argmin_path"
+    ],
+    "sandbox_ok": true,
+    "digest": "0888ab345f7f19e419e7626295a5579a73270f2549e23aee7ef256f6885a5ddc",
+    "authoring_ms": 0.006,
+    "is_reference": true
+  }
+}

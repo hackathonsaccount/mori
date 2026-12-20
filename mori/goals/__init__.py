@@ -37,6 +37,22 @@ def get_goal(goal_id: str) -> Goal:
         raise KeyError(f"Unknown goal: {goal_id}") from exc
 
 
+def resolve_goal(goal_id: str) -> Goal:
+    """Resolve a core or extended MORI 2.0 benchmark goal without changing the core API."""
+    if goal_id in GOALS:
+        return GOALS[goal_id]
+    from .extended import get_extended_goal
+
+    return get_extended_goal(goal_id)
+
+
+def resolve_goal_order() -> tuple[str, ...]:
+    """Core goals first (API compatibility), followed by extended goals in a stable order."""
+    from .extended import EXTENDED_ORDER
+
+    return tuple(GOAL_ORDER) + tuple(g for g in EXTENDED_ORDER if g not in GOALS)
+
+
 def _normalise(text: str) -> str:
     s = text.lower().replace("’", "'").replace("–", "-").replace("—", "-")
     s = re.sub(r"[^a-z0-9%$\.\s\-]", " ", s)
@@ -225,5 +241,7 @@ __all__ = [
     "get_goal",
     "goal_summary",
     "match_goal",
+    "resolve_goal",
+    "resolve_goal_order",
     "suite_counts",
 ]

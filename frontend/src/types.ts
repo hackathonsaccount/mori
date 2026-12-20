@@ -518,6 +518,12 @@ export interface RunRecord {
   interpretation?: Interpretation;
   dna?: DiscoveryDNA;
   evidence_profile?: EvidenceProfile;
+  hypotheses?: Record<string, unknown>[];
+  hypothesis_summary?: Record<string, unknown>;
+  refinement?: Record<string, unknown> | null;
+  certificate_verification?: Record<string, unknown> | null;
+  generalisation?: Record<string, unknown> | null;
+  observability?: Record<string, unknown> | null;
 }
 
 export interface RunSummary {

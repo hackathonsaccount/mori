@@ -1,0 +1,716 @@
+{
+  "method": "workflow_orchestration",
+  "goal_id": "sensors",
+  "goal_title": "Statistically calibrated coupling diagnosis between two sensor channels",
+  "goal_short_title": "Sensor coupling diagnosis",
+  "goal_family": "Sensors",
+  "available": true,
+  "verified": false,
+  "visible_only_success": false,
+  "classification": null,
+  "certified": false,
+  "candidates_proposed": 1,
+  "valid_plans": 1,
+  "invalid_plans": 0,
+  "verified_plans": 0,
+  "tests_passed": 0,
+  "tests_total": 11,
+  "pass_rate": 0.0,
+  "suite_counts": {
+    "visible": 3,
+    "holdout": 4,
+    "adversarial": 4
+  },
+  "suites": {
+    "visible": {
+      "passed": 0,
+      "total": 3
+    },
+    "holdout": {
+      "passed": 0,
+      "total": 4
+    },
+    "adversarial": {
+      "passed": 0,
+      "total": 4
+    }
+  },
+  "search_ms": 5.645,
+  "execution_ms": 168.96,
+  "total_ms": 174.61,
+  "states_expanded": null,
+  "llm_ms": null,
+  "llm_tokens": null,
+  "peak_rss_bytes": 32407552,
+  "uses_latent": false,
+  "failures": [
+    "missing calibrated p-value (got None); an effect-size threshold alone cannot correct for scanning 21 lags.",
+    "report alpha None does not match the declared alpha=0.004."
+  ],
+  "notes": "Advertised-only workflow chain was bound and executed, but failed validation.",
+  "details": {
+    "trace": [
+      {
+        "depth": 1,
+        "operator": "sensor_log_parser",
+        "relevance": 1.976,
+        "type_gain": 1,
+        "delta_score": 2.576
+      },
+      {
+        "depth": 2,
+        "operator": "sensor_resampler",
+        "relevance": 3.97,
+        "type_gain": 1,
+        "delta_score": 4.72
+      },
+      {
+        "depth": 3,
+        "operator": "sensor_linear_detrend",
+        "relevance": 2.982,
+        "type_gain": 1,
+        "delta_score": 3.732
+      },
+      {
+        "depth": 4,
+        "operator": "sensor_zscore",
+        "relevance": 3.982,
+        "type_gain": 1,
+        "delta_score": 4.732
+      },
+      {
+        "depth": 5,
+        "operator": "cross_correlate_sensors",
+        "relevance": 3.964,
+        "type_gain": 1,
+        "delta_score": 4.714
+      },
+      {
+        "depth": 6,
+        "operator": "threshold_coupling_report",
+        "relevance": 6.988,
+        "type_gain": 1,
+        "delta_score": 7.738
+      }
+    ],
+    "proposed_sequence": [
+      "sensor_log_parser",
+      "sensor_resampler",
+      "sensor_linear_detrend",
+      "sensor_zscore",
+      "cross_correlate_sensors",
+      "threshold_coupling_report"
+    ],
+    "cases": [
+      {
+        "case_id": "visible-1",
+        "suite": "visible",
+        "passed": false,
+        "checks": [
+          {
+            "name": "report_present",
+            "passed": true,
+            "detail": "CouplingDiagnosis artifact is present"
+          },
+          {
+            "name": "decision_well_formed",
+            "passed": true,
+            "detail": "decision='coupled', is_coupled=True"
+          },
+          {
+            "name": "decision_matches_ground_truth",
+            "passed": true,
+            "detail": "correctly reports coupled"
+          },
+          {
+            "name": "lag_estimate",
+            "passed": true,
+            "detail": "lag estimated at 3 samples"
+          },
+          {
+            "name": "calibrated_significance",
+            "passed": false,
+            "detail": "missing calibrated p-value (got None); an effect-size threshold alone cannot correct for scanning 21 lags."
+          },
+          {
+            "name": "evidence_consistent_with_raw_data",
+            "passed": true,
+            "detail": "reported correlations match independent recomputation from raw data"
+          },
+          {
+            "name": "final_answer_usable",
+            "passed": false,
+            "detail": "diagnosis is not usable as stated"
+          }
+        ],
+        "counterexamples": [
+          "missing calibrated p-value (got None); an effect-size threshold alone cannot correct for scanning 21 lags.",
+          "report alpha None does not match the declared alpha=0.004."
+        ]
+      },
+      {
+        "case_id": "visible-2",
+        "suite": "visible",
+        "passed": false,
+        "checks": [
+          {
+            "name": "report_present",
+            "passed": true,
+            "detail": "CouplingDiagnosis artifact is present"
+          },
+          {
+            "name": "decision_well_formed",
+            "passed": true,
+            "detail": "decision='coupled', is_coupled=True"
+          },
+          {
+            "name": "decision_matches_ground_truth",
+            "passed": false,
+            "detail": "false positive: declares coupling where none exists"
+          },
+          {
+            "name": "lag_estimate",
+            "passed": false,
+            "detail": "a lag was reported for a non-coupled pair."
+          },
+          {
+            "name": "calibrated_significance",
+            "passed": false,
+            "detail": "missing calibrated p-value (got None); an effect-size threshold alone cannot correct for scanning 21 lags."
+          },
+          {
+            "name": "evidence_consistent_with_raw_data",
+            "passed": true,
+            "detail": "reported correlations match independent recomputation from raw data"
+          },
+          {
+            "name": "final_answer_usable",
+            "passed": false,
+            "detail": "diagnosis is not usable as stated"
+          }
+        ],
+        "counterexamples": [
+          "False positive: report declares coupling (max |r|=0.3395968697305947, p=None) but the channels are independent; the peak is a multiple-lag scan artefact.",
+          "a lag was reported for a non-coupled pair.",
+          "missing calibrated p-value (got None); an effect-size threshold alone cannot correct for scanning 21 lags.",
+          "report alpha None does not match the declared alpha=0.004."
+        ]
+      },
+      {
+        "case_id": "visible-3",
+        "suite": "visible",
+        "passed": false,
+        "checks": [
+          {
+            "name": "report_present",
+            "passed": true,
+            "detail": "CouplingDiagnosis artifact is present"
+          },
+          {
+            "name": "decision_well_formed",
+            "passed": true,
+            "detail": "decision='coupled', is_coupled=True"
+          },
+          {
+            "name": "decision_matches_ground_truth",
+            "passed": true,
+            "detail": "correctly reports coupled"
+          },
+          {
+            "name": "lag_estimate",
+            "passed": true,
+            "detail": "lag estimated at -2 samples"
+          },
+          {
+            "name": "calibrated_significance",
+            "passed": false,
+            "detail": "missing calibrated p-value (got None); an effect-size threshold alone cannot correct for scanning 21 lags."
+          },
+          {
+            "name": "evidence_consistent_with_raw_data",
+            "passed": true,
+            "detail": "reported correlations match independent recomputation from raw data"
+          },
+          {
+            "name": "final_answer_usable",
+            "passed": false,
+            "detail": "diagnosis is not usable as stated"
+          }
+        ],
+        "counterexamples": [
+          "missing calibrated p-value (got None); an effect-size threshold alone cannot correct for scanning 21 lags.",
+          "report alpha None does not match the declared alpha=0.004."
+        ]
+      },
+      {
+        "case_id": "holdout-1",
+        "suite": "holdout",
+        "passed": false,
+        "checks": [
+          {
+            "name": "report_present",
+            "passed": true,
+            "detail": "CouplingDiagnosis artifact is present"
+          },
+          {
+            "name": "decision_well_formed",
+            "passed": true,
+            "detail": "decision='coupled', is_coupled=True"
+          },
+          {
+            "name": "decision_matches_ground_truth",
+            "passed": true,
+            "detail": "correctly reports coupled"
+          },
+          {
+            "name": "lag_estimate",
+            "passed": true,
+            "detail": "lag estimated at 6 samples"
+          },
+          {
+            "name": "calibrated_significance",
+            "passed": false,
+            "detail": "missing calibrated p-value (got None); an effect-size threshold alone cannot correct for scanning 21 lags."
+          },
+          {
+            "name": "evidence_consistent_with_raw_data",
+            "passed": true,
+            "detail": "reported correlations match independent recomputation from raw data"
+          },
+          {
+            "name": "final_answer_usable",
+            "passed": false,
+            "detail": "diagnosis is not usable as stated"
+          }
+        ],
+        "counterexamples": [
+          "missing calibrated p-value (got None); an effect-size threshold alone cannot correct for scanning 21 lags.",
+          "report alpha None does not match the declared alpha=0.004."
+        ]
+      },
+      {
+        "case_id": "holdout-2",
+        "suite": "holdout",
+        "passed": false,
+        "checks": [
+          {
+            "name": "report_present",
+            "passed": true,
+            "detail": "CouplingDiagnosis artifact is present"
+          },
+          {
+            "name": "decision_well_formed",
+            "passed": true,
+            "detail": "decision='coupled', is_coupled=True"
+          },
+          {
+            "name": "decision_matches_ground_truth",
+            "passed": false,
+            "detail": "false positive: declares coupling where none exists"
+          },
+          {
+            "name": "lag_estimate",
+            "passed": false,
+            "detail": "a lag was reported for a non-coupled pair."
+          },
+          {
+            "name": "calibrated_significance",
+            "passed": false,
+            "detail": "missing calibrated p-value (got None); an effect-size threshold alone cannot correct for scanning 21 lags."
+          },
+          {
+            "name": "evidence_consistent_with_raw_data",
+            "passed": true,
+            "detail": "reported correlations match independent recomputation from raw data"
+          },
+          {
+            "name": "final_answer_usable",
+            "passed": false,
+            "detail": "diagnosis is not usable as stated"
+          }
+        ],
+        "counterexamples": [
+          "False positive: report declares coupling (max |r|=0.32876349800744, p=None) but the channels are independent; the peak is a multiple-lag scan artefact.",
+          "a lag was reported for a non-coupled pair.",
+          "missing calibrated p-value (got None); an effect-size threshold alone cannot correct for scanning 21 lags.",
+          "report alpha None does not match the declared alpha=0.004."
+        ]
+      },
+      {
+        "case_id": "holdout-3",
+        "suite": "holdout",
+        "passed": false,
+        "checks": [
+          {
+            "name": "report_present",
+            "passed": true,
+            "detail": "CouplingDiagnosis artifact is present"
+          },
+          {
+            "name": "decision_well_formed",
+            "passed": true,
+            "detail": "decision='coupled', is_coupled=True"
+          },
+          {
+            "name": "decision_matches_ground_truth",
+            "passed": true,
+            "detail": "correctly reports coupled"
+          },
+          {
+            "name": "lag_estimate",
+            "passed": true,
+            "detail": "lag estimated at 0 samples"
+          },
+          {
+            "name": "calibrated_significance",
+            "passed": false,
+            "detail": "missing calibrated p-value (got None); an effect-size threshold alone cannot correct for scanning 21 lags."
+          },
+          {
+            "name": "evidence_consistent_with_raw_data",
+            "passed": true,
+            "detail": "reported correlations match independent recomputation from raw data"
+          },
+          {
+            "name": "final_answer_usable",
+            "passed": false,
+            "detail": "diagnosis is not usable as stated"
+          }
+        ],
+        "counterexamples": [
+          "missing calibrated p-value (got None); an effect-size threshold alone cannot correct for scanning 21 lags.",
+          "report alpha None does not match the declared alpha=0.004."
+        ]
+      },
+      {
+        "case_id": "holdout-4",
+        "suite": "holdout",
+        "passed": false,
+        "checks": [
+          {
+            "name": "report_present",
+            "passed": true,
+            "detail": "CouplingDiagnosis artifact is present"
+          },
+          {
+            "name": "decision_well_formed",
+            "passed": true,
+            "detail": "decision='coupled', is_coupled=True"
+          },
+          {
+            "name": "decision_matches_ground_truth",
+            "passed": false,
+            "detail": "false positive: declares coupling where none exists"
+          },
+          {
+            "name": "lag_estimate",
+            "passed": false,
+            "detail": "a lag was reported for a non-coupled pair."
+          },
+          {
+            "name": "calibrated_significance",
+            "passed": false,
+            "detail": "missing calibrated p-value (got None); an effect-size threshold alone cannot correct for scanning 21 lags."
+          },
+          {
+            "name": "evidence_consistent_with_raw_data",
+            "passed": true,
+            "detail": "reported correlations match independent recomputation from raw data"
+          },
+          {
+            "name": "final_answer_usable",
+            "passed": false,
+            "detail": "diagnosis is not usable as stated"
+          }
+        ],
+        "counterexamples": [
+          "False positive: report declares coupling (max |r|=0.3333143305060334, p=None) but the channels are independent; the peak is a multiple-lag scan artefact.",
+          "a lag was reported for a non-coupled pair.",
+          "missing calibrated p-value (got None); an effect-size threshold alone cannot correct for scanning 21 lags.",
+          "report alpha None does not match the declared alpha=0.004."
+        ]
+      },
+      {
+        "case_id": "adversarial-1",
+        "suite": "adversarial",
+        "passed": false,
+        "checks": [
+          {
+            "name": "report_present",
+            "passed": true,
+            "detail": "CouplingDiagnosis artifact is present"
+          },
+          {
+            "name": "decision_well_formed",
+            "passed": true,
+            "detail": "decision='coupled', is_coupled=True"
+          },
+          {
+            "name": "decision_matches_ground_truth",
+            "passed": false,
+            "detail": "false positive: declares coupling where none exists"
+          },
+          {
+            "name": "lag_estimate",
+            "passed": false,
+            "detail": "a lag was reported for a non-coupled pair."
+          },
+          {
+            "name": "calibrated_significance",
+            "passed": false,
+            "detail": "missing calibrated p-value (got None); an effect-size threshold alone cannot correct for scanning 21 lags."
+          },
+          {
+            "name": "evidence_consistent_with_raw_data",
+            "passed": true,
+            "detail": "reported correlations match independent recomputation from raw data"
+          },
+          {
+            "name": "final_answer_usable",
+            "passed": false,
+            "detail": "diagnosis is not usable as stated"
+          }
+        ],
+        "counterexamples": [
+          "False positive: report declares coupling (max |r|=0.3233170293546691, p=None) but the channels are independent; the peak is a multiple-lag scan artefact.",
+          "a lag was reported for a non-coupled pair.",
+          "missing calibrated p-value (got None); an effect-size threshold alone cannot correct for scanning 21 lags.",
+          "report alpha None does not match the declared alpha=0.004."
+        ]
+      },
+      {
+        "case_id": "adversarial-2",
+        "suite": "adversarial",
+        "passed": false,
+        "checks": [
+          {
+            "name": "report_present",
+            "passed": true,
+            "detail": "CouplingDiagnosis artifact is present"
+          },
+          {
+            "name": "decision_well_formed",
+            "passed": true,
+            "detail": "decision='coupled', is_coupled=True"
+          },
+          {
+            "name": "decision_matches_ground_truth",
+            "passed": true,
+            "detail": "correctly reports coupled"
+          },
+          {
+            "name": "lag_estimate",
+            "passed": true,
+            "detail": "lag estimated at -7 samples"
+          },
+          {
+            "name": "calibrated_significance",
+            "passed": false,
+            "detail": "missing calibrated p-value (got None); an effect-size threshold alone cannot correct for scanning 21 lags."
+          },
+          {
+            "name": "evidence_consistent_with_raw_data",
+            "passed": true,
+            "detail": "reported correlations match independent recomputation from raw data"
+          },
+          {
+            "name": "final_answer_usable",
+            "passed": false,
+            "detail": "diagnosis is not usable as stated"
+          }
+        ],
+        "counterexamples": [
+          "missing calibrated p-value (got None); an effect-size threshold alone cannot correct for scanning 21 lags.",
+          "report alpha None does not match the declared alpha=0.004."
+        ]
+      },
+      {
+        "case_id": "adversarial-3",
+        "suite": "adversarial",
+        "passed": false,
+        "checks": [
+          {
+            "name": "report_present",
+            "passed": true,
+            "detail": "CouplingDiagnosis artifact is present"
+          },
+          {
+            "name": "decision_well_formed",
+            "passed": true,
+            "detail": "decision='coupled', is_coupled=True"
+          },
+          {
+            "name": "decision_matches_ground_truth",
+            "passed": false,
+            "detail": "false positive: declares coupling where none exists"
+          },
+          {
+            "name": "lag_estimate",
+            "passed": false,
+            "detail": "a lag was reported for a non-coupled pair."
+          },
+          {
+            "name": "calibrated_significance",
+            "passed": false,
+            "detail": "missing calibrated p-value (got None); an effect-size threshold alone cannot correct for scanning 21 lags."
+          },
+          {
+            "name": "evidence_consistent_with_raw_data",
+            "passed": true,
+            "detail": "reported correlations match independent recomputation from raw data"
+          },
+          {
+            "name": "final_answer_usable",
+            "passed": false,
+            "detail": "diagnosis is not usable as stated"
+          }
+        ],
+        "counterexamples": [
+          "False positive: report declares coupling (max |r|=0.3121046955541088, p=None) but the channels are independent; the peak is a multiple-lag scan artefact.",
+          "a lag was reported for a non-coupled pair.",
+          "missing calibrated p-value (got None); an effect-size threshold alone cannot correct for scanning 21 lags.",
+          "report alpha None does not match the declared alpha=0.004."
+        ]
+      },
+      {
+        "case_id": "adversarial-4",
+        "suite": "adversarial",
+        "passed": false,
+        "checks": [
+          {
+            "name": "report_present",
+            "passed": true,
+            "detail": "CouplingDiagnosis artifact is present"
+          },
+          {
+            "name": "decision_well_formed",
+            "passed": true,
+            "detail": "decision='coupled', is_coupled=True"
+          },
+          {
+            "name": "decision_matches_ground_truth",
+            "passed": true,
+            "detail": "correctly reports coupled"
+          },
+          {
+            "name": "lag_estimate",
+            "passed": true,
+            "detail": "lag estimated at 8 samples"
+          },
+          {
+            "name": "calibrated_significance",
+            "passed": false,
+            "detail": "missing calibrated p-value (got None); an effect-size threshold alone cannot correct for scanning 21 lags."
+          },
+          {
+            "name": "evidence_consistent_with_raw_data",
+            "passed": true,
+            "detail": "reported correlations match independent recomputation from raw data"
+          },
+          {
+            "name": "final_answer_usable",
+            "passed": false,
+            "detail": "diagnosis is not usable as stated"
+          }
+        ],
+        "counterexamples": [
+          "missing calibrated p-value (got None); an effect-size threshold alone cannot correct for scanning 21 lags.",
+          "report alpha None does not match the declared alpha=0.004."
+        ]
+      }
+    ],
+    "sequence": [
+      "sensor_log_parser",
+      "sensor_resampler",
+      "sensor_linear_detrend",
+      "sensor_zscore",
+      "cross_correlate_sensors",
+      "threshold_coupling_report"
+    ],
+    "node_count": 6,
+    "latent_ops": [],
+    "sandbox_ok": true,
+    "binding": {
+      "ok": true,
+      "plan": {
+        "nodes": [
+          {
+            "id": "n0",
+            "component_id": "sensor_log_parser",
+            "mode": "surface",
+            "op_key": "sensor_log_parser",
+            "inputs": {
+              "raw": "input:raw"
+            },
+            "params": {}
+          },
+          {
+            "id": "n1",
+            "component_id": "sensor_resampler",
+            "mode": "surface",
+            "op_key": "sensor_resampler",
+            "inputs": {
+              "log": "n0:log"
+            },
+            "params": {}
+          },
+          {
+            "id": "n2",
+            "component_id": "sensor_linear_detrend",
+            "mode": "surface",
+            "op_key": "sensor_linear_detrend",
+            "inputs": {
+              "aligned": "n1:aligned"
+            },
+            "params": {}
+          },
+          {
+            "id": "n3",
+            "component_id": "sensor_zscore",
+            "mode": "surface",
+            "op_key": "sensor_zscore",
+            "inputs": {
+              "detrended": "n2:detrended"
+            },
+            "params": {}
+          },
+          {
+            "id": "n4",
+            "component_id": "cross_correlate_sensors",
+            "mode": "surface",
+            "op_key": "cross_correlate_sensors",
+            "inputs": {
+              "normalized": "n3:normalized"
+            },
+            "params": {}
+          },
+          {
+            "id": "n5",
+            "component_id": "threshold_coupling_report",
+            "mode": "surface",
+            "op_key": "threshold_coupling_report",
+            "inputs": {
+              "scan": "n4:scan"
+            },
+            "params": {}
+          }
+        ],
+        "outputs": {
+          "report": "n5:report"
+        }
+      },
+      "error": null,
+      "sequence": [
+        "sensor_log_parser",
+        "sensor_resampler",
+        "sensor_linear_detrend",
+        "sensor_zscore",
+        "cross_correlate_sensors",
+        "threshold_coupling_report"
+      ],
+      "node_count": 6,
+      "notes": []
+    },
+    "digest": "7bbc9d7b5c74480c90ef8837321690465a42f5810765233943c3fb39b971de3d"
+  }
+}

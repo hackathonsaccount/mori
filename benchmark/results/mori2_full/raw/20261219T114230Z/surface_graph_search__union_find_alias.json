@@ -1,0 +1,375 @@
+{
+  "method": "surface_graph_search",
+  "goal_id": "union_find_alias",
+  "goal_title": "Resolve alias clusters into connected identity components",
+  "goal_short_title": "Alias equivalence groups",
+  "goal_family": "Graphs",
+  "available": true,
+  "verified": true,
+  "visible_only_success": false,
+  "classification": null,
+  "certified": false,
+  "candidates_proposed": 1,
+  "valid_plans": 1,
+  "invalid_plans": 0,
+  "verified_plans": 1,
+  "tests_passed": 10,
+  "tests_total": 10,
+  "pass_rate": 1.0,
+  "suite_counts": {
+    "development": 2,
+    "public": 3,
+    "heldout": 3,
+    "adversarial": 2
+  },
+  "suites": {
+    "development": {
+      "passed": 2,
+      "total": 2
+    },
+    "public": {
+      "passed": 3,
+      "total": 3
+    },
+    "heldout": {
+      "passed": 3,
+      "total": 3
+    },
+    "adversarial": {
+      "passed": 2,
+      "total": 2
+    }
+  },
+  "search_ms": 0.967,
+  "execution_ms": 78.38,
+  "total_ms": 79.35,
+  "states_expanded": 1,
+  "llm_ms": null,
+  "llm_tokens": null,
+  "peak_rss_bytes": 31621120,
+  "uses_latent": false,
+  "failures": [],
+  "notes": "",
+  "details": {
+    "cases": [
+      {
+        "case_id": "union_find_alias-development-01",
+        "suite": "development",
+        "passed": true,
+        "checks": [
+          {
+            "name": "outputs_are_object",
+            "passed": true,
+            "detail": "plan returned a structured output object"
+          },
+          {
+            "name": "required_outputs_present",
+            "passed": true,
+            "detail": "all required goal outputs are present"
+          },
+          {
+            "name": "no_unexpected_outputs",
+            "passed": true,
+            "detail": "output keys match the goal contract"
+          },
+          {
+            "name": "components_matches_oracle",
+            "passed": true,
+            "detail": "components matches the independent reference oracle"
+          }
+        ],
+        "counterexamples": []
+      },
+      {
+        "case_id": "union_find_alias-development-02",
+        "suite": "development",
+        "passed": true,
+        "checks": [
+          {
+            "name": "outputs_are_object",
+            "passed": true,
+            "detail": "plan returned a structured output object"
+          },
+          {
+            "name": "required_outputs_present",
+            "passed": true,
+            "detail": "all required goal outputs are present"
+          },
+          {
+            "name": "no_unexpected_outputs",
+            "passed": true,
+            "detail": "output keys match the goal contract"
+          },
+          {
+            "name": "components_matches_oracle",
+            "passed": true,
+            "detail": "components matches the independent reference oracle"
+          }
+        ],
+        "counterexamples": []
+      },
+      {
+        "case_id": "union_find_alias-public-01",
+        "suite": "public",
+        "passed": true,
+        "checks": [
+          {
+            "name": "outputs_are_object",
+            "passed": true,
+            "detail": "plan returned a structured output object"
+          },
+          {
+            "name": "required_outputs_present",
+            "passed": true,
+            "detail": "all required goal outputs are present"
+          },
+          {
+            "name": "no_unexpected_outputs",
+            "passed": true,
+            "detail": "output keys match the goal contract"
+          },
+          {
+            "name": "components_matches_oracle",
+            "passed": true,
+            "detail": "components matches the independent reference oracle"
+          }
+        ],
+        "counterexamples": []
+      },
+      {
+        "case_id": "union_find_alias-public-02",
+        "suite": "public",
+        "passed": true,
+        "checks": [
+          {
+            "name": "outputs_are_object",
+            "passed": true,
+            "detail": "plan returned a structured output object"
+          },
+          {
+            "name": "required_outputs_present",
+            "passed": true,
+            "detail": "all required goal outputs are present"
+          },
+          {
+            "name": "no_unexpected_outputs",
+            "passed": true,
+            "detail": "output keys match the goal contract"
+          },
+          {
+            "name": "components_matches_oracle",
+            "passed": true,
+            "detail": "components matches the independent reference oracle"
+          }
+        ],
+        "counterexamples": []
+      },
+      {
+        "case_id": "union_find_alias-public-03",
+        "suite": "public",
+        "passed": true,
+        "checks": [
+          {
+            "name": "outputs_are_object",
+            "passed": true,
+            "detail": "plan returned a structured output object"
+          },
+          {
+            "name": "required_outputs_present",
+            "passed": true,
+            "detail": "all required goal outputs are present"
+          },
+          {
+            "name": "no_unexpected_outputs",
+            "passed": true,
+            "detail": "output keys match the goal contract"
+          },
+          {
+            "name": "components_matches_oracle",
+            "passed": true,
+            "detail": "components matches the independent reference oracle"
+          }
+        ],
+        "counterexamples": []
+      },
+      {
+        "case_id": "union_find_alias-heldout-01",
+        "suite": "heldout",
+        "passed": true,
+        "checks": [
+          {
+            "name": "outputs_are_object",
+            "passed": true,
+            "detail": "plan returned a structured output object"
+          },
+          {
+            "name": "required_outputs_present",
+            "passed": true,
+            "detail": "all required goal outputs are present"
+          },
+          {
+            "name": "no_unexpected_outputs",
+            "passed": true,
+            "detail": "output keys match the goal contract"
+          },
+          {
+            "name": "components_matches_oracle",
+            "passed": true,
+            "detail": "components matches the independent reference oracle"
+          }
+        ],
+        "counterexamples": []
+      },
+      {
+        "case_id": "union_find_alias-heldout-02",
+        "suite": "heldout",
+        "passed": true,
+        "checks": [
+          {
+            "name": "outputs_are_object",
+            "passed": true,
+            "detail": "plan returned a structured output object"
+          },
+          {
+            "name": "required_outputs_present",
+            "passed": true,
+            "detail": "all required goal outputs are present"
+          },
+          {
+            "name": "no_unexpected_outputs",
+            "passed": true,
+            "detail": "output keys match the goal contract"
+          },
+          {
+            "name": "components_matches_oracle",
+            "passed": true,
+            "detail": "components matches the independent reference oracle"
+          }
+        ],
+        "counterexamples": []
+      },
+      {
+        "case_id": "union_find_alias-heldout-03",
+        "suite": "heldout",
+        "passed": true,
+        "checks": [
+          {
+            "name": "outputs_are_object",
+            "passed": true,
+            "detail": "plan returned a structured output object"
+          },
+          {
+            "name": "required_outputs_present",
+            "passed": true,
+            "detail": "all required goal outputs are present"
+          },
+          {
+            "name": "no_unexpected_outputs",
+            "passed": true,
+            "detail": "output keys match the goal contract"
+          },
+          {
+            "name": "components_matches_oracle",
+            "passed": true,
+            "detail": "components matches the independent reference oracle"
+          }
+        ],
+        "counterexamples": []
+      },
+      {
+        "case_id": "union_find_alias-adversarial-01",
+        "suite": "adversarial",
+        "passed": true,
+        "checks": [
+          {
+            "name": "outputs_are_object",
+            "passed": true,
+            "detail": "plan returned a structured output object"
+          },
+          {
+            "name": "required_outputs_present",
+            "passed": true,
+            "detail": "all required goal outputs are present"
+          },
+          {
+            "name": "no_unexpected_outputs",
+            "passed": true,
+            "detail": "output keys match the goal contract"
+          },
+          {
+            "name": "components_matches_oracle",
+            "passed": true,
+            "detail": "components matches the independent reference oracle"
+          }
+        ],
+        "counterexamples": []
+      },
+      {
+        "case_id": "union_find_alias-adversarial-02",
+        "suite": "adversarial",
+        "passed": true,
+        "checks": [
+          {
+            "name": "outputs_are_object",
+            "passed": true,
+            "detail": "plan returned a structured output object"
+          },
+          {
+            "name": "required_outputs_present",
+            "passed": true,
+            "detail": "all required goal outputs are present"
+          },
+          {
+            "name": "no_unexpected_outputs",
+            "passed": true,
+            "detail": "output keys match the goal contract"
+          },
+          {
+            "name": "components_matches_oracle",
+            "passed": true,
+            "detail": "components matches the independent reference oracle"
+          }
+        ],
+        "counterexamples": []
+      }
+    ],
+    "sequence": [
+      "union_find_components"
+    ],
+    "node_count": 1,
+    "latent_ops": [],
+    "sandbox_ok": true,
+    "search": {
+      "states_generated": 1,
+      "states_expanded": 1,
+      "states_pruned": 0,
+      "operators_available": 10,
+      "candidates_found": 1
+    },
+    "proposed": [
+      {
+        "sequence": [
+          "union_find_components"
+        ],
+        "node_count": 1,
+        "latent_ops": [],
+        "cost_units": 1.0
+      }
+    ],
+    "all_candidates": [
+      {
+        "label": "candidate-1",
+        "digest": "1b6ddea1cb66786c4fb2af706f049835648dec5965e53adb9ee34c8f566fab0d",
+        "verified": true,
+        "passed": 10,
+        "total": 10,
+        "sequence": [
+          "union_find_components"
+        ],
+        "uses_latent": false,
+        "latent_ops": [],
+        "first_failure": null
+      }
+    ]
+  }
+}

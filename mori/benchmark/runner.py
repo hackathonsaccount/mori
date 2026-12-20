@@ -25,8 +25,8 @@ from .. import __version__
 from .. import components as _components  # noqa: F401
 from ..adversary import ProofLab
 from ..core import REGISTRY
-from ..goals import GOAL_ORDER, get_goal
-from ..goals.base import suite_counts
+from ..goals import GOAL_ORDER, resolve_goal, resolve_goal_order
+from ..goals.base import suite_counts, ordered_suite_names
 from ..json_safe import sanitize_json
 from ..storage import ROOT
 from .baselines import (
@@ -63,6 +63,7 @@ def _env_info(client: OllamaClient) -> dict[str, Any]:
     avail = client.availability()
     return {
         "mori_version": __version__,
+        "registry_components": len(REGISTRY),
         "python": sys.version.split()[0],
         "platform": platform.platform(),
         "machine": platform.machine(),
@@ -82,13 +83,14 @@ def _env_info(client: OllamaClient) -> dict[str, Any]:
 
 
 def _goal_public(goal_id: str) -> dict[str, Any]:
-    goal = get_goal(goal_id)
+    goal = resolve_goal(goal_id)
     counts = suite_counts(goal.cases())
     return {
         "id": goal.id,
         "title": goal.title,
         "short_title": goal.short_title,
         "family": goal.family,
+        "domain": getattr(goal, "domain", goal.family),
         "accent": goal.accent,
         "question": goal.question,
         "expected_class": goal.expected_class,
@@ -168,11 +170,11 @@ def _aggregate(method_id: str, rows: list[dict[str, Any]]) -> dict[str, Any]:
     info = METHOD_INFO[method_id]
     all_rows = [r for r in rows if r["method"] == method_id]
     avail_rows = [r for r in all_rows if r.get("available")]
-    n_goals = len(GOAL_ORDER)
+    n_goals = len({r["goal_id"] for r in all_rows})
     verified_rows = [r for r in avail_rows if r.get("verified")]
     certified_rows = [r for r in avail_rows if r.get("certified")]
-    latent_rows = [r for r in avail_rows if r.get("classification") == "latent"]
-    composed_rows = [r for r in avail_rows if r.get("classification") == "composed"]
+    latent_rows = [r for r in certified_rows if r.get("classification") == "latent"]
+    composed_rows = [r for r in certified_rows if r.get("classification") == "composed"]
     no_viable_rows = [r for r in avail_rows if r.get("classification") == "no_viable_capability"]
 
     def _sum(key: str, source: list[dict[str, Any]] = avail_rows) -> float:
@@ -252,12 +254,30 @@ def _fmt_ms(v: float | None) -> str:
     return f"{v:.1f} ms"
 
 
+def _suite_columns(suites: list[str]) -> list[tuple[str, str]]:
+    labels = {
+        "visible": "Visible",
+        "development": "Development",
+        "public": "Public",
+        "holdout": "Holdout",
+        "heldout": "Held-out",
+        "adversarial": "Adversarial",
+    }
+    return [(s, labels.get(s, s.replace("_", " ").title())) for s in suites]
+
+
 def _write_report(path: Path, data: dict[str, Any]) -> None:
     agg = data["aggregate"]
     by_method = {a["method"]: a for a in agg}
     goals = data["goals"]
     rows = data["rows"]
     env = data["environment"]
+    methodology = data.get("methodology") or {}
+    suite_names = list(methodology.get("suites") or [])
+    suite_cols = _suite_columns(suite_names)
+    cases_total = int(methodology.get("cases_total") or sum(g.get("cases_total", 0) for g in goals))
+    goal_count = len(goals)
+    library_count = env.get("registry_components") or len(REGISTRY)
     lines: list[str] = []
     lines.append("# MORI benchmark report")
     lines.append("")
@@ -266,14 +286,17 @@ def _write_report(path: Path, data: dict[str, Any]) -> None:
         lines.append("")
         lines.append(f"Note: {data['notes']}")
     lines.append("")
-    lines.append("All numbers below come from a real execution of every method on the same 43 test cases (4 goals × visible / held-out / adversarial suites). Unavailable methods are reported as unavailable, never replaced with estimates.")
+    suite_text = " / ".join(suite_names or ["visible", "holdout", "adversarial"])
+    lines.append(f"All numbers below come from a real execution of every method on the same {cases_total} test cases ({goal_count} goals × {suite_text} suites). Unavailable methods are reported as unavailable, never replaced with estimates.")
     lines.append("")
     lines.append("## Headline")
     lines.append("")
     lines.append("| Method | Goals verified | Certified latent / composed | Tests passed | Proposals → bound plans | Visible-only successes | Avg. search / generation | Total wall time |")
     lines.append("|---|---:|---:|---:|---:|---:|---:|---:|")
     for mid in METHOD_ORDER:
-        a = by_method[mid]
+        a = by_method.get(mid)
+        if a is None:
+            continue
         if not a["available"]:
             lines.append(f"| {a['name']} | unavailable | — | — | — | — | — | — |")
             continue
@@ -285,15 +308,18 @@ def _write_report(path: Path, data: dict[str, Any]) -> None:
     lines.append("")
     lines.append("## Per-goal results")
     lines.append("")
-    lines.append("| Goal | Method | Verified | Tests passed | Visible | Holdout | Adversarial | Classification | Search / generation | Total |")
-    lines.append("|---|---|---:|---:|---:|---:|---:|---|---:|---:|")
+    header_suites = " | ".join(label for _, label in suite_cols)
+    align_suites = "".join("---:|" for _ in suite_cols)
+    lines.append(f"| Goal | Method | Verified | Tests passed | {header_suites} | Classification | Search / generation | Total |")
+    lines.append(f"|---|---|---:|---:|{align_suites}---|---:|---:|")
     for g in goals:
         for mid in METHOD_ORDER:
             r = next((x for x in rows if x["method"] == mid and x["goal_id"] == g["id"]), None)
             if r is None:
                 continue
             if not r.get("available"):
-                lines.append(f"| {g['short_title']} | {METHOD_INFO[mid]['name']} | — | unavailable | — | — | — | unavailable | — | — |")
+                dashes = " | ".join("—" for _ in suite_cols)
+                lines.append(f"| {g['short_title']} | {METHOD_INFO[mid]['name']} | — | unavailable | {dashes} | unavailable | — | — |")
                 continue
             s = r.get("suites") or {}
 
@@ -301,15 +327,18 @@ def _write_report(path: Path, data: dict[str, Any]) -> None:
                 v = s.get(key)
                 return f"{v['passed']}/{v['total']}" if v else "—"
 
+            suite_cells = " | ".join(_fmt_suite(name) for name, _ in suite_cols)
             cls = r.get("classification") or ("verified" if r.get("verified") else "rejected")
             lines.append(
                 f"| {g['short_title']} | {METHOD_INFO[mid]['name']} | {'yes' if r.get('verified') else 'no'} | {r['tests_passed']}/{r['tests_total']} | "
-                f"{_fmt_suite('visible')} | {_fmt_suite('holdout')} | {_fmt_suite('adversarial')} | {cls} | {_fmt_ms(r.get('search_ms'))} | {_fmt_ms(r.get('total_ms'))} |"
+                f"{suite_cells} | {cls} | {_fmt_ms(r.get('search_ms'))} | {_fmt_ms(r.get('total_ms'))} |"
             )
     lines.append("")
     lines.append("## Method boundaries")
     lines.append("")
     for mid in METHOD_ORDER:
+        if mid not in by_method:
+            continue
         m = METHOD_INFO[mid]
         lines.append(f"- **{m['name']}** — {m['short']}. {m['description']} *Boundary:* {m['boundary']}")
     lines.append("")
@@ -322,19 +351,21 @@ def _write_report(path: Path, data: dict[str, Any]) -> None:
         lines.append(f"- Model metadata: name `{mi.get('name')}`, digest `{str(mi.get('digest'))[:16]}…`, size {mi.get('size_bytes')} bytes, quantization {mi.get('quantization_level')}, runner {mi.get('runner')}.")
     lines.append("- `manual_predefined` is an upper-bound reference that encodes the answer; search time is zero by definition. It is not an automated method.")
     lines.append("- Every plan produced by a plan-based baseline is executed and validated with the same isolated worker and the same validators used for MORI. The coding agent's Python code runs in a separate restricted worker and is judged by the same validators.")
-    lines.append("- MORI's certificate and necessity claims are relative to the declared 53-component library and the four goal contracts; they are not claims of world-first novelty or general natural-language understanding.")
+    lines.append(f"- MORI's certificate and necessity claims are relative to the declared {library_count}-component library and the selected goal contracts; they are not claims of world-first novelty or general natural-language understanding.")
     lines.append("- Hidden test expectations are never shown to any method, planner, executor or model prompt.")
+    lines.append("- Extended goals use explicit provenance splits: development and public cases are exposed contexts, while held-out and adversarial cases are hidden. Coding-agent rows without a declared specification remain honestly unavailable.")
     lines.append("")
     lines.append("## Reproduction")
     lines.append("")
     lines.append("```bash")
     lines.append("uv run mori benchmark")
+    lines.append("# include the extended MORI 2.0 goal suite:")
+    lines.append("uv run mori benchmark --extended --skip-llm")
     lines.append("# skip the local LLM baselines (reported as skipped, not as failures):")
     lines.append("uv run mori benchmark --skip-llm")
     lines.append("```")
     lines.append("")
     path.write_text("\n".join(lines), encoding="utf-8")
-
 
 def run_benchmark(
     *,
@@ -346,6 +377,7 @@ def run_benchmark(
     log: Any = print,
     methods: list[str] | None = None,
     goals: list[str] | None = None,
+    include_extended: bool = False,
 ) -> dict[str, Any]:
     out_dir = Path(output_dir) if output_dir is not None else DEFAULT_OUT_DIR
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -354,7 +386,12 @@ def run_benchmark(
     raw_dir.mkdir(parents=True, exist_ok=True)
     client = client or OllamaClient()
     env = _env_info(client)
-    selected_goals = list(goals or GOAL_ORDER)
+    if goals:
+        selected_goals = list(goals)
+    elif include_extended:
+        selected_goals = list(resolve_goal_order())
+    else:
+        selected_goals = list(GOAL_ORDER)
     selected_methods = list(methods or METHOD_ORDER)
     all_rows: list[dict[str, Any]] = []
     raw_entries: list[dict[str, Any]] = []
@@ -362,7 +399,7 @@ def run_benchmark(
     t_started_iso = _now_iso()
 
     for gid in selected_goals:
-        goal = get_goal(gid)
+        goal = resolve_goal(gid)
         log(f"\n=== GOAL {gid} — {goal.title} ({len(goal.cases())} cases) ===")
         for mid in selected_methods:
             t0 = time.perf_counter()
@@ -410,8 +447,11 @@ def run_benchmark(
 
     aggregate = [_aggregate(mid, all_rows) for mid in selected_methods]
     goals_public = [_goal_public(gid) for gid in selected_goals]
+    all_cases = [c for gid in selected_goals for c in resolve_goal(gid).cases()]
+    actual_suites = ordered_suite_names(all_cases)
+    cases_total = len(all_cases)
     data: dict[str, Any] = {
-        "schema": "mori.benchmark.v1",
+        "schema": "mori.benchmark.v2",
         "generated_at": _now_iso(),
         "started_at": t_started_iso,
         "runner_wall_s": elapsed,
@@ -431,10 +471,17 @@ def run_benchmark(
         "rows": [_light_row(r) for r in all_rows],
         "raw_files": raw_entries,
         "methodology": {
-            "cases_total": sum(g["cases_total"] for g in goals_public),
-            "suites": ["visible", "holdout", "adversarial"],
-            "verification_rule": "A candidate is verified only if it executes in the isolated worker and every check passes on every visible, held-out and adversarial case.",
-            "visible_only_success": "Counts goals where a method passed every visible case but failed at least one held-out or adversarial case (a generalisation-gap indicator; only MORI and the coding agent are declarative claimers, so treat it as a diagnostic).",
+            "version": "mori.benchmark.meta.v2",
+            "cases_total": cases_total,
+            "goals_total": len(selected_goals),
+            "cases_by_suite": {s: sum(1 for c in all_cases if c.suite == s) for s in actual_suites},
+            "schemas": {"report": "mori.benchmark.v2", "legacy_report": "mori.benchmark.v1"},
+            "suites": actual_suites,
+            "verification_rule": "A candidate is verified only if it executes in the isolated worker and every check passes on every declared case for the goal.",
+            "visible_only_success": "Counts goals where a method passed every exposed context suite (visible, or public/development for extended goals) but failed at least one hidden or adversarial case; a generalisation-gap diagnostic.",
+            "context_suites": ["visible", "development", "public"],
+            "hidden_suites": ["holdout", "heldout", "adversarial"],
+            "split_provenance": "Extended goals declare development/public (exposed contexts) and heldout/adversarial (hidden) split provenance; core goals retain visible/holdout/adversarial.",
             "search_time": "Wall-clock for the method to propose its plan(s): planner search + proof pipeline for MORI, surface search for surface graph search, greedy chaining for workflow orchestration, LLM generation wall time for LLM tool selection and coding agent. The manual reference is zero by definition.",
             "llm_protocol": {"tool_selection_attempts_per_goal": 3, "coding_agent_attempts_per_goal": 2, "temperature": 0, "seed": 0, "think": False, "num_ctx": client.num_ctx},
             "hidden_data": "Hidden expected values are never shown to any method. LLM prompts contain only the typed goal contract, the operator catalogue (for tool selection) or the I/O specification (for the coding agent).",
@@ -466,7 +513,7 @@ def run_benchmark(
 def _skipped_row(goal_id: str, method: str, reason: str) -> dict[str, Any]:
     from .baselines import _empty_row
 
-    goal = get_goal(goal_id)
+    goal = resolve_goal(goal_id)
     row = _empty_row(method, goal, goal.cases(), available=False)
     row["notes"] = reason
     row["details"] = {"skipped": True, "reason": reason}
@@ -478,7 +525,16 @@ def run_benchmark_cli(args: argparse.Namespace) -> int:
     skip_coding = bool(getattr(args, "skip_coding_agent", False))
     out_dir = getattr(args, "output_dir", None)
     notes = getattr(args, "notes", "") or ""
-    run_benchmark(output_dir=out_dir, skip_llm=skip_llm, skip_coding_agent=skip_coding, notes=notes)
+    include_extended = bool(getattr(args, "extended", False))
+    goal_list = getattr(args, "goals", None)
+    run_benchmark(
+        output_dir=out_dir,
+        skip_llm=skip_llm,
+        skip_coding_agent=skip_coding,
+        notes=notes,
+        include_extended=include_extended,
+        goals=goal_list,
+    )
     return 0
 
 
@@ -488,6 +544,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--skip-coding-agent", action="store_true")
     parser.add_argument("--output-dir", default=None)
     parser.add_argument("--notes", default="")
+    parser.add_argument("--extended", action="store_true", help="include the 44 extended MORI 2.0 benchmark goals")
+    parser.add_argument("--goals", nargs="+", default=None, help="explicit list of core/extended goal ids")
     args = parser.parse_args(argv)
     return run_benchmark_cli(args)
 

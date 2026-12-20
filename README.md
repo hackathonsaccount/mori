@@ -97,6 +97,12 @@ Counterfactual (real pipeline re-run with `viterbi_decode` excluded): one candid
 
 MORI's search is fast (milliseconds); its total wall time is dominated by running validation and the adversarial proof lab. The manual baseline is an upper bound, not an automated method: it encodes the answer by hand and has no certificate.
 
+## MORI 2.0 extended benchmark (2026-12-19 capture)
+
+The MORI 2.0 extended deterministic suite covers **48 goals, 500 cases and 8 domains**. In the recorded capture MORI verified 48/48 goals and passed 500/500 cases; 18/48 goals have certificates whose declared checks all pass (4 latent, 14 composed), while 30 are verified but not fully certified (28 single-operator composed goals and 2 `verified_uncertified` latent-role goals). LLM tool-selection and coding-agent baselines were unavailable in this environment and are reported as unavailable, never estimated.
+
+Full protocol, per-domain results, certification nuance and honest limitations are in [`docs/BENCHMARK_METHODOLOGY.md`](docs/BENCHMARK_METHODOLOGY.md), [`docs/FINAL_EVALUATION.md`](docs/FINAL_EVALUATION.md) and [`docs/MORI_2_LIMITATIONS.md`](docs/MORI_2_LIMITATIONS.md). The machine-readable capture is [`benchmark/results/mori2_full/latest.json`](benchmark/results/mori2_full/latest.json).
+
 ## Repository layout
 
 ```

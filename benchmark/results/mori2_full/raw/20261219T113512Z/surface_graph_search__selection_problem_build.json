@@ -1,0 +1,381 @@
+{
+  "method": "surface_graph_search",
+  "goal_id": "selection_problem_build",
+  "goal_title": "Compile a catalogue and budget into an additive selection problem",
+  "goal_short_title": "Selection problem build",
+  "goal_family": "Feature acquisition",
+  "available": true,
+  "verified": true,
+  "visible_only_success": false,
+  "classification": null,
+  "certified": false,
+  "candidates_proposed": 1,
+  "valid_plans": 1,
+  "invalid_plans": 0,
+  "verified_plans": 1,
+  "tests_passed": 10,
+  "tests_total": 10,
+  "pass_rate": 1.0,
+  "suite_counts": {
+    "development": 2,
+    "public": 3,
+    "heldout": 3,
+    "adversarial": 2
+  },
+  "suites": {
+    "development": {
+      "passed": 2,
+      "total": 2
+    },
+    "public": {
+      "passed": 3,
+      "total": 3
+    },
+    "heldout": {
+      "passed": 3,
+      "total": 3
+    },
+    "adversarial": {
+      "passed": 2,
+      "total": 2
+    }
+  },
+  "search_ms": 3.565,
+  "execution_ms": 119.38,
+  "total_ms": 122.94,
+  "states_expanded": 4,
+  "llm_ms": null,
+  "llm_tokens": null,
+  "peak_rss_bytes": 31948800,
+  "uses_latent": false,
+  "failures": [],
+  "notes": "",
+  "details": {
+    "cases": [
+      {
+        "case_id": "selection_problem_build-development-01",
+        "suite": "development",
+        "passed": true,
+        "checks": [
+          {
+            "name": "outputs_are_object",
+            "passed": true,
+            "detail": "plan returned a structured output object"
+          },
+          {
+            "name": "required_outputs_present",
+            "passed": true,
+            "detail": "all required goal outputs are present"
+          },
+          {
+            "name": "no_unexpected_outputs",
+            "passed": true,
+            "detail": "output keys match the goal contract"
+          },
+          {
+            "name": "problem_matches_oracle",
+            "passed": true,
+            "detail": "problem matches the independent reference oracle"
+          }
+        ],
+        "counterexamples": []
+      },
+      {
+        "case_id": "selection_problem_build-development-02",
+        "suite": "development",
+        "passed": true,
+        "checks": [
+          {
+            "name": "outputs_are_object",
+            "passed": true,
+            "detail": "plan returned a structured output object"
+          },
+          {
+            "name": "required_outputs_present",
+            "passed": true,
+            "detail": "all required goal outputs are present"
+          },
+          {
+            "name": "no_unexpected_outputs",
+            "passed": true,
+            "detail": "output keys match the goal contract"
+          },
+          {
+            "name": "problem_matches_oracle",
+            "passed": true,
+            "detail": "problem matches the independent reference oracle"
+          }
+        ],
+        "counterexamples": []
+      },
+      {
+        "case_id": "selection_problem_build-public-01",
+        "suite": "public",
+        "passed": true,
+        "checks": [
+          {
+            "name": "outputs_are_object",
+            "passed": true,
+            "detail": "plan returned a structured output object"
+          },
+          {
+            "name": "required_outputs_present",
+            "passed": true,
+            "detail": "all required goal outputs are present"
+          },
+          {
+            "name": "no_unexpected_outputs",
+            "passed": true,
+            "detail": "output keys match the goal contract"
+          },
+          {
+            "name": "problem_matches_oracle",
+            "passed": true,
+            "detail": "problem matches the independent reference oracle"
+          }
+        ],
+        "counterexamples": []
+      },
+      {
+        "case_id": "selection_problem_build-public-02",
+        "suite": "public",
+        "passed": true,
+        "checks": [
+          {
+            "name": "outputs_are_object",
+            "passed": true,
+            "detail": "plan returned a structured output object"
+          },
+          {
+            "name": "required_outputs_present",
+            "passed": true,
+            "detail": "all required goal outputs are present"
+          },
+          {
+            "name": "no_unexpected_outputs",
+            "passed": true,
+            "detail": "output keys match the goal contract"
+          },
+          {
+            "name": "problem_matches_oracle",
+            "passed": true,
+            "detail": "problem matches the independent reference oracle"
+          }
+        ],
+        "counterexamples": []
+      },
+      {
+        "case_id": "selection_problem_build-public-03",
+        "suite": "public",
+        "passed": true,
+        "checks": [
+          {
+            "name": "outputs_are_object",
+            "passed": true,
+            "detail": "plan returned a structured output object"
+          },
+          {
+            "name": "required_outputs_present",
+            "passed": true,
+            "detail": "all required goal outputs are present"
+          },
+          {
+            "name": "no_unexpected_outputs",
+            "passed": true,
+            "detail": "output keys match the goal contract"
+          },
+          {
+            "name": "problem_matches_oracle",
+            "passed": true,
+            "detail": "problem matches the independent reference oracle"
+          }
+        ],
+        "counterexamples": []
+      },
+      {
+        "case_id": "selection_problem_build-heldout-01",
+        "suite": "heldout",
+        "passed": true,
+        "checks": [
+          {
+            "name": "outputs_are_object",
+            "passed": true,
+            "detail": "plan returned a structured output object"
+          },
+          {
+            "name": "required_outputs_present",
+            "passed": true,
+            "detail": "all required goal outputs are present"
+          },
+          {
+            "name": "no_unexpected_outputs",
+            "passed": true,
+            "detail": "output keys match the goal contract"
+          },
+          {
+            "name": "problem_matches_oracle",
+            "passed": true,
+            "detail": "problem matches the independent reference oracle"
+          }
+        ],
+        "counterexamples": []
+      },
+      {
+        "case_id": "selection_problem_build-heldout-02",
+        "suite": "heldout",
+        "passed": true,
+        "checks": [
+          {
+            "name": "outputs_are_object",
+            "passed": true,
+            "detail": "plan returned a structured output object"
+          },
+          {
+            "name": "required_outputs_present",
+            "passed": true,
+            "detail": "all required goal outputs are present"
+          },
+          {
+            "name": "no_unexpected_outputs",
+            "passed": true,
+            "detail": "output keys match the goal contract"
+          },
+          {
+            "name": "problem_matches_oracle",
+            "passed": true,
+            "detail": "problem matches the independent reference oracle"
+          }
+        ],
+        "counterexamples": []
+      },
+      {
+        "case_id": "selection_problem_build-heldout-03",
+        "suite": "heldout",
+        "passed": true,
+        "checks": [
+          {
+            "name": "outputs_are_object",
+            "passed": true,
+            "detail": "plan returned a structured output object"
+          },
+          {
+            "name": "required_outputs_present",
+            "passed": true,
+            "detail": "all required goal outputs are present"
+          },
+          {
+            "name": "no_unexpected_outputs",
+            "passed": true,
+            "detail": "output keys match the goal contract"
+          },
+          {
+            "name": "problem_matches_oracle",
+            "passed": true,
+            "detail": "problem matches the independent reference oracle"
+          }
+        ],
+        "counterexamples": []
+      },
+      {
+        "case_id": "selection_problem_build-adversarial-01",
+        "suite": "adversarial",
+        "passed": true,
+        "checks": [
+          {
+            "name": "outputs_are_object",
+            "passed": true,
+            "detail": "plan returned a structured output object"
+          },
+          {
+            "name": "required_outputs_present",
+            "passed": true,
+            "detail": "all required goal outputs are present"
+          },
+          {
+            "name": "no_unexpected_outputs",
+            "passed": true,
+            "detail": "output keys match the goal contract"
+          },
+          {
+            "name": "problem_matches_oracle",
+            "passed": true,
+            "detail": "problem matches the independent reference oracle"
+          }
+        ],
+        "counterexamples": []
+      },
+      {
+        "case_id": "selection_problem_build-adversarial-02",
+        "suite": "adversarial",
+        "passed": true,
+        "checks": [
+          {
+            "name": "outputs_are_object",
+            "passed": true,
+            "detail": "plan returned a structured output object"
+          },
+          {
+            "name": "required_outputs_present",
+            "passed": true,
+            "detail": "all required goal outputs are present"
+          },
+          {
+            "name": "no_unexpected_outputs",
+            "passed": true,
+            "detail": "output keys match the goal contract"
+          },
+          {
+            "name": "problem_matches_oracle",
+            "passed": true,
+            "detail": "problem matches the independent reference oracle"
+          }
+        ],
+        "counterexamples": []
+      }
+    ],
+    "sequence": [
+      "budget_policy_loader",
+      "feature_catalog_builder",
+      "selection_problem_builder"
+    ],
+    "node_count": 3,
+    "latent_ops": [],
+    "sandbox_ok": true,
+    "search": {
+      "states_generated": 5,
+      "states_expanded": 4,
+      "states_pruned": 1,
+      "operators_available": 6,
+      "candidates_found": 1
+    },
+    "proposed": [
+      {
+        "sequence": [
+          "budget_policy_loader",
+          "feature_catalog_builder",
+          "selection_problem_builder"
+        ],
+        "node_count": 3,
+        "latent_ops": [],
+        "cost_units": 2.2
+      }
+    ],
+    "all_candidates": [
+      {
+        "label": "candidate-1",
+        "digest": "0c0da6bb958b4794957752dfad976d1785624d8c2aa620fdb5e61bb3c12270ca",
+        "verified": true,
+        "passed": 10,
+        "total": 10,
+        "sequence": [
+          "budget_policy_loader",
+          "feature_catalog_builder",
+          "selection_problem_builder"
+        ],
+        "uses_latent": false,
+        "latent_ops": [],
+        "first_failure": null
+      }
+    ]
+  }
+}

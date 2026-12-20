@@ -35,6 +35,14 @@ CREATE TABLE IF NOT EXISTS run_notes (
     tags TEXT NOT NULL DEFAULT '',
     updated_at TEXT NOT NULL
 );
+CREATE TABLE IF NOT EXISTS component_registrations (
+    id TEXT PRIMARY KEY,
+    status TEXT NOT NULL,
+    executable INTEGER NOT NULL DEFAULT 0,
+    payload TEXT NOT NULL,
+    created_at TEXT NOT NULL,
+    updated_at TEXT NOT NULL
+);
 """
 
 
@@ -180,6 +188,48 @@ class RunStore:
                 (run_id, 1 if new_starred else 0, new_note, ",".join(new_tags), now),
             )
         return {"run_id": run_id, "starred": new_starred, "note": new_note, "tags": new_tags, "updated_at": now}
+
+    # ------------------------------------------------------------------
+    # Open Studio component registrations (additive table)
+    # ------------------------------------------------------------------
+
+    def save_component_registration(self, record: dict[str, Any]) -> str:
+        self.init()
+        clean = sanitize_json(record)
+        rid = str(clean.get("registration_id") or clean.get("id") or "")
+        if not rid:
+            raise ValueError("component registration record requires an id")
+        payload = json.dumps(clean, ensure_ascii=False, allow_nan=False)
+        now = str(clean.get("updated_at") or clean.get("created_at") or datetime.now(timezone.utc).isoformat())
+        created = str(clean.get("created_at") or now)
+        with self._lock, self._connect() as conn:
+            conn.execute(
+                "INSERT OR REPLACE INTO component_registrations (id, status, executable, payload, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?)",
+                (rid, str(clean.get("status") or "unregistered_not_executable"), 1 if clean.get("executable") else 0, payload, created, now),
+            )
+        return rid
+
+    def get_component_registration(self, registration_id: str) -> dict[str, Any] | None:
+        self.init()
+        with self._connect() as conn:
+            row = conn.execute("SELECT payload FROM component_registrations WHERE id = ?", (str(registration_id),)).fetchone()
+        if row is None:
+            return None
+        return json.loads(row["payload"])
+
+    def list_component_registrations(self) -> list[dict[str, Any]]:
+        self.init()
+        with self._connect() as conn:
+            rows = conn.execute(
+                "SELECT payload FROM component_registrations ORDER BY created_at ASC, id ASC"
+            ).fetchall()
+        return [json.loads(row["payload"]) for row in rows]
+
+    def delete_component_registration(self, registration_id: str) -> bool:
+        self.init()
+        with self._lock, self._connect() as conn:
+            cur = conn.execute("DELETE FROM component_registrations WHERE id = ?", (str(registration_id),))
+            return cur.rowcount > 0
 
     def count(self) -> int:
         self.init()

@@ -1,15 +1,29 @@
-import { BarChart3, BookOpen, CircleHelp, Compass, LibraryBig, Network, Target, Waypoints } from 'lucide-react';
+import { BarChart3, Blocks, BookOpen, CircleHelp, Compass, LibraryBig, Lightbulb, Network, ShieldCheck, Target, Waypoints } from 'lucide-react';
 import type { Health } from '../types';
 import { cx } from '../lib';
 import { useUi } from '../ui';
 
-export type ViewId = 'discover' | 'run' | 'atlas' | 'connections' | 'challenges' | 'map' | 'benchmark' | 'method';
+export type ViewId =
+  | 'discover'
+  | 'run'
+  | 'atlas'
+  | 'connections'
+  | 'challenges'
+  | 'hypotheses'
+  | 'verification'
+  | 'open-studio'
+  | 'map'
+  | 'benchmark'
+  | 'method';
 
 const TABS: { id: ViewId; label: string; short: string; icon: typeof Compass }[] = [
   { id: 'discover', label: 'Discover', short: 'Discover', icon: Compass },
   { id: 'atlas', label: 'Atlas', short: 'Atlas', icon: LibraryBig },
   { id: 'connections', label: 'Connections', short: 'Links', icon: Waypoints },
   { id: 'challenges', label: 'Challenges', short: 'Challenges', icon: Target },
+  { id: 'hypotheses', label: 'Hypotheses', short: 'Hypotheses', icon: Lightbulb },
+  { id: 'verification', label: 'Verification', short: 'Verify', icon: ShieldCheck },
+  { id: 'open-studio', label: 'Open Studio', short: 'Studio', icon: Blocks },
   { id: 'map', label: 'Capability Map', short: 'Map', icon: Network },
   { id: 'benchmark', label: 'Benchmark', short: 'Benchmark', icon: BarChart3 },
   { id: 'method', label: 'Method', short: 'Method', icon: BookOpen },

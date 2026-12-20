@@ -5,6 +5,9 @@ import Discover from './components/Discover';
 import CapabilityMap from './components/CapabilityMap';
 import Benchmark from './components/Benchmark';
 import Method from './components/Method';
+import Hypotheses from './components/Hypotheses';
+import Verification from './components/Verification';
+import OpenStudio from './components/OpenStudio';
 import Atlas from './components/Atlas';
 import Connections from './components/Connections';
 import Challenges from './components/Challenges';
@@ -26,6 +29,9 @@ function parseHash(): Route {
   if (parts[0] === 'atlas') return { view: 'atlas' };
   if (parts[0] === 'connections') return { view: 'connections' };
   if (parts[0] === 'challenges') return { view: 'challenges' };
+  if (parts[0] === 'hypotheses') return { view: 'hypotheses' };
+  if (parts[0] === 'verification') return { view: 'verification' };
+  if (parts[0] === 'open-studio') return { view: 'open-studio' };
   if (parts[0] === 'map') return { view: 'map', param: parts[1] };
   if (parts[0] === 'benchmark') return { view: 'benchmark' };
   if (parts[0] === 'method') return { view: 'method' };
@@ -38,6 +44,9 @@ const TITLES: Record<ViewId, string> = {
   atlas: 'Discovery Atlas',
   connections: 'Unexpected Connections',
   challenges: 'Challenges',
+  hypotheses: 'Hypotheses',
+  verification: 'Verification',
+  'open-studio': 'Open Studio',
   map: 'Capability Map',
   benchmark: 'Benchmark',
   method: 'Method',
@@ -201,6 +210,9 @@ export default function App() {
         {route.view === 'challenges' && (
           <Challenges onLaunch={launchDiscovery} onOpenRun={openRun} onOpenAtlas={() => navigate('atlas')} />
         )}
+        {route.view === 'hypotheses' && <Hypotheses onOpenDiscover={() => navigate('discover')} />}
+        {route.view === 'verification' && <Verification onOpenDiscover={() => navigate('discover')} />}
+        {route.view === 'open-studio' && <OpenStudio />}
         {route.view === 'map' && <CapabilityMap initialComponent={route.param} goals={goals} onOpenDiscover={() => navigate('discover')} />}
         {route.view === 'benchmark' && <Benchmark onOpenMethod={() => navigate('method')} />}
         {route.view === 'method' && (

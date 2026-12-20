@@ -1,0 +1,657 @@
+{
+  "method": "workflow_orchestration",
+  "goal_id": "sensor_coupling_evidence",
+  "goal_title": "Calibrate sensor coupling with a circular-shift surrogate test and report",
+  "goal_short_title": "Surrogate coupling report",
+  "goal_family": "Sensors",
+  "available": true,
+  "verified": false,
+  "visible_only_success": false,
+  "classification": null,
+  "certified": false,
+  "candidates_proposed": 1,
+  "valid_plans": 1,
+  "invalid_plans": 0,
+  "verified_plans": 0,
+  "tests_passed": 0,
+  "tests_total": 11,
+  "pass_rate": 0.0,
+  "suite_counts": {
+    "development": 2,
+    "public": 3,
+    "heldout": 4,
+    "adversarial": 2
+  },
+  "suites": {
+    "development": {
+      "passed": 0,
+      "total": 2
+    },
+    "public": {
+      "passed": 0,
+      "total": 3
+    },
+    "heldout": {
+      "passed": 0,
+      "total": 4
+    },
+    "adversarial": {
+      "passed": 0,
+      "total": 2
+    }
+  },
+  "search_ms": 6.104,
+  "execution_ms": 496.56,
+  "total_ms": 502.67,
+  "states_expanded": null,
+  "llm_ms": null,
+  "llm_tokens": null,
+  "peak_rss_bytes": 36634624,
+  "uses_latent": false,
+  "failures": [
+    "report.alpha: expected number 0.004, got None",
+    "report.confidence: expected number 0.996, got None",
+    "report.evidence: missing key(s) ['null_mean', 'null_q95', 'permutations']"
+  ],
+  "notes": "Advertised-only workflow chain was bound and executed, but failed validation.",
+  "details": {
+    "trace": [
+      {
+        "depth": 1,
+        "operator": "sensor_log_parser",
+        "relevance": 1.976,
+        "type_gain": 1,
+        "delta_score": 2.576
+      },
+      {
+        "depth": 2,
+        "operator": "sensor_resampler",
+        "relevance": 1.97,
+        "type_gain": 1,
+        "delta_score": 2.72
+      },
+      {
+        "depth": 3,
+        "operator": "sensor_linear_detrend",
+        "relevance": 2.982,
+        "type_gain": 1,
+        "delta_score": 3.732
+      },
+      {
+        "depth": 4,
+        "operator": "sensor_zscore",
+        "relevance": 2.982,
+        "type_gain": 1,
+        "delta_score": 3.732
+      },
+      {
+        "depth": 5,
+        "operator": "cross_correlate_sensors",
+        "relevance": 3.964,
+        "type_gain": 0,
+        "delta_score": 4.114
+      },
+      {
+        "depth": 6,
+        "operator": "threshold_coupling_report",
+        "relevance": 10.988,
+        "type_gain": 1,
+        "delta_score": 11.738
+      },
+      {
+        "depth": 7,
+        "operator": "circular_shift_coupling_test",
+        "relevance": 19.91,
+        "type_gain": 0,
+        "delta_score": 20.21
+      }
+    ],
+    "proposed_sequence": [
+      "sensor_log_parser",
+      "sensor_resampler",
+      "sensor_linear_detrend",
+      "sensor_zscore",
+      "cross_correlate_sensors",
+      "threshold_coupling_report",
+      "circular_shift_coupling_test"
+    ],
+    "cases": [
+      {
+        "case_id": "sensor_coupling_evidence-development-01",
+        "suite": "development",
+        "passed": false,
+        "checks": [
+          {
+            "name": "outputs_are_object",
+            "passed": true,
+            "detail": "plan returned a structured output object"
+          },
+          {
+            "name": "required_outputs_present",
+            "passed": true,
+            "detail": "all required goal outputs are present"
+          },
+          {
+            "name": "no_unexpected_outputs",
+            "passed": true,
+            "detail": "output keys match the goal contract"
+          },
+          {
+            "name": "evidence_matches_oracle",
+            "passed": true,
+            "detail": "evidence matches the independent reference oracle"
+          },
+          {
+            "name": "report_matches_oracle",
+            "passed": false,
+            "detail": "report.alpha: expected number 0.004, got None"
+          }
+        ],
+        "counterexamples": [
+          "report.alpha: expected number 0.004, got None",
+          "report.confidence: expected number 0.996, got None",
+          "report.evidence: missing key(s) ['null_mean', 'null_q95', 'permutations']",
+          "report.evidence: unexpected key(s) ['threshold']",
+          "report.limitations[0]: expected string 'detects linear lagged coupling within +/- max_lag_steps', got 'no multiple-comparison correction across scanned lags'"
+        ]
+      },
+      {
+        "case_id": "sensor_coupling_evidence-development-02",
+        "suite": "development",
+        "passed": false,
+        "checks": [
+          {
+            "name": "outputs_are_object",
+            "passed": true,
+            "detail": "plan returned a structured output object"
+          },
+          {
+            "name": "required_outputs_present",
+            "passed": true,
+            "detail": "all required goal outputs are present"
+          },
+          {
+            "name": "no_unexpected_outputs",
+            "passed": true,
+            "detail": "output keys match the goal contract"
+          },
+          {
+            "name": "evidence_matches_oracle",
+            "passed": true,
+            "detail": "evidence matches the independent reference oracle"
+          },
+          {
+            "name": "report_matches_oracle",
+            "passed": false,
+            "detail": "report.alpha: expected number 0.004, got None"
+          }
+        ],
+        "counterexamples": [
+          "report.alpha: expected number 0.004, got None",
+          "report.confidence: expected number 0.98, got None",
+          "report.decision: expected string 'not_coupled', got 'coupled'",
+          "report.evidence: missing key(s) ['null_mean', 'null_q95', 'permutations']",
+          "report.evidence: unexpected key(s) ['threshold']"
+        ]
+      },
+      {
+        "case_id": "sensor_coupling_evidence-public-01",
+        "suite": "public",
+        "passed": false,
+        "checks": [
+          {
+            "name": "outputs_are_object",
+            "passed": true,
+            "detail": "plan returned a structured output object"
+          },
+          {
+            "name": "required_outputs_present",
+            "passed": true,
+            "detail": "all required goal outputs are present"
+          },
+          {
+            "name": "no_unexpected_outputs",
+            "passed": true,
+            "detail": "output keys match the goal contract"
+          },
+          {
+            "name": "evidence_matches_oracle",
+            "passed": true,
+            "detail": "evidence matches the independent reference oracle"
+          },
+          {
+            "name": "report_matches_oracle",
+            "passed": false,
+            "detail": "report.alpha: expected number 0.004, got None"
+          }
+        ],
+        "counterexamples": [
+          "report.alpha: expected number 0.004, got None",
+          "report.confidence: expected number 0.0, got None",
+          "report.decision: expected string 'not_coupled', got 'coupled'",
+          "report.evidence: missing key(s) ['null_mean', 'null_q95', 'permutations']",
+          "report.evidence: unexpected key(s) ['threshold']"
+        ]
+      },
+      {
+        "case_id": "sensor_coupling_evidence-public-02",
+        "suite": "public",
+        "passed": false,
+        "checks": [
+          {
+            "name": "outputs_are_object",
+            "passed": true,
+            "detail": "plan returned a structured output object"
+          },
+          {
+            "name": "required_outputs_present",
+            "passed": true,
+            "detail": "all required goal outputs are present"
+          },
+          {
+            "name": "no_unexpected_outputs",
+            "passed": true,
+            "detail": "output keys match the goal contract"
+          },
+          {
+            "name": "evidence_matches_oracle",
+            "passed": true,
+            "detail": "evidence matches the independent reference oracle"
+          },
+          {
+            "name": "report_matches_oracle",
+            "passed": false,
+            "detail": "report.alpha: expected number 0.004, got None"
+          }
+        ],
+        "counterexamples": [
+          "report.alpha: expected number 0.004, got None",
+          "report.confidence: expected number 0.0, got None",
+          "report.evidence: missing key(s) ['null_mean', 'null_q95', 'permutations']",
+          "report.evidence: unexpected key(s) ['threshold']",
+          "report.limitations[0]: expected string 'detects linear lagged coupling within +/- max_lag_steps', got 'no multiple-comparison correction across scanned lags'"
+        ]
+      },
+      {
+        "case_id": "sensor_coupling_evidence-public-03",
+        "suite": "public",
+        "passed": false,
+        "checks": [
+          {
+            "name": "outputs_are_object",
+            "passed": true,
+            "detail": "plan returned a structured output object"
+          },
+          {
+            "name": "required_outputs_present",
+            "passed": true,
+            "detail": "all required goal outputs are present"
+          },
+          {
+            "name": "no_unexpected_outputs",
+            "passed": true,
+            "detail": "output keys match the goal contract"
+          },
+          {
+            "name": "evidence_matches_oracle",
+            "passed": true,
+            "detail": "evidence matches the independent reference oracle"
+          },
+          {
+            "name": "report_matches_oracle",
+            "passed": false,
+            "detail": "report.alpha: expected number 0.004, got None"
+          }
+        ],
+        "counterexamples": [
+          "report.alpha: expected number 0.004, got None",
+          "report.confidence: expected number 0.964, got None",
+          "report.decision: expected string 'not_coupled', got 'coupled'",
+          "report.evidence: missing key(s) ['null_mean', 'null_q95', 'permutations']",
+          "report.evidence: unexpected key(s) ['threshold']"
+        ]
+      },
+      {
+        "case_id": "sensor_coupling_evidence-heldout-01",
+        "suite": "heldout",
+        "passed": false,
+        "checks": [
+          {
+            "name": "outputs_are_object",
+            "passed": true,
+            "detail": "plan returned a structured output object"
+          },
+          {
+            "name": "required_outputs_present",
+            "passed": true,
+            "detail": "all required goal outputs are present"
+          },
+          {
+            "name": "no_unexpected_outputs",
+            "passed": true,
+            "detail": "output keys match the goal contract"
+          },
+          {
+            "name": "evidence_matches_oracle",
+            "passed": true,
+            "detail": "evidence matches the independent reference oracle"
+          },
+          {
+            "name": "report_matches_oracle",
+            "passed": false,
+            "detail": "report.alpha: expected number 0.004, got None"
+          }
+        ],
+        "counterexamples": [
+          "report.alpha: expected number 0.004, got None",
+          "report.confidence: expected number 0.24, got None",
+          "report.evidence: missing key(s) ['null_mean', 'null_q95', 'permutations']",
+          "report.evidence: unexpected key(s) ['threshold']",
+          "report.limitations[0]: expected string 'detects linear lagged coupling within +/- max_lag_steps', got 'no multiple-comparison correction across scanned lags'"
+        ]
+      },
+      {
+        "case_id": "sensor_coupling_evidence-heldout-02",
+        "suite": "heldout",
+        "passed": false,
+        "checks": [
+          {
+            "name": "outputs_are_object",
+            "passed": true,
+            "detail": "plan returned a structured output object"
+          },
+          {
+            "name": "required_outputs_present",
+            "passed": true,
+            "detail": "all required goal outputs are present"
+          },
+          {
+            "name": "no_unexpected_outputs",
+            "passed": true,
+            "detail": "output keys match the goal contract"
+          },
+          {
+            "name": "evidence_matches_oracle",
+            "passed": true,
+            "detail": "evidence matches the independent reference oracle"
+          },
+          {
+            "name": "report_matches_oracle",
+            "passed": false,
+            "detail": "report.alpha: expected number 0.004, got None"
+          }
+        ],
+        "counterexamples": [
+          "report.alpha: expected number 0.004, got None",
+          "report.confidence: expected number 0.98, got None",
+          "report.decision: expected string 'not_coupled', got 'coupled'",
+          "report.evidence: missing key(s) ['null_mean', 'null_q95', 'permutations']",
+          "report.evidence: unexpected key(s) ['threshold']"
+        ]
+      },
+      {
+        "case_id": "sensor_coupling_evidence-heldout-03",
+        "suite": "heldout",
+        "passed": false,
+        "checks": [
+          {
+            "name": "outputs_are_object",
+            "passed": true,
+            "detail": "plan returned a structured output object"
+          },
+          {
+            "name": "required_outputs_present",
+            "passed": true,
+            "detail": "all required goal outputs are present"
+          },
+          {
+            "name": "no_unexpected_outputs",
+            "passed": true,
+            "detail": "output keys match the goal contract"
+          },
+          {
+            "name": "evidence_matches_oracle",
+            "passed": true,
+            "detail": "evidence matches the independent reference oracle"
+          },
+          {
+            "name": "report_matches_oracle",
+            "passed": false,
+            "detail": "report.alpha: expected number 0.004, got None"
+          }
+        ],
+        "counterexamples": [
+          "report.alpha: expected number 0.004, got None",
+          "report.confidence: expected number 0.964, got None",
+          "report.decision: expected string 'not_coupled', got 'coupled'",
+          "report.evidence: missing key(s) ['null_mean', 'null_q95', 'permutations']",
+          "report.evidence: unexpected key(s) ['threshold']"
+        ]
+      },
+      {
+        "case_id": "sensor_coupling_evidence-heldout-04",
+        "suite": "heldout",
+        "passed": false,
+        "checks": [
+          {
+            "name": "outputs_are_object",
+            "passed": true,
+            "detail": "plan returned a structured output object"
+          },
+          {
+            "name": "required_outputs_present",
+            "passed": true,
+            "detail": "all required goal outputs are present"
+          },
+          {
+            "name": "no_unexpected_outputs",
+            "passed": true,
+            "detail": "output keys match the goal contract"
+          },
+          {
+            "name": "evidence_matches_oracle",
+            "passed": true,
+            "detail": "evidence matches the independent reference oracle"
+          },
+          {
+            "name": "report_matches_oracle",
+            "passed": false,
+            "detail": "report.alpha: expected number 0.004, got None"
+          }
+        ],
+        "counterexamples": [
+          "report.alpha: expected number 0.004, got None",
+          "report.confidence: expected number 0.0, got None",
+          "report.decision: expected string 'not_coupled', got 'coupled'",
+          "report.evidence: missing key(s) ['null_mean', 'null_q95', 'permutations']",
+          "report.evidence: unexpected key(s) ['threshold']"
+        ]
+      },
+      {
+        "case_id": "sensor_coupling_evidence-adversarial-01",
+        "suite": "adversarial",
+        "passed": false,
+        "checks": [
+          {
+            "name": "outputs_are_object",
+            "passed": true,
+            "detail": "plan returned a structured output object"
+          },
+          {
+            "name": "required_outputs_present",
+            "passed": true,
+            "detail": "all required goal outputs are present"
+          },
+          {
+            "name": "no_unexpected_outputs",
+            "passed": true,
+            "detail": "output keys match the goal contract"
+          },
+          {
+            "name": "evidence_matches_oracle",
+            "passed": true,
+            "detail": "evidence matches the independent reference oracle"
+          },
+          {
+            "name": "report_matches_oracle",
+            "passed": false,
+            "detail": "report.alpha: expected number 0.004, got None"
+          }
+        ],
+        "counterexamples": [
+          "report.alpha: expected number 0.004, got None",
+          "report.confidence: expected number 0.124, got None",
+          "report.evidence: missing key(s) ['null_mean', 'null_q95', 'permutations']",
+          "report.evidence: unexpected key(s) ['threshold']",
+          "report.limitations[0]: expected string 'detects linear lagged coupling within +/- max_lag_steps', got 'no multiple-comparison correction across scanned lags'"
+        ]
+      },
+      {
+        "case_id": "sensor_coupling_evidence-adversarial-02",
+        "suite": "adversarial",
+        "passed": false,
+        "checks": [
+          {
+            "name": "outputs_are_object",
+            "passed": true,
+            "detail": "plan returned a structured output object"
+          },
+          {
+            "name": "required_outputs_present",
+            "passed": true,
+            "detail": "all required goal outputs are present"
+          },
+          {
+            "name": "no_unexpected_outputs",
+            "passed": true,
+            "detail": "output keys match the goal contract"
+          },
+          {
+            "name": "evidence_matches_oracle",
+            "passed": true,
+            "detail": "evidence matches the independent reference oracle"
+          },
+          {
+            "name": "report_matches_oracle",
+            "passed": false,
+            "detail": "report.alpha: expected number 0.004, got None"
+          }
+        ],
+        "counterexamples": [
+          "report.alpha: expected number 0.004, got None",
+          "report.confidence: expected number 0.996, got None",
+          "report.evidence: missing key(s) ['null_mean', 'null_q95', 'permutations']",
+          "report.evidence: unexpected key(s) ['threshold']",
+          "report.limitations[0]: expected string 'detects linear lagged coupling within +/- max_lag_steps', got 'no multiple-comparison correction across scanned lags'"
+        ]
+      }
+    ],
+    "sequence": [
+      "sensor_log_parser",
+      "sensor_resampler",
+      "sensor_linear_detrend",
+      "sensor_zscore",
+      "cross_correlate_sensors",
+      "threshold_coupling_report",
+      "circular_shift_coupling_test"
+    ],
+    "node_count": 7,
+    "latent_ops": [],
+    "sandbox_ok": true,
+    "binding": {
+      "ok": true,
+      "plan": {
+        "nodes": [
+          {
+            "id": "n0",
+            "component_id": "sensor_log_parser",
+            "mode": "surface",
+            "op_key": "sensor_log_parser",
+            "inputs": {
+              "raw": "input:raw"
+            },
+            "params": {}
+          },
+          {
+            "id": "n1",
+            "component_id": "sensor_resampler",
+            "mode": "surface",
+            "op_key": "sensor_resampler",
+            "inputs": {
+              "log": "n0:log"
+            },
+            "params": {}
+          },
+          {
+            "id": "n2",
+            "component_id": "sensor_linear_detrend",
+            "mode": "surface",
+            "op_key": "sensor_linear_detrend",
+            "inputs": {
+              "aligned": "n1:aligned"
+            },
+            "params": {}
+          },
+          {
+            "id": "n3",
+            "component_id": "sensor_zscore",
+            "mode": "surface",
+            "op_key": "sensor_zscore",
+            "inputs": {
+              "detrended": "n2:detrended"
+            },
+            "params": {}
+          },
+          {
+            "id": "n4",
+            "component_id": "cross_correlate_sensors",
+            "mode": "surface",
+            "op_key": "cross_correlate_sensors",
+            "inputs": {
+              "normalized": "n3:normalized"
+            },
+            "params": {}
+          },
+          {
+            "id": "n5",
+            "component_id": "threshold_coupling_report",
+            "mode": "surface",
+            "op_key": "threshold_coupling_report",
+            "inputs": {
+              "scan": "n4:scan"
+            },
+            "params": {}
+          },
+          {
+            "id": "n6",
+            "component_id": "circular_shift_coupling_test",
+            "mode": "surface",
+            "op_key": "circular_shift_coupling_test",
+            "inputs": {
+              "normalized": "n3:normalized",
+              "scan": "n4:scan"
+            },
+            "params": {}
+          }
+        ],
+        "outputs": {
+          "evidence": "n6:evidence",
+          "report": "n5:report"
+        }
+      },
+      "error": null,
+      "sequence": [
+        "sensor_log_parser",
+        "sensor_resampler",
+        "sensor_linear_detrend",
+        "sensor_zscore",
+        "cross_correlate_sensors",
+        "threshold_coupling_report",
+        "circular_shift_coupling_test"
+      ],
+      "node_count": 7,
+      "notes": []
+    },
+    "digest": "62f6dbc38bd6e0f96b1eb68f26aa13a6de9d004feb144b0297ac6543f52e6b9c"
+  }
+}

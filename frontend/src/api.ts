@@ -14,7 +14,9 @@ export async function getJSON<T>(url: string, signal?: AbortSignal): Promise<T> 
     let detail = `${res.status} ${res.statusText}`;
     try {
       const body = await res.json();
-      if (body?.detail) detail = String(body.detail);
+      if (body?.detail !== undefined) {
+        detail = typeof body.detail === 'string' ? body.detail : JSON.stringify(body.detail);
+      }
     } catch {
       /* ignore */
     }
@@ -34,7 +36,9 @@ export async function postJSON<T>(url: string, body: unknown, signal?: AbortSign
     let detail = `${res.status} ${res.statusText}`;
     try {
       const data = await res.json();
-      if (data?.detail) detail = String(data.detail);
+      if (data?.detail !== undefined) {
+        detail = typeof data.detail === 'string' ? data.detail : JSON.stringify(data.detail);
+      }
     } catch {
       /* ignore */
     }
@@ -54,7 +58,9 @@ export async function putJSON<T>(url: string, body: unknown, signal?: AbortSigna
     let detail = `${res.status} ${res.statusText}`;
     try {
       const data = await res.json();
-      if (data?.detail) detail = String(data.detail);
+      if (data?.detail !== undefined) {
+        detail = typeof data.detail === 'string' ? data.detail : JSON.stringify(data.detail);
+      }
     } catch {
       /* ignore */
     }

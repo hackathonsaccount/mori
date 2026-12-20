@@ -1,0 +1,103 @@
+{
+  "method": "workflow_orchestration",
+  "goal_id": "energy_extended",
+  "goal_title": "Battery peak-shaving under a hard import cap (extended split)",
+  "goal_short_title": "Battery peak-shaving (extended)",
+  "goal_family": "Energy",
+  "available": true,
+  "verified": false,
+  "visible_only_success": false,
+  "classification": null,
+  "certified": false,
+  "candidates_proposed": 1,
+  "valid_plans": 0,
+  "invalid_plans": 1,
+  "verified_plans": 0,
+  "tests_passed": 0,
+  "tests_total": 10,
+  "pass_rate": 0.0,
+  "suite_counts": {
+    "development": 2,
+    "public": 3,
+    "heldout": 3,
+    "adversarial": 2
+  },
+  "suites": {
+    "development": {
+      "passed": 0,
+      "total": 2
+    },
+    "public": {
+      "passed": 0,
+      "total": 3
+    },
+    "heldout": {
+      "passed": 0,
+      "total": 3
+    },
+    "adversarial": {
+      "passed": 0,
+      "total": 2
+    }
+  },
+  "search_ms": 11.668,
+  "execution_ms": null,
+  "total_ms": 11.668,
+  "states_expanded": null,
+  "llm_ms": null,
+  "llm_tokens": null,
+  "peak_rss_bytes": null,
+  "uses_latent": false,
+  "failures": [
+    "binding failed: no bindable advertised operator remains before all required outputs are produced"
+  ],
+  "notes": "Workflow chain could not be bound into a valid plan: no bindable advertised operator remains before all required outputs are produced",
+  "details": {
+    "trace": [
+      {
+        "depth": 1,
+        "operator": "battery_spec_loader",
+        "relevance": 1.982,
+        "type_gain": 1,
+        "delta_score": 2.582
+      },
+      {
+        "depth": 2,
+        "operator": "csv_parse",
+        "relevance": -0.03,
+        "type_gain": 0,
+        "delta_score": -0.03
+      },
+      {
+        "depth": 3,
+        "operator": "site_policy_loader",
+        "relevance": 2.985,
+        "type_gain": 0,
+        "delta_score": 2.985
+      },
+      {
+        "depth": 4,
+        "operator": "tariff_normalizer",
+        "relevance": 1.976,
+        "type_gain": 0,
+        "delta_score": 2.126
+      },
+      {
+        "depth": 5,
+        "operator": "table_sort",
+        "relevance": -0.018,
+        "type_gain": 0,
+        "delta_score": 0.132
+      },
+      {
+        "depth": 6,
+        "operator": "table_dedupe",
+        "relevance": -0.024,
+        "type_gain": 0,
+        "delta_score": 0.126
+      }
+    ],
+    "proposed_sequence": [],
+    "bind_error": "no bindable advertised operator remains before all required outputs are produced"
+  }
+}

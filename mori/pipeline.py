@@ -28,10 +28,13 @@ from .adversary import (
 )
 from .core import REGISTRY, Operator, Registry
 from .executor import sandbox_description
-from .goals import Goal, goal_summary, get_goal
-from .goals.base import TestCase, suite_counts
+from .observability import build_run_observability, sanitize_sandbox_meta
+from .goals import Goal, goal_summary, resolve_goal
+from .goals.base import TestCase, suite_counts, ordered_suite_names, CONTEXT_SUITES
+from .hypotheses import hypotheses_for_run
 from .json_safe import sanitize_json
 from .planner import PlannedCandidate, Plan, SearchResult, discover
+from .refinement import RefinementLimits, refine_evaluations
 from .studio_core import attach_studio_fields
 
 STAGE_ORDER = ("decompose", "search", "synthesise", "execute", "adversarial", "certify")
@@ -304,7 +307,7 @@ def _candidate_summary(
         "pre_score": round(float(cand.pre_score), 4) if cand is not None else None,
         "cost_units": round(float(cand.cost_units), 3) if cand is not None else None,
         "latency_estimate_ms": round(float(cand.latency_estimate_ms), 3) if cand is not None else None,
-        "sandbox": ev.worker_meta,
+        "sandbox": sanitize_sandbox_meta(ev.worker_meta),
     }
     return summary
 
@@ -322,7 +325,7 @@ def run_discovery(
     match: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Run the full discovery + proof pipeline and return the persisted run shape."""
-    goal = get_goal(goal_id)
+    goal = resolve_goal(goal_id)
     excluded = [str(c) for c in exclude_components if str(c).strip()]
     rec = _Recorder(on_event)
     if should_cancel is not None:
@@ -367,7 +370,11 @@ def run_discovery(
         "singleton": None,
         "surface_closure": None,
         "certificate": None,
+        "hypotheses": [],
+        "hypothesis_summary": None,
+        "refinement": None,
         "counterfactual": None,
+        "observability": None,
         "artifact_preview": None,
         "sandbox": sandbox_description(),
         "environment": {
@@ -406,7 +413,8 @@ def run_discovery(
         },
     )
     rec.log("decompose", f"Formal contract: {goal.formal_statement}")
-    rec.log("decompose", f"Test plan: {counts['visible']} visible + {counts['holdout']} holdout + {counts['adversarial']} adversarial cases (hidden expected values are never shown to the planner or executor).")
+    plan_counts_text = " + ".join(f"{counts[s]} {s}" for s in ordered_suite_names(lab.cases))
+    rec.log("decompose", f"Test plan: {plan_counts_text} cases (hidden expected values are never shown to the planner or executor).")
     if excluded:
         rec.log("decompose", f"Counterfactual mode: removing {', '.join(excluded)} from the operator library before search.", kind="warn")
     if not include_latent:
@@ -445,6 +453,11 @@ def run_discovery(
         "candidates_found": st.candidates_found,
         "exhausted": st.exhausted,
         "literal_steps_explored": search.literal_steps_explored,
+        "prune_reasons": dict(st.prune_reasons),
+        "unique_recipes": st.unique_recipes,
+        "unique_sequences": st.unique_sequences,
+        "bindings_attempted": st.bindings_attempted,
+        "diagnostics": search.diagnostics,
     }
     run["search"] = search_public
     if search.candidates:
@@ -538,6 +551,13 @@ def run_discovery(
         run["candidates"] = all_candidates_public
         verified = [e for e in ranked if e.verified]
         peak_rss = max((int(e.worker_meta.get("peak_rss_bytes") or 0) for e in ranked), default=0)
+        run["observability"] = build_run_observability(
+            search,
+            ranked,
+            registry,
+            goal,
+            sandbox_description=run.get("sandbox"),
+        )
         rec.stage(
             "execute",
             "done",
@@ -557,7 +577,8 @@ def run_discovery(
         )
         for ev in ranked:
             if ev.verified:
-                rec.log("execute", f"{ev.label}: VERIFIED — passed {ev.agg['passed_count']}/{ev.agg['total']} cases (visible, holdout, adversarial).", kind="ok")
+                suite_names_text = ", ".join(ordered_suite_names(lab.cases))
+                rec.log("execute", f"{ev.label}: VERIFIED — passed {ev.agg['passed_count']}/{ev.agg['total']} cases ({suite_names_text}).", kind="ok")
             else:
                 cex = (ev.first_failure or {}).get("counterexamples", [])
                 first = cex[0] if cex else "failed validation"
@@ -705,7 +726,12 @@ def run_discovery(
     if primary is not None:
         run["verified_candidate"] = primary.digest
         run["proof"] = lab.proof_payload(primary)
-        visible_case = next((c for c in lab.cases if c.suite == "visible"), lab.cases[0] if lab.cases else None)
+        visible_case = None
+        for preferred_suite in ("visible", "public", "development"):
+            visible_case = next((c for c in lab.cases if c.suite == preferred_suite), None)
+            if visible_case is not None:
+                break
+        visible_case = visible_case or (lab.cases[0] if lab.cases else None)
         if visible_case is not None:
             idx = next(i for i, c in enumerate(lab.cases) if c.id == visible_case.id)
             raw = primary.case_results[idx]
@@ -748,6 +774,45 @@ def run_discovery(
         else:
             rec.log("certify", "Claim: validated composition of advertised contracts (classified composed, not latent).", kind="ok")
     run["timings"]["certify_ms"] = _ms(t_stage)
+    # ------------------------------------------------------------------
+    # 7. Autonomous hypotheses (generated from component information;
+    #    statuses receive empirical evidence only from this real run)
+    # ------------------------------------------------------------------
+    hypotheses, hypothesis_summary = hypotheses_for_run(run, goal, registry)
+    run["hypotheses"] = hypotheses
+    run["hypothesis_summary"] = hypothesis_summary
+    tested_count = len(hypothesis_summary.get("tested_operator_keys") or [])
+    rec.log(
+        "certify",
+        f"Hypotheses: {hypothesis_summary['generated']} generated from component metadata/call-graph analysis; "
+        f"{tested_count} operator key(s) tested by this run; verified={len(hypothesis_summary.get('verified_hypotheses') or [])}.",
+    )
+    # ------------------------------------------------------------------
+    # 8. Counterexample-guided refinement for rejected candidates
+    # ------------------------------------------------------------------
+    refinement = refine_evaluations(
+        goal,
+        registry,
+        lab,
+        evals,
+        run_id=run_id,
+        limits=RefinementLimits(max_iterations=2, max_children=2, max_candidates=10),
+    )
+    run["refinement"] = refinement
+    for child in refinement.get("child_hypotheses") or []:
+        run["hypotheses"].append(child)
+    if refinement.get("child_hypotheses"):
+        counts = dict(hypothesis_summary.get("status_counts") or {})
+        for child in refinement["child_hypotheses"]:
+            counts[child["status"]] = counts.get(child["status"], 0) + 1
+        hypothesis_summary["status_counts"] = counts
+        hypothesis_summary["verified_hypotheses"] = [h["id"] for h in run["hypotheses"] if h["status"] == "VERIFIED"]
+        hypothesis_summary["refined_children"] = len(refinement["child_hypotheses"])
+        rec.log(
+            "certify",
+            "Counterexample refinement: "
+            + ", ".join(f"{p['failure_classification']['failure_class']}→{p['status']}" for p in refinement.get("proposals") or []),
+        )
     run["timings"]["total_ms"] = round((time.perf_counter() - t_run) * 1000.0, 2)
     run["status"] = "complete"
     run["completed_at"] = _now_iso()

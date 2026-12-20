@@ -1,0 +1,458 @@
+{
+  "method": "workflow_orchestration",
+  "goal_id": "csv_dedupe",
+  "goal_title": "Deduplicate exact rows in a raw CSV",
+  "goal_short_title": "CSV exact dedupe",
+  "goal_family": "Data & text",
+  "available": true,
+  "verified": false,
+  "visible_only_success": false,
+  "classification": null,
+  "certified": false,
+  "candidates_proposed": 1,
+  "valid_plans": 1,
+  "invalid_plans": 0,
+  "verified_plans": 0,
+  "tests_passed": 0,
+  "tests_total": 11,
+  "pass_rate": 0.0,
+  "suite_counts": {
+    "development": 2,
+    "public": 3,
+    "heldout": 4,
+    "adversarial": 2
+  },
+  "suites": {
+    "development": {
+      "passed": 0,
+      "total": 2
+    },
+    "public": {
+      "passed": 0,
+      "total": 3
+    },
+    "heldout": {
+      "passed": 0,
+      "total": 4
+    },
+    "adversarial": {
+      "passed": 0,
+      "total": 2
+    }
+  },
+  "search_ms": 1.294,
+  "execution_ms": 68.25,
+  "total_ms": 69.55,
+  "states_expanded": null,
+  "llm_ms": null,
+  "llm_tokens": null,
+  "peak_rss_bytes": 31571968,
+  "uses_latent": false,
+  "failures": [
+    "table: missing key(s) ['removed']",
+    "table.n_rows: expected 3, got 5",
+    "table.rows: expected list length 3, got 5"
+  ],
+  "notes": "Advertised-only workflow chain was bound and executed, but failed validation.",
+  "details": {
+    "trace": [
+      {
+        "depth": 1,
+        "operator": "csv_parse",
+        "relevance": 4.97,
+        "type_gain": 1,
+        "delta_score": 5.57
+      }
+    ],
+    "proposed_sequence": [
+      "csv_parse"
+    ],
+    "cases": [
+      {
+        "case_id": "csv_dedupe-development-01",
+        "suite": "development",
+        "passed": false,
+        "checks": [
+          {
+            "name": "outputs_are_object",
+            "passed": true,
+            "detail": "plan returned a structured output object"
+          },
+          {
+            "name": "required_outputs_present",
+            "passed": true,
+            "detail": "all required goal outputs are present"
+          },
+          {
+            "name": "no_unexpected_outputs",
+            "passed": true,
+            "detail": "output keys match the goal contract"
+          },
+          {
+            "name": "table_matches_oracle",
+            "passed": false,
+            "detail": "table: missing key(s) ['removed']"
+          }
+        ],
+        "counterexamples": [
+          "table: missing key(s) ['removed']",
+          "table.n_rows: expected 3, got 5",
+          "table.rows: expected list length 3, got 5"
+        ]
+      },
+      {
+        "case_id": "csv_dedupe-development-02",
+        "suite": "development",
+        "passed": false,
+        "checks": [
+          {
+            "name": "outputs_are_object",
+            "passed": true,
+            "detail": "plan returned a structured output object"
+          },
+          {
+            "name": "required_outputs_present",
+            "passed": true,
+            "detail": "all required goal outputs are present"
+          },
+          {
+            "name": "no_unexpected_outputs",
+            "passed": true,
+            "detail": "output keys match the goal contract"
+          },
+          {
+            "name": "table_matches_oracle",
+            "passed": false,
+            "detail": "table: missing key(s) ['removed']"
+          }
+        ],
+        "counterexamples": [
+          "table: missing key(s) ['removed']",
+          "table.n_rows: expected 3, got 6",
+          "table.rows: expected list length 3, got 6"
+        ]
+      },
+      {
+        "case_id": "csv_dedupe-public-01",
+        "suite": "public",
+        "passed": false,
+        "checks": [
+          {
+            "name": "outputs_are_object",
+            "passed": true,
+            "detail": "plan returned a structured output object"
+          },
+          {
+            "name": "required_outputs_present",
+            "passed": true,
+            "detail": "all required goal outputs are present"
+          },
+          {
+            "name": "no_unexpected_outputs",
+            "passed": true,
+            "detail": "output keys match the goal contract"
+          },
+          {
+            "name": "table_matches_oracle",
+            "passed": false,
+            "detail": "table: missing key(s) ['removed']"
+          }
+        ],
+        "counterexamples": [
+          "table: missing key(s) ['removed']",
+          "table.n_rows: expected 3, got 5",
+          "table.rows: expected list length 3, got 5"
+        ]
+      },
+      {
+        "case_id": "csv_dedupe-public-02",
+        "suite": "public",
+        "passed": false,
+        "checks": [
+          {
+            "name": "outputs_are_object",
+            "passed": true,
+            "detail": "plan returned a structured output object"
+          },
+          {
+            "name": "required_outputs_present",
+            "passed": true,
+            "detail": "all required goal outputs are present"
+          },
+          {
+            "name": "no_unexpected_outputs",
+            "passed": true,
+            "detail": "output keys match the goal contract"
+          },
+          {
+            "name": "table_matches_oracle",
+            "passed": false,
+            "detail": "table: missing key(s) ['removed']"
+          }
+        ],
+        "counterexamples": [
+          "table: missing key(s) ['removed']",
+          "table.n_rows: expected 3, got 6",
+          "table.rows: expected list length 3, got 6"
+        ]
+      },
+      {
+        "case_id": "csv_dedupe-public-03",
+        "suite": "public",
+        "passed": false,
+        "checks": [
+          {
+            "name": "outputs_are_object",
+            "passed": true,
+            "detail": "plan returned a structured output object"
+          },
+          {
+            "name": "required_outputs_present",
+            "passed": true,
+            "detail": "all required goal outputs are present"
+          },
+          {
+            "name": "no_unexpected_outputs",
+            "passed": true,
+            "detail": "output keys match the goal contract"
+          },
+          {
+            "name": "table_matches_oracle",
+            "passed": false,
+            "detail": "table: missing key(s) ['removed']"
+          }
+        ],
+        "counterexamples": [
+          "table: missing key(s) ['removed']",
+          "table.n_rows: expected 3, got 7",
+          "table.rows: expected list length 3, got 7"
+        ]
+      },
+      {
+        "case_id": "csv_dedupe-heldout-01",
+        "suite": "heldout",
+        "passed": false,
+        "checks": [
+          {
+            "name": "outputs_are_object",
+            "passed": true,
+            "detail": "plan returned a structured output object"
+          },
+          {
+            "name": "required_outputs_present",
+            "passed": true,
+            "detail": "all required goal outputs are present"
+          },
+          {
+            "name": "no_unexpected_outputs",
+            "passed": true,
+            "detail": "output keys match the goal contract"
+          },
+          {
+            "name": "table_matches_oracle",
+            "passed": false,
+            "detail": "table: missing key(s) ['removed']"
+          }
+        ],
+        "counterexamples": [
+          "table: missing key(s) ['removed']",
+          "table.n_rows: expected 3, got 5",
+          "table.rows: expected list length 3, got 5"
+        ]
+      },
+      {
+        "case_id": "csv_dedupe-heldout-02",
+        "suite": "heldout",
+        "passed": false,
+        "checks": [
+          {
+            "name": "outputs_are_object",
+            "passed": true,
+            "detail": "plan returned a structured output object"
+          },
+          {
+            "name": "required_outputs_present",
+            "passed": true,
+            "detail": "all required goal outputs are present"
+          },
+          {
+            "name": "no_unexpected_outputs",
+            "passed": true,
+            "detail": "output keys match the goal contract"
+          },
+          {
+            "name": "table_matches_oracle",
+            "passed": false,
+            "detail": "table: missing key(s) ['removed']"
+          }
+        ],
+        "counterexamples": [
+          "table: missing key(s) ['removed']",
+          "table.n_rows: expected 3, got 6",
+          "table.rows: expected list length 3, got 6"
+        ]
+      },
+      {
+        "case_id": "csv_dedupe-heldout-03",
+        "suite": "heldout",
+        "passed": false,
+        "checks": [
+          {
+            "name": "outputs_are_object",
+            "passed": true,
+            "detail": "plan returned a structured output object"
+          },
+          {
+            "name": "required_outputs_present",
+            "passed": true,
+            "detail": "all required goal outputs are present"
+          },
+          {
+            "name": "no_unexpected_outputs",
+            "passed": true,
+            "detail": "output keys match the goal contract"
+          },
+          {
+            "name": "table_matches_oracle",
+            "passed": false,
+            "detail": "table: missing key(s) ['removed']"
+          }
+        ],
+        "counterexamples": [
+          "table: missing key(s) ['removed']",
+          "table.n_rows: expected 3, got 7",
+          "table.rows: expected list length 3, got 7"
+        ]
+      },
+      {
+        "case_id": "csv_dedupe-heldout-04",
+        "suite": "heldout",
+        "passed": false,
+        "checks": [
+          {
+            "name": "outputs_are_object",
+            "passed": true,
+            "detail": "plan returned a structured output object"
+          },
+          {
+            "name": "required_outputs_present",
+            "passed": true,
+            "detail": "all required goal outputs are present"
+          },
+          {
+            "name": "no_unexpected_outputs",
+            "passed": true,
+            "detail": "output keys match the goal contract"
+          },
+          {
+            "name": "table_matches_oracle",
+            "passed": false,
+            "detail": "table: missing key(s) ['removed']"
+          }
+        ],
+        "counterexamples": [
+          "table: missing key(s) ['removed']",
+          "table.n_rows: expected 3, got 5",
+          "table.rows: expected list length 3, got 5"
+        ]
+      },
+      {
+        "case_id": "csv_dedupe-adversarial-01",
+        "suite": "adversarial",
+        "passed": false,
+        "checks": [
+          {
+            "name": "outputs_are_object",
+            "passed": true,
+            "detail": "plan returned a structured output object"
+          },
+          {
+            "name": "required_outputs_present",
+            "passed": true,
+            "detail": "all required goal outputs are present"
+          },
+          {
+            "name": "no_unexpected_outputs",
+            "passed": true,
+            "detail": "output keys match the goal contract"
+          },
+          {
+            "name": "table_matches_oracle",
+            "passed": false,
+            "detail": "table: missing key(s) ['removed']"
+          }
+        ],
+        "counterexamples": [
+          "table: missing key(s) ['removed']",
+          "table.n_rows: expected 3, got 9",
+          "table.rows: expected list length 3, got 9"
+        ]
+      },
+      {
+        "case_id": "csv_dedupe-adversarial-02",
+        "suite": "adversarial",
+        "passed": false,
+        "checks": [
+          {
+            "name": "outputs_are_object",
+            "passed": true,
+            "detail": "plan returned a structured output object"
+          },
+          {
+            "name": "required_outputs_present",
+            "passed": true,
+            "detail": "all required goal outputs are present"
+          },
+          {
+            "name": "no_unexpected_outputs",
+            "passed": true,
+            "detail": "output keys match the goal contract"
+          },
+          {
+            "name": "table_matches_oracle",
+            "passed": false,
+            "detail": "table: missing key(s) ['removed']"
+          }
+        ],
+        "counterexamples": [
+          "table: missing key(s) ['removed']",
+          "table.n_rows: expected 3, got 10",
+          "table.rows: expected list length 3, got 10"
+        ]
+      }
+    ],
+    "sequence": [
+      "csv_parse"
+    ],
+    "node_count": 1,
+    "latent_ops": [],
+    "sandbox_ok": true,
+    "binding": {
+      "ok": true,
+      "plan": {
+        "nodes": [
+          {
+            "id": "n0",
+            "component_id": "csv_parse",
+            "mode": "surface",
+            "op_key": "csv_parse",
+            "inputs": {
+              "raw": "input:raw"
+            },
+            "params": {}
+          }
+        ],
+        "outputs": {
+          "table": "n0:table"
+        }
+      },
+      "error": null,
+      "sequence": [
+        "csv_parse"
+      ],
+      "node_count": 1,
+      "notes": []
+    },
+    "digest": "e337c50b944a663ff793f55397bc80d175ee8288d911647df64fceef48fcd432"
+  }
+}

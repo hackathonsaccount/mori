@@ -16,7 +16,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from .goals import get_goal, goal_summary
+from .goals import goal_summary, resolve_goal
 
 PROVIDER = "deterministic-local"
 REASONING_DISCLAIMER = (
@@ -201,8 +201,9 @@ def _ports(goal: Any, key: str) -> list[dict[str, Any]]:
 
 def base_interpretation(goal_id: str, request: str = "", match: dict[str, Any] | None = None) -> dict[str, Any]:
     """Produce an inspectable interpretation of a request against a goal contract."""
-    goal = get_goal(goal_id)
+    goal = resolve_goal(goal_id)
     summary = goal_summary(goal)
+    is_core_goal = goal_id in GOAL_REQUIREMENTS
     original = (request or "").strip() or goal.question
     inputs = _ports(goal, "inputs")
     outputs = _ports(goal, "outputs")
@@ -221,18 +222,39 @@ def base_interpretation(goal_id: str, request: str = "", match: dict[str, Any] |
                 "port": port["key"],
             }
         )
-    for req in GOAL_REQUIREMENTS.get(goal_id, []):
+    if is_core_goal:
+        for req in GOAL_REQUIREMENTS.get(goal_id, []):
+            requirements.append(
+                {
+                    **req,
+                    "checks": list(dict.fromkeys(req.get("checks", []))),
+                    "node_hints": list(req.get("node_hints", [])),
+                }
+            )
+    else:
         requirements.append(
             {
-                **req,
-                "checks": list(dict.fromkeys(req.get("checks", []))),
-                "node_hints": list(req.get("node_hints", [])),
+                "id": "req-outputs",
+                "title": "Satisfy the declared contract and independent oracle on every case",
+                "plain": "Return the required outputs, matching the goal's independent reference oracle across every declared case.",
+                "technical": (
+                    "Output ports: "
+                    + ", ".join(f"`{p.key}` ∈ `{p.type}`" for p in goal.outputs)
+                    + "; validated by the goal's independent oracle."
+                ),
+                "kind": "output",
+                "checks": [f"{p.key}_matches_oracle" for p in goal.outputs],
+                "node_hints": [],
             }
         )
 
     edges: list[dict[str, str]] = []
+    if not is_core_goal:
+        for inp in inputs:
+            edges.append({"from": f"input:{inp['key']}", "to": "req-outputs", "label": "typed input"})
     for inp in inputs:
-        edges.append({"from": f"input:{inp['key']}", "to": "req-outputs" if goal_id in ("audit", "sensors") else "req-feasible" if goal_id == "energy" else "req-budget", "label": "feeds"})
+        if is_core_goal:
+            edges.append({"from": f"input:{inp['key']}", "to": "req-outputs" if goal_id in ("audit", "sensors") else "req-feasible" if goal_id == "energy" else "req-budget", "label": "feeds"})
     # Make the requirement graph reflect real logical dependencies in each goal.
     if goal_id == "energy":
         edges = [
@@ -299,9 +321,13 @@ def base_interpretation(goal_id: str, request: str = "", match: dict[str, Any] |
                 "separate claims that require the additional certificate checks."
             ),
             "boundaries": [
-                "MORI only runs discovery for the four formal goal contracts with independent oracles.",
+                (
+                    "MORI only runs discovery for the four formal goal contracts with independent oracles."
+                    if is_core_goal
+                    else "MORI runs discovery for declared formal goal contracts with independent oracles (core goals and the extended MORI 2.0 benchmark suite)."
+                ),
                 "Test cases are deterministic synthetic scenarios defined by the contract; hidden expectations never reach the planner or worker.",
-                f"Claims are relative to the declared {len(goal_summary(goal)['inputs'])}-input / {len(goal_summary(goal)['outputs'])}-output contract and the 53-component library.",
+                f"Claims are relative to the declared {len(summary['inputs'])}-input / {len(summary['outputs'])}-output contract and the 53-component library.",
             ],
         },
         "inputs": inputs,
@@ -315,7 +341,7 @@ def base_interpretation(goal_id: str, request: str = "", match: dict[str, Any] |
         ],
         "reasoning_steps": [
             {"step": "match", "text": f"Matched the request to the “{goal.short_title}” contract" + (f" using {len(matched_terms)} signal(s): {', '.join(matched_terms)}" if matched_terms else f" (selected contract).")},
-            {"step": "decompose", "text": f"Decomposed the contract into {len(inputs)} typed input requirement(s), {len(GOAL_REQUIREMENTS.get(goal_id, []))} behavioural/output requirement(s), and {len(outputs)} required output port(s)."},
+            {"step": "decompose", "text": f"Decomposed the contract into {len(inputs)} typed input requirement(s), {len([r for r in requirements if r.get('kind') != 'input'])} behavioural/output requirement(s), and {len(outputs)} required output port(s)."},
             {"step": "handoff", "text": "Handed the typed inputs/outputs to the deterministic planner; the proof lab will decide whether any candidate actually works."},
         ],
     }

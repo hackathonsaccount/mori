@@ -1,0 +1,464 @@
+{
+  "method": "workflow_orchestration",
+  "goal_id": "payment_pair_score",
+  "goal_title": "Score candidate payment pairs against an audit policy",
+  "goal_short_title": "Payment pair scoring",
+  "goal_family": "Audit",
+  "available": true,
+  "verified": true,
+  "visible_only_success": false,
+  "classification": null,
+  "certified": false,
+  "candidates_proposed": 1,
+  "valid_plans": 1,
+  "invalid_plans": 0,
+  "verified_plans": 1,
+  "tests_passed": 10,
+  "tests_total": 10,
+  "pass_rate": 1.0,
+  "suite_counts": {
+    "development": 2,
+    "public": 3,
+    "heldout": 3,
+    "adversarial": 2
+  },
+  "suites": {
+    "development": {
+      "passed": 2,
+      "total": 2
+    },
+    "public": {
+      "passed": 3,
+      "total": 3
+    },
+    "heldout": {
+      "passed": 3,
+      "total": 3
+    },
+    "adversarial": {
+      "passed": 2,
+      "total": 2
+    }
+  },
+  "search_ms": 4.802,
+  "execution_ms": 73.84,
+  "total_ms": 78.64,
+  "states_expanded": null,
+  "llm_ms": null,
+  "llm_tokens": null,
+  "peak_rss_bytes": 31686656,
+  "uses_latent": false,
+  "failures": [],
+  "notes": "",
+  "details": {
+    "trace": [
+      {
+        "depth": 1,
+        "operator": "csv_parse",
+        "relevance": -0.03,
+        "type_gain": 0,
+        "delta_score": -0.03
+      },
+      {
+        "depth": 2,
+        "operator": "ledger_normalizer",
+        "relevance": 7.967,
+        "type_gain": 1,
+        "delta_score": 8.717
+      },
+      {
+        "depth": 3,
+        "operator": "audit_policy_loader",
+        "relevance": 5.988,
+        "type_gain": 0,
+        "delta_score": 5.988
+      },
+      {
+        "depth": 4,
+        "operator": "payment_pair_generator",
+        "relevance": 4.973,
+        "type_gain": 0,
+        "delta_score": 5.123
+      },
+      {
+        "depth": 5,
+        "operator": "payment_pair_scorer",
+        "relevance": 15.97,
+        "type_gain": 1,
+        "delta_score": 17.02
+      }
+    ],
+    "proposed_sequence": [
+      "csv_parse",
+      "ledger_normalizer",
+      "audit_policy_loader",
+      "payment_pair_generator",
+      "payment_pair_scorer"
+    ],
+    "cases": [
+      {
+        "case_id": "payment_pair_score-development-01",
+        "suite": "development",
+        "passed": true,
+        "checks": [
+          {
+            "name": "outputs_are_object",
+            "passed": true,
+            "detail": "plan returned a structured output object"
+          },
+          {
+            "name": "required_outputs_present",
+            "passed": true,
+            "detail": "all required goal outputs are present"
+          },
+          {
+            "name": "no_unexpected_outputs",
+            "passed": true,
+            "detail": "output keys match the goal contract"
+          },
+          {
+            "name": "scored_matches_oracle",
+            "passed": true,
+            "detail": "scored matches the independent reference oracle"
+          }
+        ],
+        "counterexamples": []
+      },
+      {
+        "case_id": "payment_pair_score-development-02",
+        "suite": "development",
+        "passed": true,
+        "checks": [
+          {
+            "name": "outputs_are_object",
+            "passed": true,
+            "detail": "plan returned a structured output object"
+          },
+          {
+            "name": "required_outputs_present",
+            "passed": true,
+            "detail": "all required goal outputs are present"
+          },
+          {
+            "name": "no_unexpected_outputs",
+            "passed": true,
+            "detail": "output keys match the goal contract"
+          },
+          {
+            "name": "scored_matches_oracle",
+            "passed": true,
+            "detail": "scored matches the independent reference oracle"
+          }
+        ],
+        "counterexamples": []
+      },
+      {
+        "case_id": "payment_pair_score-public-01",
+        "suite": "public",
+        "passed": true,
+        "checks": [
+          {
+            "name": "outputs_are_object",
+            "passed": true,
+            "detail": "plan returned a structured output object"
+          },
+          {
+            "name": "required_outputs_present",
+            "passed": true,
+            "detail": "all required goal outputs are present"
+          },
+          {
+            "name": "no_unexpected_outputs",
+            "passed": true,
+            "detail": "output keys match the goal contract"
+          },
+          {
+            "name": "scored_matches_oracle",
+            "passed": true,
+            "detail": "scored matches the independent reference oracle"
+          }
+        ],
+        "counterexamples": []
+      },
+      {
+        "case_id": "payment_pair_score-public-02",
+        "suite": "public",
+        "passed": true,
+        "checks": [
+          {
+            "name": "outputs_are_object",
+            "passed": true,
+            "detail": "plan returned a structured output object"
+          },
+          {
+            "name": "required_outputs_present",
+            "passed": true,
+            "detail": "all required goal outputs are present"
+          },
+          {
+            "name": "no_unexpected_outputs",
+            "passed": true,
+            "detail": "output keys match the goal contract"
+          },
+          {
+            "name": "scored_matches_oracle",
+            "passed": true,
+            "detail": "scored matches the independent reference oracle"
+          }
+        ],
+        "counterexamples": []
+      },
+      {
+        "case_id": "payment_pair_score-public-03",
+        "suite": "public",
+        "passed": true,
+        "checks": [
+          {
+            "name": "outputs_are_object",
+            "passed": true,
+            "detail": "plan returned a structured output object"
+          },
+          {
+            "name": "required_outputs_present",
+            "passed": true,
+            "detail": "all required goal outputs are present"
+          },
+          {
+            "name": "no_unexpected_outputs",
+            "passed": true,
+            "detail": "output keys match the goal contract"
+          },
+          {
+            "name": "scored_matches_oracle",
+            "passed": true,
+            "detail": "scored matches the independent reference oracle"
+          }
+        ],
+        "counterexamples": []
+      },
+      {
+        "case_id": "payment_pair_score-heldout-01",
+        "suite": "heldout",
+        "passed": true,
+        "checks": [
+          {
+            "name": "outputs_are_object",
+            "passed": true,
+            "detail": "plan returned a structured output object"
+          },
+          {
+            "name": "required_outputs_present",
+            "passed": true,
+            "detail": "all required goal outputs are present"
+          },
+          {
+            "name": "no_unexpected_outputs",
+            "passed": true,
+            "detail": "output keys match the goal contract"
+          },
+          {
+            "name": "scored_matches_oracle",
+            "passed": true,
+            "detail": "scored matches the independent reference oracle"
+          }
+        ],
+        "counterexamples": []
+      },
+      {
+        "case_id": "payment_pair_score-heldout-02",
+        "suite": "heldout",
+        "passed": true,
+        "checks": [
+          {
+            "name": "outputs_are_object",
+            "passed": true,
+            "detail": "plan returned a structured output object"
+          },
+          {
+            "name": "required_outputs_present",
+            "passed": true,
+            "detail": "all required goal outputs are present"
+          },
+          {
+            "name": "no_unexpected_outputs",
+            "passed": true,
+            "detail": "output keys match the goal contract"
+          },
+          {
+            "name": "scored_matches_oracle",
+            "passed": true,
+            "detail": "scored matches the independent reference oracle"
+          }
+        ],
+        "counterexamples": []
+      },
+      {
+        "case_id": "payment_pair_score-heldout-03",
+        "suite": "heldout",
+        "passed": true,
+        "checks": [
+          {
+            "name": "outputs_are_object",
+            "passed": true,
+            "detail": "plan returned a structured output object"
+          },
+          {
+            "name": "required_outputs_present",
+            "passed": true,
+            "detail": "all required goal outputs are present"
+          },
+          {
+            "name": "no_unexpected_outputs",
+            "passed": true,
+            "detail": "output keys match the goal contract"
+          },
+          {
+            "name": "scored_matches_oracle",
+            "passed": true,
+            "detail": "scored matches the independent reference oracle"
+          }
+        ],
+        "counterexamples": []
+      },
+      {
+        "case_id": "payment_pair_score-adversarial-01",
+        "suite": "adversarial",
+        "passed": true,
+        "checks": [
+          {
+            "name": "outputs_are_object",
+            "passed": true,
+            "detail": "plan returned a structured output object"
+          },
+          {
+            "name": "required_outputs_present",
+            "passed": true,
+            "detail": "all required goal outputs are present"
+          },
+          {
+            "name": "no_unexpected_outputs",
+            "passed": true,
+            "detail": "output keys match the goal contract"
+          },
+          {
+            "name": "scored_matches_oracle",
+            "passed": true,
+            "detail": "scored matches the independent reference oracle"
+          }
+        ],
+        "counterexamples": []
+      },
+      {
+        "case_id": "payment_pair_score-adversarial-02",
+        "suite": "adversarial",
+        "passed": true,
+        "checks": [
+          {
+            "name": "outputs_are_object",
+            "passed": true,
+            "detail": "plan returned a structured output object"
+          },
+          {
+            "name": "required_outputs_present",
+            "passed": true,
+            "detail": "all required goal outputs are present"
+          },
+          {
+            "name": "no_unexpected_outputs",
+            "passed": true,
+            "detail": "output keys match the goal contract"
+          },
+          {
+            "name": "scored_matches_oracle",
+            "passed": true,
+            "detail": "scored matches the independent reference oracle"
+          }
+        ],
+        "counterexamples": []
+      }
+    ],
+    "sequence": [
+      "csv_parse",
+      "ledger_normalizer",
+      "audit_policy_loader",
+      "payment_pair_generator",
+      "payment_pair_scorer"
+    ],
+    "node_count": 5,
+    "latent_ops": [],
+    "sandbox_ok": true,
+    "binding": {
+      "ok": true,
+      "plan": {
+        "nodes": [
+          {
+            "id": "n0",
+            "component_id": "csv_parse",
+            "mode": "surface",
+            "op_key": "csv_parse",
+            "inputs": {
+              "raw": "input:ledger"
+            },
+            "params": {}
+          },
+          {
+            "id": "n1",
+            "component_id": "ledger_normalizer",
+            "mode": "surface",
+            "op_key": "ledger_normalizer",
+            "inputs": {
+              "table": "n0:table"
+            },
+            "params": {}
+          },
+          {
+            "id": "n2",
+            "component_id": "audit_policy_loader",
+            "mode": "surface",
+            "op_key": "audit_policy_loader",
+            "inputs": {
+              "policy": "input:policy"
+            },
+            "params": {}
+          },
+          {
+            "id": "n3",
+            "component_id": "payment_pair_generator",
+            "mode": "surface",
+            "op_key": "payment_pair_generator",
+            "inputs": {
+              "ledger": "n1:ledger"
+            },
+            "params": {}
+          },
+          {
+            "id": "n4",
+            "component_id": "payment_pair_scorer",
+            "mode": "surface",
+            "op_key": "payment_pair_scorer",
+            "inputs": {
+              "pairs": "n3:pairs",
+              "ledger": "n1:ledger",
+              "policy": "n2:policy"
+            },
+            "params": {}
+          }
+        ],
+        "outputs": {
+          "scored": "n4:scored"
+        }
+      },
+      "error": null,
+      "sequence": [
+        "csv_parse",
+        "ledger_normalizer",
+        "audit_policy_loader",
+        "payment_pair_generator",
+        "payment_pair_scorer"
+      ],
+      "node_count": 5,
+      "notes": []
+    },
+    "digest": "a20a28a9ff411ed502c8248e6252ce51ae82a1223115ccb66356009453af5658"
+  }
+}

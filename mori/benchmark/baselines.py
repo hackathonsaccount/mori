@@ -26,8 +26,16 @@ from typing import Any
 from .. import components as _components  # noqa: F401
 from ..adversary import PlanEvaluation, ProofLab, plan_digest
 from ..core import REGISTRY, Registry, Type, unify
-from ..goals import GOALS, GOAL_ORDER, Goal, get_goal
-from ..goals.base import CaseCheck, TestCase, aggregate_checks, check, suite_counts
+from ..goals import GOALS, GOAL_ORDER, Goal, resolve_goal
+from ..goals.base import (
+    CaseCheck,
+    TestCase,
+    aggregate_checks,
+    check,
+    suite_counts,
+    ordered_suite_names,
+    CONTEXT_SUITES,
+)
 from ..pipeline import run_discovery
 from ..planner import discover
 from .binding import BindResult, bind_op_to_pool, bind_sequence, goal_contract_lines, goal_outputs_bindable, operator_catalog_lines, pool_from_goal
@@ -207,8 +215,18 @@ def _empty_row(method: str, goal: Goal, cases: list[TestCase], *, available: boo
     }
 
 
-def _suite_breakdown(checks: list[dict[str, Any]] | list[CaseCheck], suites: tuple[str, ...] = ("visible", "holdout", "adversarial")) -> dict[str, dict[str, int]]:
+def _suite_breakdown(
+    checks: list[dict[str, Any]] | list[CaseCheck],
+    suites: tuple[str, ...] | None = None,
+) -> dict[str, dict[str, int]]:
     out: dict[str, dict[str, int]] = {}
+    if suites is None:
+        names: list[str] = []
+        for c in checks:
+            name = c["suite"] if isinstance(c, dict) else c.suite
+            if name not in names:
+                names.append(name)
+        suites = tuple(ordered_suite_names([{"suite": n} for n in names]))
     for suite in suites:
         items = [c for c in checks if (c["suite"] if isinstance(c, dict) else c.suite) == suite]
         if not items:
@@ -231,6 +249,16 @@ def _eval_checks(goal: Goal, ev: PlanEvaluation) -> list[dict[str, Any]]:
     ]
 
 
+def _context_only_success(suites: dict[str, Any]) -> bool:
+    """True if every exposed context suite passed but the whole plan is not verified."""
+    context = [suites[s] for s in ("visible", "development", "public") if s in suites]
+    if not context:
+        return False
+    total = sum(int(c.get("total", 0) or 0) for c in context)
+    passed = sum(int(c.get("passed", 0) or 0) for c in context)
+    return bool(total > 0 and passed == total)
+
+
 def _apply_eval_to_row(row: dict[str, Any], goal: Goal, lab: ProofLab, ev: PlanEvaluation) -> None:
     checks = _eval_checks(goal, ev)
     suites = _suite_breakdown(checks)
@@ -240,8 +268,7 @@ def _apply_eval_to_row(row: dict[str, Any], goal: Goal, lab: ProofLab, ev: PlanE
     row["tests_total"] = int(ev.agg.get("total", len(lab.cases)))
     row["pass_rate"] = round(row["tests_passed"] / max(1, row["tests_total"]), 4)
     row["suites"] = suites
-    vis = suites.get("visible", {"passed": 0, "total": 0})
-    row["visible_only_success"] = bool(not ev.verified and vis["total"] > 0 and vis["passed"] == vis["total"])
+    row["visible_only_success"] = bool(not ev.verified and _context_only_success(suites))
     row["peak_rss_bytes"] = ev.worker_meta.get("peak_rss_bytes")
     row["uses_latent"] = bool(ev.latent_ops)
     cex: list[str] = []
@@ -267,7 +294,7 @@ def _best_eval(evals: list[PlanEvaluation]) -> PlanEvaluation | None:
 
 
 def run_mori(goal_id: str) -> tuple[dict[str, Any], dict[str, Any]]:
-    goal = get_goal(goal_id)
+    goal = resolve_goal(goal_id)
     cases = goal.cases()
     t0 = time.perf_counter()
     run = run_discovery(goal_id)
@@ -394,7 +421,7 @@ def run_mori(goal_id: str) -> tuple[dict[str, Any], dict[str, Any]]:
 
 
 def run_manual(goal_id: str, lab: ProofLab) -> dict[str, Any]:
-    goal = get_goal(goal_id)
+    goal = resolve_goal(goal_id)
     cases = goal.cases()
     row = _empty_row("manual_predefined", goal, cases)
     t0 = time.perf_counter()
@@ -419,7 +446,7 @@ def run_manual(goal_id: str, lab: ProofLab) -> dict[str, Any]:
 
 
 def run_surface_search(goal_id: str, lab: ProofLab, registry: Registry = REGISTRY) -> dict[str, Any]:
-    goal = get_goal(goal_id)
+    goal = resolve_goal(goal_id)
     cases = goal.cases()
     row = _empty_row("surface_graph_search", goal, cases)
     t0 = time.perf_counter()
@@ -620,7 +647,7 @@ def _workflow_beam(goal: Goal, registry: Registry = REGISTRY, beam_width: int = 
 
 
 def run_workflow(goal_id: str, lab: ProofLab, registry: Registry = REGISTRY) -> dict[str, Any]:
-    goal = get_goal(goal_id)
+    goal = resolve_goal(goal_id)
     cases = goal.cases()
     row = _empty_row("workflow_orchestration", goal, cases)
     t0 = time.perf_counter()
@@ -751,7 +778,7 @@ def _tool_prompt(goal: Goal, registry: Registry, variant: int) -> tuple[str, str
 
 
 def run_llm_tool_selection(goal_id: str, lab: ProofLab, client: OllamaClient, registry: Registry = REGISTRY, *, attempts: int = 3) -> dict[str, Any]:
-    goal = get_goal(goal_id)
+    goal = resolve_goal(goal_id)
     cases = goal.cases()
     row = _empty_row("llm_tool_selection", goal, cases)
     avail = client.availability()
@@ -1028,13 +1055,21 @@ def _evaluate_code_attempt(goal: Goal, cases: list[TestCase], code: str, *, time
 
 
 def run_coding_agent(goal_id: str, client: OllamaClient, *, attempts: int = 2, code_timeout_s: float = 30.0) -> dict[str, Any]:
-    goal = get_goal(goal_id)
+    goal = resolve_goal(goal_id)
     cases = goal.cases()
     row = _empty_row("coding_agent", goal, cases)
-    avail = client.availability()
     row["details"]["model"] = client.model
     row["details"]["num_ctx"] = client.num_ctx
     row["details"]["attempts"] = []
+    if goal_id not in CODING_SPECS:
+        row["available"] = False
+        row["notes"] = (
+            "Coding-agent baseline unavailable: no code-generation specification is defined for this extended goal; "
+            "the row is intentionally left unevaluated rather than fabricated."
+        )
+        row["details"]["unavailable_reason"] = "no_coding_agent_spec_for_goal"
+        return row
+    avail = client.availability()
     if not avail["available"]:
         row["available"] = False
         row["notes"] = f"Coding-agent baseline unavailable: {avail['reason']}"
@@ -1133,8 +1168,7 @@ def run_coding_agent(goal_id: str, client: OllamaClient, *, attempts: int = 2, c
         row["tests_total"] = int(best["total"])
         row["pass_rate"] = round(float(best["pass_rate"]), 4)
         row["suites"] = best["suites"]
-        vis = best["suites"].get("visible", {"passed": 0, "total": 0})
-        row["visible_only_success"] = bool(not best["verified"] and vis["total"] > 0 and vis["passed"] == vis["total"])
+        row["visible_only_success"] = bool(not best["verified"] and _context_only_success(best["suites"]))
         row["failures"] = best["failures"][:6]
         row["peak_rss_bytes"] = (best["meta"] or {}).get("peak_rss_bytes")
         row["execution_ms"] = round(best["wall_ms"], 2)

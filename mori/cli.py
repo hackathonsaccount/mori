@@ -129,6 +129,8 @@ def build_parser() -> argparse.ArgumentParser:
     b.add_argument("--skip-coding-agent", action="store_true", help="Skip the isolated coding-agent baseline")
     b.add_argument("--output-dir", default=None, help="Directory for results (default: benchmark/results)")
     b.add_argument("--notes", default="", help="Free-text note stored with the results")
+    b.add_argument("--extended", action="store_true", help="Include the 44 extended MORI 2.0 benchmark goals")
+    b.add_argument("--goals", nargs="+", default=None, help="Explicit list of core/extended goal ids")
     b.set_defaults(func=_cmd_benchmark)
 
     c = sub.add_parser("catalog", help="List the declared component library")

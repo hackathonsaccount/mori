@@ -1,0 +1,60 @@
+{
+  "method": "workflow_orchestration",
+  "goal_id": "cargo_latent_selection",
+  "goal_title": "Solve an additive budget selection problem via the latent knapsack role",
+  "goal_short_title": "Latent budget selection",
+  "goal_family": "Optimization",
+  "available": true,
+  "verified": false,
+  "visible_only_success": false,
+  "classification": null,
+  "certified": false,
+  "candidates_proposed": 1,
+  "valid_plans": 0,
+  "invalid_plans": 1,
+  "verified_plans": 0,
+  "tests_passed": 0,
+  "tests_total": 11,
+  "pass_rate": 0.0,
+  "suite_counts": {
+    "development": 2,
+    "public": 3,
+    "heldout": 4,
+    "adversarial": 2
+  },
+  "suites": {
+    "development": {
+      "passed": 0,
+      "total": 2
+    },
+    "public": {
+      "passed": 0,
+      "total": 3
+    },
+    "heldout": {
+      "passed": 0,
+      "total": 4
+    },
+    "adversarial": {
+      "passed": 0,
+      "total": 2
+    }
+  },
+  "search_ms": 0.957,
+  "execution_ms": null,
+  "total_ms": 0.957,
+  "states_expanded": null,
+  "llm_ms": null,
+  "llm_tokens": null,
+  "peak_rss_bytes": null,
+  "uses_latent": false,
+  "failures": [
+    "binding failed: no bindable advertised operator remains before all required outputs are produced"
+  ],
+  "notes": "Workflow chain could not be bound into a valid plan: no bindable advertised operator remains before all required outputs are produced",
+  "details": {
+    "trace": [],
+    "proposed_sequence": [],
+    "bind_error": "no bindable advertised operator remains before all required outputs are produced"
+  }
+}

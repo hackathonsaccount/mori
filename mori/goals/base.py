@@ -14,7 +14,46 @@ from typing import Any, Callable, Sequence
 
 from ..planner import GoalPort
 
-SUITES = ("visible", "holdout", "adversarial")
+CORE_SUITES = ("visible", "holdout", "adversarial")
+EXTENDED_SUITES = ("development", "public", "heldout", "adversarial")
+# Canonical order across both the original three-suite goals and the MORI 2.0
+# four-split benchmark goals. Core goals keep their exact original keys/order.
+CANONICAL_SUITES = ("visible", "development", "public", "holdout", "heldout", "adversarial")
+CONTEXT_SUITES = ("visible", "development", "public")
+HIDDEN_SUITES = ("holdout", "heldout", "adversarial")
+SUITES = CORE_SUITES
+
+
+def ordered_suite_names(items: Sequence[Any] = ()) -> list[str]:
+    """Return suite names present in ``items`` (TestCase, CaseCheck, mapping or string), canonically ordered."""
+    present: set[str] = set()
+    for x in items:
+        if isinstance(x, dict):
+            present.add(str(x.get("suite")))
+        elif isinstance(x, str):
+            present.add(x)
+        else:
+            present.add(str(getattr(x, "suite", x)))
+    known = [s for s in CANONICAL_SUITES if s in present]
+    return known + sorted(present - set(CANONICAL_SUITES))
+
+
+def suite_rank(suite: str) -> int:
+    """Priority used when choosing a representative failure (context suites first)."""
+    if suite in CANONICAL_SUITES:
+        order = ("visible", "development", "public", "holdout", "heldout", "adversarial")
+        return order.index(suite)
+    return len(CANONICAL_SUITES)
+
+
+def is_context_suite(suite: str) -> bool:
+    return suite in CONTEXT_SUITES
+
+
+def suites_of(goal: Any) -> tuple[str, ...]:
+    """Declared suite names for a goal, derived from its real cases."""
+    names = ordered_suite_names(goal.cases())
+    return tuple(names) if names else CORE_SUITES
 
 
 @dataclass
@@ -112,7 +151,7 @@ class Goal:
 
 def aggregate_checks(checks: Sequence[CaseCheck]) -> dict[str, Any]:
     suites: dict[str, dict[str, Any]] = {}
-    for suite in SUITES:
+    for suite in ordered_suite_names(checks):
         items = [c for c in checks if c.suite == suite]
         if not items:
             continue
@@ -145,7 +184,10 @@ def aggregate_checks(checks: Sequence[CaseCheck]) -> dict[str, Any]:
 
 
 def suite_counts(cases: Sequence[TestCase]) -> dict[str, int]:
-    return {s: sum(1 for c in cases if c.suite == s) for s in SUITES}
+    names = ordered_suite_names(cases)
+    if not names:
+        names = list(SUITES)
+    return {s: sum(1 for c in cases if c.suite == s) for s in names}
 
 
 def mix(a: Any, b: Any) -> Any:

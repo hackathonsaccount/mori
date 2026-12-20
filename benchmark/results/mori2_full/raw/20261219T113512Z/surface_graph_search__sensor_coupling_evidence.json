@@ -1,0 +1,527 @@
+{
+  "method": "surface_graph_search",
+  "goal_id": "sensor_coupling_evidence",
+  "goal_title": "Calibrate sensor coupling with a circular-shift surrogate test and report",
+  "goal_short_title": "Surrogate coupling report",
+  "goal_family": "Sensors",
+  "available": true,
+  "verified": true,
+  "visible_only_success": false,
+  "classification": null,
+  "certified": false,
+  "candidates_proposed": 2,
+  "valid_plans": 2,
+  "invalid_plans": 0,
+  "verified_plans": 1,
+  "tests_passed": 11,
+  "tests_total": 11,
+  "pass_rate": 1.0,
+  "suite_counts": {
+    "development": 2,
+    "public": 3,
+    "heldout": 4,
+    "adversarial": 2
+  },
+  "suites": {
+    "development": {
+      "passed": 2,
+      "total": 2
+    },
+    "public": {
+      "passed": 3,
+      "total": 3
+    },
+    "heldout": {
+      "passed": 4,
+      "total": 4
+    },
+    "adversarial": {
+      "passed": 2,
+      "total": 2
+    }
+  },
+  "search_ms": 6.024,
+  "execution_ms": 838.13,
+  "total_ms": 844.15,
+  "states_expanded": 8,
+  "llm_ms": null,
+  "llm_tokens": null,
+  "peak_rss_bytes": 36667392,
+  "uses_latent": false,
+  "failures": [],
+  "notes": "",
+  "details": {
+    "cases": [
+      {
+        "case_id": "sensor_coupling_evidence-development-01",
+        "suite": "development",
+        "passed": true,
+        "checks": [
+          {
+            "name": "outputs_are_object",
+            "passed": true,
+            "detail": "plan returned a structured output object"
+          },
+          {
+            "name": "required_outputs_present",
+            "passed": true,
+            "detail": "all required goal outputs are present"
+          },
+          {
+            "name": "no_unexpected_outputs",
+            "passed": true,
+            "detail": "output keys match the goal contract"
+          },
+          {
+            "name": "evidence_matches_oracle",
+            "passed": true,
+            "detail": "evidence matches the independent reference oracle"
+          },
+          {
+            "name": "report_matches_oracle",
+            "passed": true,
+            "detail": "report matches the independent reference oracle"
+          }
+        ],
+        "counterexamples": []
+      },
+      {
+        "case_id": "sensor_coupling_evidence-development-02",
+        "suite": "development",
+        "passed": true,
+        "checks": [
+          {
+            "name": "outputs_are_object",
+            "passed": true,
+            "detail": "plan returned a structured output object"
+          },
+          {
+            "name": "required_outputs_present",
+            "passed": true,
+            "detail": "all required goal outputs are present"
+          },
+          {
+            "name": "no_unexpected_outputs",
+            "passed": true,
+            "detail": "output keys match the goal contract"
+          },
+          {
+            "name": "evidence_matches_oracle",
+            "passed": true,
+            "detail": "evidence matches the independent reference oracle"
+          },
+          {
+            "name": "report_matches_oracle",
+            "passed": true,
+            "detail": "report matches the independent reference oracle"
+          }
+        ],
+        "counterexamples": []
+      },
+      {
+        "case_id": "sensor_coupling_evidence-public-01",
+        "suite": "public",
+        "passed": true,
+        "checks": [
+          {
+            "name": "outputs_are_object",
+            "passed": true,
+            "detail": "plan returned a structured output object"
+          },
+          {
+            "name": "required_outputs_present",
+            "passed": true,
+            "detail": "all required goal outputs are present"
+          },
+          {
+            "name": "no_unexpected_outputs",
+            "passed": true,
+            "detail": "output keys match the goal contract"
+          },
+          {
+            "name": "evidence_matches_oracle",
+            "passed": true,
+            "detail": "evidence matches the independent reference oracle"
+          },
+          {
+            "name": "report_matches_oracle",
+            "passed": true,
+            "detail": "report matches the independent reference oracle"
+          }
+        ],
+        "counterexamples": []
+      },
+      {
+        "case_id": "sensor_coupling_evidence-public-02",
+        "suite": "public",
+        "passed": true,
+        "checks": [
+          {
+            "name": "outputs_are_object",
+            "passed": true,
+            "detail": "plan returned a structured output object"
+          },
+          {
+            "name": "required_outputs_present",
+            "passed": true,
+            "detail": "all required goal outputs are present"
+          },
+          {
+            "name": "no_unexpected_outputs",
+            "passed": true,
+            "detail": "output keys match the goal contract"
+          },
+          {
+            "name": "evidence_matches_oracle",
+            "passed": true,
+            "detail": "evidence matches the independent reference oracle"
+          },
+          {
+            "name": "report_matches_oracle",
+            "passed": true,
+            "detail": "report matches the independent reference oracle"
+          }
+        ],
+        "counterexamples": []
+      },
+      {
+        "case_id": "sensor_coupling_evidence-public-03",
+        "suite": "public",
+        "passed": true,
+        "checks": [
+          {
+            "name": "outputs_are_object",
+            "passed": true,
+            "detail": "plan returned a structured output object"
+          },
+          {
+            "name": "required_outputs_present",
+            "passed": true,
+            "detail": "all required goal outputs are present"
+          },
+          {
+            "name": "no_unexpected_outputs",
+            "passed": true,
+            "detail": "output keys match the goal contract"
+          },
+          {
+            "name": "evidence_matches_oracle",
+            "passed": true,
+            "detail": "evidence matches the independent reference oracle"
+          },
+          {
+            "name": "report_matches_oracle",
+            "passed": true,
+            "detail": "report matches the independent reference oracle"
+          }
+        ],
+        "counterexamples": []
+      },
+      {
+        "case_id": "sensor_coupling_evidence-heldout-01",
+        "suite": "heldout",
+        "passed": true,
+        "checks": [
+          {
+            "name": "outputs_are_object",
+            "passed": true,
+            "detail": "plan returned a structured output object"
+          },
+          {
+            "name": "required_outputs_present",
+            "passed": true,
+            "detail": "all required goal outputs are present"
+          },
+          {
+            "name": "no_unexpected_outputs",
+            "passed": true,
+            "detail": "output keys match the goal contract"
+          },
+          {
+            "name": "evidence_matches_oracle",
+            "passed": true,
+            "detail": "evidence matches the independent reference oracle"
+          },
+          {
+            "name": "report_matches_oracle",
+            "passed": true,
+            "detail": "report matches the independent reference oracle"
+          }
+        ],
+        "counterexamples": []
+      },
+      {
+        "case_id": "sensor_coupling_evidence-heldout-02",
+        "suite": "heldout",
+        "passed": true,
+        "checks": [
+          {
+            "name": "outputs_are_object",
+            "passed": true,
+            "detail": "plan returned a structured output object"
+          },
+          {
+            "name": "required_outputs_present",
+            "passed": true,
+            "detail": "all required goal outputs are present"
+          },
+          {
+            "name": "no_unexpected_outputs",
+            "passed": true,
+            "detail": "output keys match the goal contract"
+          },
+          {
+            "name": "evidence_matches_oracle",
+            "passed": true,
+            "detail": "evidence matches the independent reference oracle"
+          },
+          {
+            "name": "report_matches_oracle",
+            "passed": true,
+            "detail": "report matches the independent reference oracle"
+          }
+        ],
+        "counterexamples": []
+      },
+      {
+        "case_id": "sensor_coupling_evidence-heldout-03",
+        "suite": "heldout",
+        "passed": true,
+        "checks": [
+          {
+            "name": "outputs_are_object",
+            "passed": true,
+            "detail": "plan returned a structured output object"
+          },
+          {
+            "name": "required_outputs_present",
+            "passed": true,
+            "detail": "all required goal outputs are present"
+          },
+          {
+            "name": "no_unexpected_outputs",
+            "passed": true,
+            "detail": "output keys match the goal contract"
+          },
+          {
+            "name": "evidence_matches_oracle",
+            "passed": true,
+            "detail": "evidence matches the independent reference oracle"
+          },
+          {
+            "name": "report_matches_oracle",
+            "passed": true,
+            "detail": "report matches the independent reference oracle"
+          }
+        ],
+        "counterexamples": []
+      },
+      {
+        "case_id": "sensor_coupling_evidence-heldout-04",
+        "suite": "heldout",
+        "passed": true,
+        "checks": [
+          {
+            "name": "outputs_are_object",
+            "passed": true,
+            "detail": "plan returned a structured output object"
+          },
+          {
+            "name": "required_outputs_present",
+            "passed": true,
+            "detail": "all required goal outputs are present"
+          },
+          {
+            "name": "no_unexpected_outputs",
+            "passed": true,
+            "detail": "output keys match the goal contract"
+          },
+          {
+            "name": "evidence_matches_oracle",
+            "passed": true,
+            "detail": "evidence matches the independent reference oracle"
+          },
+          {
+            "name": "report_matches_oracle",
+            "passed": true,
+            "detail": "report matches the independent reference oracle"
+          }
+        ],
+        "counterexamples": []
+      },
+      {
+        "case_id": "sensor_coupling_evidence-adversarial-01",
+        "suite": "adversarial",
+        "passed": true,
+        "checks": [
+          {
+            "name": "outputs_are_object",
+            "passed": true,
+            "detail": "plan returned a structured output object"
+          },
+          {
+            "name": "required_outputs_present",
+            "passed": true,
+            "detail": "all required goal outputs are present"
+          },
+          {
+            "name": "no_unexpected_outputs",
+            "passed": true,
+            "detail": "output keys match the goal contract"
+          },
+          {
+            "name": "evidence_matches_oracle",
+            "passed": true,
+            "detail": "evidence matches the independent reference oracle"
+          },
+          {
+            "name": "report_matches_oracle",
+            "passed": true,
+            "detail": "report matches the independent reference oracle"
+          }
+        ],
+        "counterexamples": []
+      },
+      {
+        "case_id": "sensor_coupling_evidence-adversarial-02",
+        "suite": "adversarial",
+        "passed": true,
+        "checks": [
+          {
+            "name": "outputs_are_object",
+            "passed": true,
+            "detail": "plan returned a structured output object"
+          },
+          {
+            "name": "required_outputs_present",
+            "passed": true,
+            "detail": "all required goal outputs are present"
+          },
+          {
+            "name": "no_unexpected_outputs",
+            "passed": true,
+            "detail": "output keys match the goal contract"
+          },
+          {
+            "name": "evidence_matches_oracle",
+            "passed": true,
+            "detail": "evidence matches the independent reference oracle"
+          },
+          {
+            "name": "report_matches_oracle",
+            "passed": true,
+            "detail": "report matches the independent reference oracle"
+          }
+        ],
+        "counterexamples": []
+      }
+    ],
+    "sequence": [
+      "sensor_log_parser",
+      "sensor_resampler",
+      "sensor_linear_detrend",
+      "sensor_zscore",
+      "cross_correlate_sensors",
+      "circular_shift_coupling_test",
+      "compose_coupling_report"
+    ],
+    "node_count": 7,
+    "latent_ops": [],
+    "sandbox_ok": true,
+    "search": {
+      "states_generated": 8,
+      "states_expanded": 8,
+      "states_pruned": 0,
+      "operators_available": 8,
+      "candidates_found": 2
+    },
+    "proposed": [
+      {
+        "sequence": [
+          "sensor_log_parser",
+          "sensor_resampler",
+          "sensor_linear_detrend",
+          "sensor_zscore",
+          "cross_correlate_sensors",
+          "threshold_coupling_report",
+          "circular_shift_coupling_test"
+        ],
+        "node_count": 7,
+        "latent_ops": [],
+        "cost_units": 7.6
+      },
+      {
+        "sequence": [
+          "sensor_log_parser",
+          "sensor_resampler",
+          "sensor_linear_detrend",
+          "sensor_zscore",
+          "cross_correlate_sensors",
+          "circular_shift_coupling_test",
+          "compose_coupling_report"
+        ],
+        "node_count": 7,
+        "latent_ops": [],
+        "cost_units": 8.0
+      }
+    ],
+    "all_candidates": [
+      {
+        "label": "candidate-1",
+        "digest": "774511e08224cd44acb1f9a8272f8ea37b3b2a546b6e72383b8a92c48420ee55",
+        "verified": false,
+        "passed": 0,
+        "total": 11,
+        "sequence": [
+          "sensor_log_parser",
+          "sensor_resampler",
+          "sensor_linear_detrend",
+          "sensor_zscore",
+          "cross_correlate_sensors",
+          "threshold_coupling_report",
+          "circular_shift_coupling_test"
+        ],
+        "uses_latent": false,
+        "latent_ops": [],
+        "first_failure": {
+          "case_id": "sensor_coupling_evidence-development-01",
+          "suite": "development",
+          "execution_ok": true,
+          "failed_checks": [
+            "report_matches_oracle"
+          ],
+          "counterexamples": [
+            "report.alpha: expected number 0.004, got None",
+            "report.confidence: expected number 0.996, got None",
+            "report.evidence: missing key(s) ['null_mean', 'null_q95', 'permutations']"
+          ],
+          "metrics": {
+            "matched_outputs": 1,
+            "total_outputs": 2,
+            "reference_digest": "4ca0910dedb75714ba00590499cac11ceed483c983143c2bd3f5c44aaa62fb1b",
+            "differences": 9
+          }
+        }
+      },
+      {
+        "label": "candidate-2",
+        "digest": "f8ae1dd4b889c4931b75f22b191e2e5ee0adba6d402a4933ca495083e4a28039",
+        "verified": true,
+        "passed": 11,
+        "total": 11,
+        "sequence": [
+          "sensor_log_parser",
+          "sensor_resampler",
+          "sensor_linear_detrend",
+          "sensor_zscore",
+          "cross_correlate_sensors",
+          "circular_shift_coupling_test",
+          "compose_coupling_report"
+        ],
+        "uses_latent": false,
+        "latent_ops": [],
+        "first_failure": null
+      }
+    ]
+  }
+}

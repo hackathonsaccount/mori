@@ -97,6 +97,13 @@ class SearchStats:
     elapsed_ms: float = 0.0
     latent_operators_available: int = 0
     surface_operators_available: int = 0
+    # Additive diagnostics (do not affect search order or existing fields).
+    prune_reasons: dict[str, int] = field(default_factory=dict)
+    unique_recipes: int = 0
+    unique_sequences: int = 0
+    bindings_attempted: int = 0
+    operator_state_checks: int = 0
+    operator_state_checks_without_bindings: int = 0
 
 
 @dataclass
@@ -104,6 +111,7 @@ class SearchResult:
     candidates: list[PlannedCandidate]
     stats: SearchStats
     literal_steps_explored: int = 0
+    diagnostics: dict[str, Any] = field(default_factory=dict)
 
 
 @dataclass(frozen=True)
@@ -191,11 +199,17 @@ def _apply_operator(
     env: dict[str, Type],
     node_index: int,
     needed_qualities: frozenset[str] = frozenset(),
+    prune_reasons: dict[str, int] | None = None,
 ) -> _SearchState | None:
+    def _prune(reason: str) -> None:
+        if prune_reasons is not None:
+            prune_reasons[reason] = prune_reasons.get(reason, 0) + 1
+
     out_types: list[Type] = []
     for outp in op.outputs:
         t = outp.type.substitute(env)
         if t.variables():
+            _prune("unbound_type_variable")
             return None
         out_types.append(t)
     input_sigs = tuple((p.name, chosen[p.name].sig) for p in op.inputs)
@@ -207,6 +221,7 @@ def _apply_operator(
         # Structural artifact deduplication: re-running the same operator on the
         # same semantic inputs can never add a new capability, it only adds cost.
         if sig in existing_sigs:
+            _prune("duplicate_artifact_signature")
             return None
         useful_q = frozenset(outp.provides) & needed_qualities
         additions.append(
@@ -225,6 +240,7 @@ def _apply_operator(
     # under the declared contracts (e.g. sorting a table when no downstream
     # precondition asks for a sorted table). Skip it to avoid junk plans.
     if all((a.type, q) in existing_caps for a, q in additions):
+        _prune("capability_dominance")
         return None
     node_id = f"n{len(state.nodes)}"
     inputs = tuple((p.name, chosen[p.name].ref) for p in op.inputs)
@@ -437,11 +453,17 @@ def discover(
     stats.states_generated = 1
     literal_steps = 0
 
+    prune_reasons = stats.prune_reasons
+
+    def note_prune(reason: str) -> None:
+        prune_reasons[reason] = prune_reasons.get(reason, 0) + 1
+
     def record(plan: Plan, cost: float) -> bool:
         plan = prune_plan(plan)
         cost = sum(registry.operator(n.op_key).cost_units for n in plan.nodes)
         recipe = recipe_of(plan)
         if recipe in seen_recipes:
+            note_prune("duplicate_recipe")
             return False
         seen_recipes.add(recipe)
         candidates.append(make_candidate(plan, cost))
@@ -453,11 +475,13 @@ def discover(
         state_sig = tuple(sorted(a.sig for a in state.artifacts if a.sig[0] != "input"))
         if state_sig in visited:
             stats.states_pruned += 1
+            note_prune("visited_state")
             continue
         visited.add(state_sig)
         stats.states_expanded += 1
 
         if len(state.nodes) >= max_depth:
+            note_prune("depth_limit")
             continue
 
         goal_binding = _goal_bindings(state, outputs)
@@ -468,9 +492,15 @@ def discover(
             continue
 
         for op in ops_sorted:
-            for chosen, env in _bindings_for_operator(op, state):
+            stats.operator_state_checks += 1
+            op_bindings = _bindings_for_operator(op, state)
+            if not op_bindings:
+                stats.operator_state_checks_without_bindings += 1
+                note_prune("no_binding")
+            for chosen, env in op_bindings:
                 literal_steps += 1
-                nxt = _apply_operator(op, state, chosen, env, len(state.nodes), needed_q)
+                stats.bindings_attempted += 1
+                nxt = _apply_operator(op, state, chosen, env, len(state.nodes), needed_q, prune_reasons)
                 if nxt is None:
                     continue
                 goal_binding = _goal_bindings(nxt, outputs)
@@ -482,6 +512,7 @@ def discover(
                 sig = tuple(sorted(a.sig for a in nxt.artifacts if a.sig[0] != "input"))
                 if sig in visited:
                     stats.states_pruned += 1
+                    note_prune("visited_state")
                     continue
                 stats.states_generated += 1
                 heapq.heappush(heap, (heuristic(nxt), counter, nxt))
@@ -491,7 +522,20 @@ def discover(
 
     stats.exhausted = not heap
     stats.elapsed_ms = round((time.perf_counter() - started) * 1000.0, 3)
+    stats.unique_recipes = len(seen_recipes)
+    stats.unique_sequences = len({tuple(c.sequence) for c in candidates})
+    stats.prune_reasons = dict(sorted(prune_reasons.items()))
     candidates.sort(
         key=lambda c: (c.node_count, c.cost_units, c.latency_estimate_ms, c.plan.signature())
     )
-    return SearchResult(candidates=candidates, stats=stats, literal_steps_explored=literal_steps)
+    result = SearchResult(candidates=candidates, stats=stats, literal_steps_explored=literal_steps)
+    # Additive diagnostics computed after sorting; candidate ordering is untouched.
+    from .observability import build_search_diagnostics
+
+    result.diagnostics = build_search_diagnostics(
+        result,
+        registry,
+        goal_inputs=inputs,
+        goal_outputs=outputs,
+    )
+    return result

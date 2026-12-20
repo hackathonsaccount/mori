@@ -1,0 +1,462 @@
+{
+  "method": "workflow_orchestration",
+  "goal_id": "sensor_lag_scan",
+  "goal_title": "Scan lagged cross-correlations between normalised sensor channels",
+  "goal_short_title": "Sensor lag scan",
+  "goal_family": "Sensors",
+  "available": true,
+  "verified": true,
+  "visible_only_success": false,
+  "classification": null,
+  "certified": false,
+  "candidates_proposed": 1,
+  "valid_plans": 1,
+  "invalid_plans": 0,
+  "verified_plans": 1,
+  "tests_passed": 10,
+  "tests_total": 10,
+  "pass_rate": 1.0,
+  "suite_counts": {
+    "development": 2,
+    "public": 3,
+    "heldout": 3,
+    "adversarial": 2
+  },
+  "suites": {
+    "development": {
+      "passed": 2,
+      "total": 2
+    },
+    "public": {
+      "passed": 3,
+      "total": 3
+    },
+    "heldout": {
+      "passed": 3,
+      "total": 3
+    },
+    "adversarial": {
+      "passed": 2,
+      "total": 2
+    }
+  },
+  "search_ms": 3.812,
+  "execution_ms": 132.97,
+  "total_ms": 136.79,
+  "states_expanded": null,
+  "llm_ms": null,
+  "llm_tokens": null,
+  "peak_rss_bytes": 31965184,
+  "uses_latent": false,
+  "failures": [],
+  "notes": "",
+  "details": {
+    "trace": [
+      {
+        "depth": 1,
+        "operator": "sensor_log_parser",
+        "relevance": 1.976,
+        "type_gain": 1,
+        "delta_score": 2.576
+      },
+      {
+        "depth": 2,
+        "operator": "sensor_resampler",
+        "relevance": 3.97,
+        "type_gain": 1,
+        "delta_score": 4.72
+      },
+      {
+        "depth": 3,
+        "operator": "sensor_linear_detrend",
+        "relevance": 2.982,
+        "type_gain": 1,
+        "delta_score": 3.732
+      },
+      {
+        "depth": 4,
+        "operator": "sensor_zscore",
+        "relevance": 3.982,
+        "type_gain": 1,
+        "delta_score": 4.732
+      },
+      {
+        "depth": 5,
+        "operator": "cross_correlate_sensors",
+        "relevance": 11.964,
+        "type_gain": 1,
+        "delta_score": 12.714
+      }
+    ],
+    "proposed_sequence": [
+      "sensor_log_parser",
+      "sensor_resampler",
+      "sensor_linear_detrend",
+      "sensor_zscore",
+      "cross_correlate_sensors"
+    ],
+    "cases": [
+      {
+        "case_id": "sensor_lag_scan-development-01",
+        "suite": "development",
+        "passed": true,
+        "checks": [
+          {
+            "name": "outputs_are_object",
+            "passed": true,
+            "detail": "plan returned a structured output object"
+          },
+          {
+            "name": "required_outputs_present",
+            "passed": true,
+            "detail": "all required goal outputs are present"
+          },
+          {
+            "name": "no_unexpected_outputs",
+            "passed": true,
+            "detail": "output keys match the goal contract"
+          },
+          {
+            "name": "scan_matches_oracle",
+            "passed": true,
+            "detail": "scan matches the independent reference oracle"
+          }
+        ],
+        "counterexamples": []
+      },
+      {
+        "case_id": "sensor_lag_scan-development-02",
+        "suite": "development",
+        "passed": true,
+        "checks": [
+          {
+            "name": "outputs_are_object",
+            "passed": true,
+            "detail": "plan returned a structured output object"
+          },
+          {
+            "name": "required_outputs_present",
+            "passed": true,
+            "detail": "all required goal outputs are present"
+          },
+          {
+            "name": "no_unexpected_outputs",
+            "passed": true,
+            "detail": "output keys match the goal contract"
+          },
+          {
+            "name": "scan_matches_oracle",
+            "passed": true,
+            "detail": "scan matches the independent reference oracle"
+          }
+        ],
+        "counterexamples": []
+      },
+      {
+        "case_id": "sensor_lag_scan-public-01",
+        "suite": "public",
+        "passed": true,
+        "checks": [
+          {
+            "name": "outputs_are_object",
+            "passed": true,
+            "detail": "plan returned a structured output object"
+          },
+          {
+            "name": "required_outputs_present",
+            "passed": true,
+            "detail": "all required goal outputs are present"
+          },
+          {
+            "name": "no_unexpected_outputs",
+            "passed": true,
+            "detail": "output keys match the goal contract"
+          },
+          {
+            "name": "scan_matches_oracle",
+            "passed": true,
+            "detail": "scan matches the independent reference oracle"
+          }
+        ],
+        "counterexamples": []
+      },
+      {
+        "case_id": "sensor_lag_scan-public-02",
+        "suite": "public",
+        "passed": true,
+        "checks": [
+          {
+            "name": "outputs_are_object",
+            "passed": true,
+            "detail": "plan returned a structured output object"
+          },
+          {
+            "name": "required_outputs_present",
+            "passed": true,
+            "detail": "all required goal outputs are present"
+          },
+          {
+            "name": "no_unexpected_outputs",
+            "passed": true,
+            "detail": "output keys match the goal contract"
+          },
+          {
+            "name": "scan_matches_oracle",
+            "passed": true,
+            "detail": "scan matches the independent reference oracle"
+          }
+        ],
+        "counterexamples": []
+      },
+      {
+        "case_id": "sensor_lag_scan-public-03",
+        "suite": "public",
+        "passed": true,
+        "checks": [
+          {
+            "name": "outputs_are_object",
+            "passed": true,
+            "detail": "plan returned a structured output object"
+          },
+          {
+            "name": "required_outputs_present",
+            "passed": true,
+            "detail": "all required goal outputs are present"
+          },
+          {
+            "name": "no_unexpected_outputs",
+            "passed": true,
+            "detail": "output keys match the goal contract"
+          },
+          {
+            "name": "scan_matches_oracle",
+            "passed": true,
+            "detail": "scan matches the independent reference oracle"
+          }
+        ],
+        "counterexamples": []
+      },
+      {
+        "case_id": "sensor_lag_scan-heldout-01",
+        "suite": "heldout",
+        "passed": true,
+        "checks": [
+          {
+            "name": "outputs_are_object",
+            "passed": true,
+            "detail": "plan returned a structured output object"
+          },
+          {
+            "name": "required_outputs_present",
+            "passed": true,
+            "detail": "all required goal outputs are present"
+          },
+          {
+            "name": "no_unexpected_outputs",
+            "passed": true,
+            "detail": "output keys match the goal contract"
+          },
+          {
+            "name": "scan_matches_oracle",
+            "passed": true,
+            "detail": "scan matches the independent reference oracle"
+          }
+        ],
+        "counterexamples": []
+      },
+      {
+        "case_id": "sensor_lag_scan-heldout-02",
+        "suite": "heldout",
+        "passed": true,
+        "checks": [
+          {
+            "name": "outputs_are_object",
+            "passed": true,
+            "detail": "plan returned a structured output object"
+          },
+          {
+            "name": "required_outputs_present",
+            "passed": true,
+            "detail": "all required goal outputs are present"
+          },
+          {
+            "name": "no_unexpected_outputs",
+            "passed": true,
+            "detail": "output keys match the goal contract"
+          },
+          {
+            "name": "scan_matches_oracle",
+            "passed": true,
+            "detail": "scan matches the independent reference oracle"
+          }
+        ],
+        "counterexamples": []
+      },
+      {
+        "case_id": "sensor_lag_scan-heldout-03",
+        "suite": "heldout",
+        "passed": true,
+        "checks": [
+          {
+            "name": "outputs_are_object",
+            "passed": true,
+            "detail": "plan returned a structured output object"
+          },
+          {
+            "name": "required_outputs_present",
+            "passed": true,
+            "detail": "all required goal outputs are present"
+          },
+          {
+            "name": "no_unexpected_outputs",
+            "passed": true,
+            "detail": "output keys match the goal contract"
+          },
+          {
+            "name": "scan_matches_oracle",
+            "passed": true,
+            "detail": "scan matches the independent reference oracle"
+          }
+        ],
+        "counterexamples": []
+      },
+      {
+        "case_id": "sensor_lag_scan-adversarial-01",
+        "suite": "adversarial",
+        "passed": true,
+        "checks": [
+          {
+            "name": "outputs_are_object",
+            "passed": true,
+            "detail": "plan returned a structured output object"
+          },
+          {
+            "name": "required_outputs_present",
+            "passed": true,
+            "detail": "all required goal outputs are present"
+          },
+          {
+            "name": "no_unexpected_outputs",
+            "passed": true,
+            "detail": "output keys match the goal contract"
+          },
+          {
+            "name": "scan_matches_oracle",
+            "passed": true,
+            "detail": "scan matches the independent reference oracle"
+          }
+        ],
+        "counterexamples": []
+      },
+      {
+        "case_id": "sensor_lag_scan-adversarial-02",
+        "suite": "adversarial",
+        "passed": true,
+        "checks": [
+          {
+            "name": "outputs_are_object",
+            "passed": true,
+            "detail": "plan returned a structured output object"
+          },
+          {
+            "name": "required_outputs_present",
+            "passed": true,
+            "detail": "all required goal outputs are present"
+          },
+          {
+            "name": "no_unexpected_outputs",
+            "passed": true,
+            "detail": "output keys match the goal contract"
+          },
+          {
+            "name": "scan_matches_oracle",
+            "passed": true,
+            "detail": "scan matches the independent reference oracle"
+          }
+        ],
+        "counterexamples": []
+      }
+    ],
+    "sequence": [
+      "sensor_log_parser",
+      "sensor_resampler",
+      "sensor_linear_detrend",
+      "sensor_zscore",
+      "cross_correlate_sensors"
+    ],
+    "node_count": 5,
+    "latent_ops": [],
+    "sandbox_ok": true,
+    "binding": {
+      "ok": true,
+      "plan": {
+        "nodes": [
+          {
+            "id": "n0",
+            "component_id": "sensor_log_parser",
+            "mode": "surface",
+            "op_key": "sensor_log_parser",
+            "inputs": {
+              "raw": "input:raw"
+            },
+            "params": {}
+          },
+          {
+            "id": "n1",
+            "component_id": "sensor_resampler",
+            "mode": "surface",
+            "op_key": "sensor_resampler",
+            "inputs": {
+              "log": "n0:log"
+            },
+            "params": {}
+          },
+          {
+            "id": "n2",
+            "component_id": "sensor_linear_detrend",
+            "mode": "surface",
+            "op_key": "sensor_linear_detrend",
+            "inputs": {
+              "aligned": "n1:aligned"
+            },
+            "params": {}
+          },
+          {
+            "id": "n3",
+            "component_id": "sensor_zscore",
+            "mode": "surface",
+            "op_key": "sensor_zscore",
+            "inputs": {
+              "detrended": "n2:detrended"
+            },
+            "params": {}
+          },
+          {
+            "id": "n4",
+            "component_id": "cross_correlate_sensors",
+            "mode": "surface",
+            "op_key": "cross_correlate_sensors",
+            "inputs": {
+              "normalized": "n3:normalized"
+            },
+            "params": {}
+          }
+        ],
+        "outputs": {
+          "scan": "n4:scan"
+        }
+      },
+      "error": null,
+      "sequence": [
+        "sensor_log_parser",
+        "sensor_resampler",
+        "sensor_linear_detrend",
+        "sensor_zscore",
+        "cross_correlate_sensors"
+      ],
+      "node_count": 5,
+      "notes": []
+    },
+    "digest": "fdbd41461f4d345d80050a834378b54ee73ddf10c148ccb1357c7d3ae14b6f5c"
+  }
+}

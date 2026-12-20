@@ -17,10 +17,22 @@ from pydantic import BaseModel, Field
 
 from . import __version__
 from .catalog import build_catalog, component_detail
+from .benchmark.methodology import coverage_manifest
+from .certificates import build_certificate_artifact, verify_certificate
 from .core import REGISTRY
-from .goals import GOALS, GOAL_ORDER, goal_summary, get_goal, match_goal
+from .generalisation import evaluate_generalisation, extract_verified_plan
+from .observability import build_search_diagnostics
+from .goals import GOALS, GOAL_ORDER, goal_summary, get_goal, match_goal, resolve_goal, resolve_goal_order
+from .hypotheses import hypothesis_catalog
 from .json_safe import sanitize_json
+from .studio_open import (
+    activate_component_registration,
+    open_studio_catalog,
+    submit_component_definition,
+    validate_component_definition,
+)
 from .pipeline import DiscoveryCancelled, run_discovery
+from .planner import discover as planner_discover
 from .storage import RunStore, default_store
 from .studio_core import (
     attach_studio_fields,
@@ -120,6 +132,12 @@ def match(body: MatchRequest) -> dict[str, Any]:
 @app.get("/api/catalog")
 def catalog() -> dict[str, Any]:
     return build_catalog()
+
+
+@app.get("/api/hypotheses")
+def hypotheses_catalog() -> dict[str, Any]:
+    """Autonomous latent-capability hypotheses generated from component information."""
+    return sanitize_json(hypothesis_catalog(REGISTRY, GOALS))
 
 
 @app.get("/api/components/{component_id}")
@@ -369,6 +387,262 @@ def run_certificate(
         content, media, ext = json.dumps(sanitize_json(report), indent=2, ensure_ascii=False), "application/json", "json"
     headers = {"Content-Disposition": f'attachment; filename="mori-certificate-{run_id}.{ext}"'} if download else {}
     return Response(content=content, media_type=media, headers=headers)
+
+
+@app.get("/api/runs/{run_id}/certificate-artifact")
+def run_certificate_artifact(run_id: str) -> dict[str, Any]:
+    run = _enriched_run(run_id)
+    try:
+        artifact = build_certificate_artifact(run)
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+    return sanitize_json(artifact)
+
+
+@app.post("/api/runs/{run_id}/verify-certificate")
+def run_verify_certificate(
+    run_id: str,
+    revalidate: bool = Query(False),
+) -> dict[str, Any]:
+    """Independently verify the certificate artifact for a stored run.
+
+    The verifier does not trust the planner or the stored certificate claims;
+    it recomputes checks from raw evidence against the current registry,
+    goal identity and MORI version. Optional ``revalidate=true`` re-executes
+    the plan in a fresh isolated worker and re-judges every case.
+    """
+    run = _get_run_or_404(run_id)
+    try:
+        artifact = build_certificate_artifact(run)
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+    verification = verify_certificate(artifact, registry=REGISTRY, revalidate=revalidate)
+    run["certificate_verification"] = verification
+    run["certificate_artifact_digest"] = artifact.get("artifact_digest")
+    _store().save_run(run)
+    return sanitize_json(
+        {
+            "run_id": run_id,
+            "artifact": artifact,
+            "verification": verification,
+        }
+    )
+
+
+# ---------------------------------------------------------------------------
+# Search diagnostics, execution observability, Open Studio
+# ---------------------------------------------------------------------------
+
+
+@app.get("/api/search-diagnostics")
+def search_diagnostics(
+    goal_id: str = Query(..., max_length=80),
+    include_latent: bool = Query(True),
+    exclude: list[str] = Query(default_factory=list),
+) -> dict[str, Any]:
+    """Run the typed planner only (no execution) and return search diagnostics."""
+    try:
+        goal = resolve_goal(goal_id)
+    except KeyError as exc:
+        raise HTTPException(status_code=404, detail=f"Unknown goal: {goal_id}") from exc
+    excluded = _validate_excludes(list(exclude))
+    result = planner_discover(
+        REGISTRY,
+        goal.inputs,
+        goal.outputs,
+        include_latent=include_latent,
+        excluded_ops=excluded,
+    )
+    diagnostics = build_search_diagnostics(
+        result,
+        REGISTRY,
+        goal_inputs=goal.inputs,
+        goal_outputs=goal.outputs,
+    )
+    return sanitize_json(
+        {
+            "goal_id": goal.id,
+            "include_latent": include_latent,
+            "excluded_components": excluded,
+            "candidates": [
+                {
+                    "sequence": list(c.sequence),
+                    "node_count": c.node_count,
+                    "latent_ops": list(c.latent_ops),
+                    "cost_units": c.cost_units,
+                    "pre_score": c.pre_score,
+                }
+                for c in result.candidates
+            ],
+            "diagnostics": diagnostics,
+        }
+    )
+
+
+@app.get("/api/runs/{run_id}/observability")
+def run_observability(run_id: str) -> dict[str, Any]:
+    run = _enriched_run(run_id)
+    obs = run.get("observability")
+    if not isinstance(obs, dict):
+        return {
+            "run_id": run_id,
+            "available": False,
+            "schema": "mori.observability.v1",
+            "message": "This stored run predates MORI 2.0 observability recording; fields are unavailable rather than reconstructed from guesses.",
+        }
+    return sanitize_json({"run_id": run_id, "available": True, **obs})
+
+
+@app.get("/api/open-studio")
+def open_studio() -> dict[str, Any]:
+    """List validated declarative registrations and the Open Studio trust boundary."""
+    return sanitize_json(open_studio_catalog(_store(), registry=REGISTRY))
+
+
+class OpenStudioSubmitRequest(BaseModel):
+    definition: dict[str, Any]
+
+
+@app.post("/api/open-studio/validate")
+def open_studio_validate(body: OpenStudioSubmitRequest) -> dict[str, Any]:
+    """Validate a declarative component definition without storing or executing it."""
+    existing = {rec.get("registration_id") or rec.get("id") for rec in _store().list_component_registrations()}
+    result = validate_component_definition(body.definition, registry=REGISTRY, existing_ids=existing)
+    return sanitize_json(result)
+
+
+@app.post("/api/open-studio/registrations")
+def open_studio_submit(body: OpenStudioSubmitRequest) -> dict[str, Any]:
+    """Validate and store a declarative definition as unregistered/non-executable."""
+    result = submit_component_definition(body.definition, store=_store(), registry=REGISTRY)
+    if not result.get("ok"):
+        raise HTTPException(status_code=422, detail={"errors": result.get("errors", []), "warnings": result.get("warnings", [])})
+    return sanitize_json(result)
+
+
+@app.get("/api/open-studio/registrations")
+def open_studio_registrations() -> dict[str, Any]:
+    records = _store().list_component_registrations()
+    return sanitize_json({"schema": "mori.open_studio.v1", "registrations": records, "count": len(records)})
+
+
+@app.get("/api/open-studio/registrations/{registration_id}")
+def open_studio_registration(registration_id: str) -> dict[str, Any]:
+    rec = _store().get_component_registration(registration_id)
+    if rec is None:
+        raise HTTPException(status_code=404, detail=f"Unknown component registration: {registration_id}")
+    return sanitize_json(rec)
+
+
+@app.post("/api/open-studio/registrations/{registration_id}/activate")
+def open_studio_activate(registration_id: str) -> dict[str, Any]:
+    """Attempt trusted activation. JSON requests cannot supply code or a callable."""
+    if _store().get_component_registration(registration_id) is None:
+        raise HTTPException(status_code=404, detail=f"Unknown component registration: {registration_id}")
+    try:
+        result = activate_component_registration(registration_id, store=_store(), registry=REGISTRY)
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+    return sanitize_json(result)
+
+
+# ---------------------------------------------------------------------------
+# Generalisation / methodology
+# ---------------------------------------------------------------------------
+
+
+class GeneralisationRequest(BaseModel):
+    goal_id: str | None = None
+    run_id: str | None = None
+    plan: dict[str, Any] | None = None
+    include_perturbation: bool = True
+    include_transfer: bool = True
+
+
+def _run_generalisation(
+    *,
+    goal_id: str | None,
+    plan: dict[str, Any] | None,
+    include_perturbation: bool = True,
+    include_transfer: bool = True,
+) -> dict[str, Any]:
+    if not goal_id:
+        raise HTTPException(status_code=422, detail="goal_id is required")
+    return sanitize_json(
+        evaluate_generalisation(
+            goal_id,
+            plan,
+            registry=REGISTRY,
+            include_perturbation=include_perturbation,
+            include_transfer=include_transfer,
+        )
+    )
+
+
+@app.get("/api/methodology")
+def methodology() -> dict[str, Any]:
+    """Recomputed benchmark coverage/provenance metadata (never hand-entered totals)."""
+    return sanitize_json(coverage_manifest())
+
+
+@app.get("/api/goals-extended")
+def goals_extended() -> dict[str, Any]:
+    """All declared goal summaries (core + extended benchmark suite)."""
+    return sanitize_json(
+        {
+            "core_goal_ids": list(GOAL_ORDER),
+            "goals": [goal_summary(resolve_goal(g)) for g in resolve_goal_order()],
+        }
+    )
+
+
+@app.post("/api/generalisation/evaluate")
+def generalisation_evaluate(body: GeneralisationRequest) -> dict[str, Any]:
+    """Evaluate a plan on declared splits, fresh perturbations and typed sibling goals."""
+    plan = body.plan
+    goal_id = body.goal_id
+    if plan is None and body.run_id:
+        run = _get_run_or_404(body.run_id)
+        plan = extract_verified_plan(run)
+        if plan is None:
+            raise HTTPException(status_code=422, detail="Stored run has no verified plan to evaluate")
+        goal_id = goal_id or run.get("goal_id")
+    if not isinstance(plan, dict) or not isinstance(plan.get("nodes"), list):
+        raise HTTPException(status_code=422, detail="Provide a run_id with a verified plan or a declarative plan object")
+    if not goal_id:
+        raise HTTPException(status_code=422, detail="goal_id is required when evaluating a raw plan")
+    try:
+        resolve_goal(goal_id)
+    except Exception as exc:  # noqa: BLE001
+        raise HTTPException(status_code=404, detail=f"Unknown goal: {goal_id}") from exc
+    return _run_generalisation(
+        goal_id=goal_id,
+        plan=plan,
+        include_perturbation=body.include_perturbation,
+        include_transfer=body.include_transfer,
+    )
+
+
+@app.post("/api/runs/{run_id}/generalisation")
+def run_generalisation(
+    run_id: str,
+    include_perturbation: bool = Query(True),
+    include_transfer: bool = Query(True),
+) -> dict[str, Any]:
+    """Evaluate the stored run's verified plan; never estimates unavailable components."""
+    run = _enriched_run(run_id)
+    plan = extract_verified_plan(run)
+    if plan is None:
+        raise HTTPException(status_code=422, detail="Stored run has no verified plan to evaluate")
+    result = _run_generalisation(
+        goal_id=run.get("goal_id"),
+        plan=plan,
+        include_perturbation=include_perturbation,
+        include_transfer=include_transfer,
+    )
+    run["generalisation"] = result
+    _store().save_run(run)
+    return result
 
 
 @app.get("/api/runs/{run_id}/bundle")
