@@ -1,3 +1,3 @@
-"""MORI — capability discovery and synthesis."""
+"""MORI 3.0 — Autonomous Capability Discovery Engine."""
 
-__version__ = "0.1.0"
+__version__ = "3.0.0"

@@ -1,0 +1,63 @@
+{
+  "method": "workflow_orchestration",
+  "goal_id": "moving_average",
+  "goal_title": "Smooth a uniformly sampled series with an edge-padded moving average",
+  "goal_short_title": "Moving average",
+  "goal_family": "Signals",
+  "available": true,
+  "verified": false,
+  "visible_only_success": false,
+  "classification": null,
+  "certified": false,
+  "candidates_proposed": 1,
+  "valid_plans": 0,
+  "invalid_plans": 1,
+  "verified_plans": 0,
+  "tests_passed": 0,
+  "tests_total": 11,
+  "pass_rate": 0.0,
+  "suite_counts": {
+    "development": 2,
+    "public": 3,
+    "heldout": 4,
+    "adversarial": 2
+  },
+  "suites": {
+    "development": {
+      "passed": 0,
+      "total": 2
+    },
+    "public": {
+      "passed": 0,
+      "total": 3
+    },
+    "heldout": {
+      "passed": 0,
+      "total": 4
+    },
+    "adversarial": {
+      "passed": 0,
+      "total": 2
+    }
+  },
+  "search_ms": 1.104,
+  "execution_ms": null,
+  "total_ms": 1.104,
+  "states_expanded": null,
+  "llm_ms": null,
+  "llm_tokens": null,
+  "peak_rss_bytes": null,
+  "uses_latent": false,
+  "failures": [
+    "binding failed: no chain produced"
+  ],
+  "notes": "Workflow chain could not be bound into a valid plan: no chain produced",
+  "details": {
+    "trace": [],
+    "proposed_sequence": [],
+    "bind_error": "no chain produced"
+  },
+  "trial": 1,
+  "wall_ms_arena": 1.2,
+  "estimated_cost_usd": 0.0
+}

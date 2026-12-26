@@ -6,6 +6,8 @@ MORI is a capability-discovery instrument. It is given a typed library of ordina
 
 The demo film is at [`film/MORI-demo.mp4`](film/MORI-demo.mp4) (2:52, 1080p, narrated; captions in [`film/MORI-demo.srt`](film/MORI-demo.srt)).
 
+> **MORI 3.0 — Autonomous Capability Discovery Engine** (current version `3.0.0`) extends MORI 2.0 additively: universal natural-language discovery, the Autonomous Capability Invention Engine (ACIE), Architecture Discovery Intelligence (ADI), Benchmark Arena, Robustness Laboratory, signed independent certificates, a controlled component ecosystem, structured research missions and an evidence-first discovery network. All MORI 2.0 routes, certificates and tests keep working. See [MORI 3.0](#mori-30--autonomous-capability-discovery-engine) below and the `docs/MORI_3_*` documents.
+
 ---
 
 ## What is real here
@@ -34,10 +36,10 @@ The built frontend is in `frontend/dist` and is served by FastAPI. To rebuild it
 cd frontend && npm install && npm run build
 ```
 
-Run the tests (64 passing):
+Run the tests (159 passing — 97 MORI 2.0 + 62 MORI 3.0):
 
 ```bash
-uv run pytest -q
+uv run pytest -o addopts="" -q --disable-warnings
 ```
 
 ### CLI
@@ -103,6 +105,40 @@ The MORI 2.0 extended deterministic suite covers **48 goals, 500 cases and 8 dom
 
 Full protocol, per-domain results, certification nuance and honest limitations are in [`docs/BENCHMARK_METHODOLOGY.md`](docs/BENCHMARK_METHODOLOGY.md), [`docs/FINAL_EVALUATION.md`](docs/FINAL_EVALUATION.md) and [`docs/MORI_2_LIMITATIONS.md`](docs/MORI_2_LIMITATIONS.md). The machine-readable capture is [`benchmark/results/mori2_full/latest.json`](benchmark/results/mori2_full/latest.json).
 
+## MORI 3.0 — Autonomous Capability Discovery Engine
+
+MORI 3.0 (`3.0.0`) keeps every MORI 2.0 behaviour and adds ten phases of capability without rewriting the engine. Deterministic verification remains the only authority: an LLM, ADI suggestion, ecosystem manifest or network record can propose or describe, never verify.
+
+| Phase | Capability | Where |
+|---|---|---|
+| 1 | Universal NL discovery: `REQUEST → INTENT → DECOMPOSITION → CONTRACT → TYPE VALIDATION → ORACLE → DISCOVERY → EXPERIMENTATION → CERTIFICATE`, typed contracts, clarification, unsupported refusal, optional advisory LLM (DeepSeek / OpenAI-compatible / Ollama) with offline fallback | `mori/universal.py`, `mori/llm_provider.py`, `#/discovery-studio` |
+| 2 | **ACIE:** gap analysis, bounded templates (`affine_clamp`, `normalize_text`, `filter_rank_topk`), AST audit, independent oracle, adversarial tests, mutation audit, ablation, fresh-worker reproduction, full lifecycle with retained rejections; generated code runs only in `mori.acie_worker` (process-level isolation, not a container) | `mori/acie.py`, `mori/acie_worker.py`, `#/invention` |
+| 3 | **ADI:** historical architecture/failure/counterexample memory, duplicate skipping, advisory ranking, guided search, baseline-vs-guided ablation (0 regressions over 48 goals) | `mori/adi.py` |
+| 4 | **Benchmark Arena:** 7 methods, repeated trials, Wilson CIs, per-domain breakdowns, failure analysis, raw exports, baseline regression check | `mori/benchmark/arena.py`, `#/arena` |
+| 5 | **Robustness Laboratory:** fresh-seed/noise/outlier/boundary/missing/distribution-shift perturbations, Wilson CIs, failure categories, deterministic replay; 4 core hand-authored goals report perturbation unavailable | `mori/robustness.py`, `#/robustness` |
+| 6 | **Independent certificates:** Ed25519 keys, signed manifest envelope (`mori.signed_certificate.v1`), expiry/revocation, binding checks, standalone `mori verify-certificate`, reproduction bundles | `mori/signing.py`, `mori/cert_verify.py`, `#/certificates` |
+| 7 | **Component ecosystem:** declarative manifests (no inline code), semver/deps, sandboxed local evaluation, registry-assigned trust, explicit activation, revocation, export/import with local re-evaluation; no worker-side plugin loading | `mori/ecosystem.py`, `#/ecosystem` |
+| 8 | **Research missions:** competing hypotheses, bounded experiment plan, approval gate, independent experiments, failure analysis, architecture comparison, evidence report | `mori/missions.py`, `#/missions` |
+| 9 | **Discovery network:** publish with re-verified certificate, inspect, annotate, replicate, failure reports, related/lineage, exchange bundles, deterministic evidence quality (no social metrics) | `mori/network.py`, `#/network` |
+| 10 | **UI + API v3:** eight new real views in a second sticky nav bar; `/api/v3` with optional API-key auth, rate limiting, audit log, structured errors; existing MORI 2.0 UI unchanged | `frontend/src/components/v3/`, `mori/api_v3.py` |
+
+### MORI 3.0 quick commands
+
+```bash
+uv run mori universal "Remove duplicate rows from this CSV"        # natural-language discovery
+uv run mori invent "Clamp 2x+1 between -10 and 10"                # bounded ACIE invention
+uv run mori arena --extended --skip-llm                           # full 48-goal arena + baseline comparison
+uv run mori keygen --key-id local-key
+MORI_KEY_DIR=./examples/certificate uv run mori verify-certificate examples/certificate/signed_certificate.json \
+  --trusted-key examples/certificate/mori-example-key.pem --require-signature --json
+```
+
+New UI routes (after the existing top bar): `#/discovery-studio`, `#/invention`, `#/arena`, `#/missions`, `#/ecosystem`, `#/certificates`, `#/robustness`, `#/network`. Every action calls a real `/api/v3` endpoint; loading, error and empty states are explicit and hypotheses are separated from verified discoveries.
+
+Configuration: copy `.env.example` (all variables optional; `MORI_DB`, `MORI_API_KEY`, `MORI_REQUIRE_API_KEY`, `MORI_RATE_LIMIT`, `MORI_KEY_DIR`, `MORI_ARENA_DIR`, `MORI_LLM_*`, `DEEPSEEK_API_KEY`, `OLLAMA_HOST`). Without a provider key MORI runs deterministically offline and discloses that no LLM is configured.
+
+Recorded MORI 3.0 evaluation (2026-12-26): 159 tests passing; frontend build succeeds; all 8 new routes load in Chromium with zero console errors; full 48-goal arena MORI 48/48 goals and 500/500 cases, 18 certified (4 latent, 14 composed), manual 48/48, surface graph search 42/48, workflow orchestration 34/48, **0 regressions** vs the MORI 2.0 baseline; MORI 2.0 protocol rerun matched row-by-row; robustness 443/482 perturbation cases passed across 44 goals with failures retained. **Unavailable and reported honestly:** live LLM/coding-agent baselines (no DeepSeek credentials, Ollama not running), Docker/container isolation, cross-platform reproduction. See [`docs/MORI_3_EVALUATION.md`](docs/MORI_3_EVALUATION.md), [`docs/MORI_3_BENCHMARKS.md`](docs/MORI_3_BENCHMARKS.md), [`docs/MORI_3_LIMITATIONS.md`](docs/MORI_3_LIMITATIONS.md) and `reports/`.
+
 ## Repository layout
 
 ```
@@ -162,3 +198,16 @@ See [`docs/LIMITATIONS.md`](docs/LIMITATIONS.md) for the full list and [`docs/RE
 - [`docs/DEMO_SCRIPT.md`](docs/DEMO_SCRIPT.md) — film narration, timings, data provenance, production commands
 - [`docs/LIMITATIONS.md`](docs/LIMITATIONS.md) — what MORI does not claim or do
 - [`docs/SUBMISSION.md`](docs/SUBMISSION.md) — deliverables, claim audit, checklist
+
+### MORI 3.0 documents
+
+- [`docs/MORI_3_ARCHITECTURE.md`](docs/MORI_3_ARCHITECTURE.md) — modules, trust boundaries, data model, API and UI map
+- [`docs/MORI_3_IMPLEMENTATION_PLAN.md`](docs/MORI_3_IMPLEMENTATION_PLAN.md) — Phase 0 baseline, phase plan, decisions, acceptance
+- [`docs/MORI_3_EVALUATION.md`](docs/MORI_3_EVALUATION.md) — tests, frontend QA, benchmarks, examples, known issues
+- [`docs/MORI_3_LIMITATIONS.md`](docs/MORI_3_LIMITATIONS.md) — what MORI 3.0 does not establish
+- [`docs/MORI_3_SECURITY.md`](docs/MORI_3_SECURITY.md) — sandbox boundary, signing, API controls, residual risks
+- [`docs/MORI_3_BENCHMARKS.md`](docs/MORI_3_BENCHMARKS.md) — arena, baseline comparison, ADI ablation, robustness
+- [`docs/MORI_3_API.md`](docs/MORI_3_API.md) — `/api/v3` reference and new CLI commands
+- [`CHANGELOG.md`](CHANGELOG.md) — 3.0.0 changes
+- `reports/` — test/security/benchmark/baseline/reproduction reports and JSON extracts
+- `examples/` — universal discovery, generated component, research mission, signed certificate + verification report + reproduction bundle

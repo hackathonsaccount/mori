@@ -1,0 +1,106 @@
+{
+  "schema": "mori.certificate_verification.v2",
+  "classification": "VERIFIED_WITH_LIMITATIONS",
+  "verified": true,
+  "reasons": [
+    "Ed25519 signature valid (key mori-example-key, fingerprint ffb870a301a7cca5…, source explicit_trust_store).",
+    "Certificate evidence is complete, internally consistent and matches the current version, registry and goal identity.",
+    "Composed capability: verified within the declared library; no latent-emergence claim is made.",
+    "Composed capability: advertised-only composition verified within the declared library; no latent-emergence claim."
+  ],
+  "checks": [
+    {
+      "name": "passes_all_suites",
+      "passed": true,
+      "detail": "11/11 case evidence records executed and passed"
+    },
+    {
+      "name": "sandboxed_execution",
+      "passed": true,
+      "detail": "every case executed in the isolated worker with sandbox metadata"
+    },
+    {
+      "name": "no_single_component_solves_it",
+      "passed": true,
+      "detail": "no verified single-operator plan recorded"
+    },
+    {
+      "name": "no_advertised_only_composition_survives",
+      "passed": false,
+      "detail": "advertised-only evidence absent or a composition survived"
+    },
+    {
+      "name": "every_component_is_essential",
+      "passed": true,
+      "detail": "all 2 plan component(s) essential in leave-one-out evidence"
+    },
+    {
+      "name": "reproducible_in_fresh_worker",
+      "passed": true,
+      "detail": "fresh-worker replay identical across all cases"
+    },
+    {
+      "name": "validator_catches_corruptions",
+      "passed": true,
+      "detail": "all mutated outputs rejected and all clean controls accepted"
+    }
+  ],
+  "revalidated": false,
+  "artifact_digest": "fca1d3d01caadae2e7c16f8d6a6e1fd18c80f06495460a86591e2e11984b01ed",
+  "artifact_schema": "mori.certificate.v2",
+  "goal_id": "csv_dedupe",
+  "verified_at": "2026-12-26T12:53:15.776+00:00",
+  "verifier": "mori.certificates.verify_certificate/v1",
+  "does_not_trust_planner": true,
+  "derived": {
+    "all_cases_ok": true,
+    "suite_counts": {
+      "development": {
+        "passed": 2,
+        "total": 2
+      },
+      "public": {
+        "passed": 3,
+        "total": 3
+      },
+      "heldout": {
+        "passed": 4,
+        "total": 4
+      },
+      "adversarial": {
+        "passed": 2,
+        "total": 2
+      }
+    },
+    "case_failures": [],
+    "latent_ops": [],
+    "surface_verified": 1,
+    "distinct_components": [
+      "csv_parse",
+      "table_dedupe"
+    ]
+  },
+  "limitations": [
+    "Composed capability: verified within the declared library; no latent-emergence claim is made.",
+    "Composed capability: advertised-only composition verified within the declared library; no latent-emergence claim."
+  ],
+  "signature_valid": true,
+  "key_source": "explicit_trust_store",
+  "signature_metadata": {
+    "key_id": "mori-example-key",
+    "key_fingerprint": "ffb870a301a7cca57fe6cd585745c8e2401c54ad2f109bdb5d5383df6ee87673",
+    "algorithm": "Ed25519",
+    "issued_at": "2026-12-26T12:53:15+00:00",
+    "expires_at": "2027-12-26T12:53:15+00:00",
+    "manifest_schema": "mori.signed_manifest.v1",
+    "note": "Signature authenticity verified against an explicit trusted public key."
+  },
+  "document_type": "signed_envelope",
+  "signature_checked": true,
+  "authenticity": "ed25519_signature",
+  "verifier_version": "3.0.0",
+  "non_claims": [
+    "A valid signature proves who signed this artifact and that it was not modified; it does not prove the certificate's empirical claims beyond the re-run checks.",
+    "Signature verification trusts the supplied public key or local key directory."
+  ]
+}

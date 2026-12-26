@@ -1,0 +1,53 @@
+{
+  "schema": "mori.acie.component_spec.v1",
+  "id": "gen_affine_clamp_50f33a77",
+  "kind": "affine_clamp",
+  "title": "Clamped affine transform on numeric vector",
+  "summary": "Apply y = clamp(a*x + b, lo, hi) elementwise to a finite numeric vector.",
+  "inputs": [
+    {
+      "name": "input",
+      "type": "NumericVector",
+      "description": "inputs contains 'values': a list of finite JSON numbers"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "output",
+      "type": "NumericVector",
+      "description": "outputs contains 'values': a list of the same length with finite numbers"
+    }
+  ],
+  "params": {
+    "a": 2.0,
+    "b": 1.0,
+    "lo": -10.0,
+    "hi": 10.0
+  },
+  "preconditions": [
+    "inputs contains 'values': a list of finite JSON numbers",
+    "a and b are finite numbers; if both lo and hi are present then lo <= hi"
+  ],
+  "postconditions": [
+    "outputs contains 'values': a list of the same length with finite numbers",
+    "every output value equals a*x+b clamped to [lo, hi] within 1e-9"
+  ],
+  "constraints": [
+    "No filesystem, network, subprocess or external dependency access.",
+    "Only deterministic pure computation; no hidden state."
+  ],
+  "assumptions": [
+    "Inputs are JSON-serialisable and conform to the declared preconditions."
+  ],
+  "independent_oracle": {
+    "kind": "reference implementation in mori.acie, independent of generated source",
+    "template": "affine_clamp"
+  },
+  "permissions": [
+    "read supplied inputs only",
+    "pure deterministic computation"
+  ],
+  "non_goals": [
+    "No claim of generality beyond declared template and test distributions."
+  ]
+}

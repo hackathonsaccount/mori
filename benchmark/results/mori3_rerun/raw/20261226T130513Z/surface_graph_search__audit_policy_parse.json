@@ -1,0 +1,403 @@
+{
+  "method": "surface_graph_search",
+  "goal_id": "audit_policy_parse",
+  "goal_title": "Validate a duplicate-payment audit policy",
+  "goal_short_title": "Audit policy validation",
+  "goal_family": "Audit",
+  "available": true,
+  "verified": true,
+  "visible_only_success": false,
+  "classification": null,
+  "certified": false,
+  "candidates_proposed": 1,
+  "valid_plans": 1,
+  "invalid_plans": 0,
+  "verified_plans": 1,
+  "tests_passed": 11,
+  "tests_total": 11,
+  "pass_rate": 1.0,
+  "suite_counts": {
+    "development": 2,
+    "public": 3,
+    "heldout": 4,
+    "adversarial": 2
+  },
+  "suites": {
+    "development": {
+      "passed": 2,
+      "total": 2
+    },
+    "public": {
+      "passed": 3,
+      "total": 3
+    },
+    "heldout": {
+      "passed": 4,
+      "total": 4
+    },
+    "adversarial": {
+      "passed": 2,
+      "total": 2
+    }
+  },
+  "search_ms": 0.901,
+  "execution_ms": 205.06,
+  "total_ms": 205.96,
+  "states_expanded": 1,
+  "llm_ms": null,
+  "llm_tokens": null,
+  "peak_rss_bytes": 31391744,
+  "uses_latent": false,
+  "failures": [],
+  "notes": "",
+  "details": {
+    "cases": [
+      {
+        "case_id": "audit_policy_parse-development-01",
+        "suite": "development",
+        "passed": true,
+        "checks": [
+          {
+            "name": "outputs_are_object",
+            "passed": true,
+            "detail": "plan returned a structured output object"
+          },
+          {
+            "name": "required_outputs_present",
+            "passed": true,
+            "detail": "all required goal outputs are present"
+          },
+          {
+            "name": "no_unexpected_outputs",
+            "passed": true,
+            "detail": "output keys match the goal contract"
+          },
+          {
+            "name": "policy_matches_oracle",
+            "passed": true,
+            "detail": "policy matches the independent reference oracle"
+          }
+        ],
+        "counterexamples": []
+      },
+      {
+        "case_id": "audit_policy_parse-development-02",
+        "suite": "development",
+        "passed": true,
+        "checks": [
+          {
+            "name": "outputs_are_object",
+            "passed": true,
+            "detail": "plan returned a structured output object"
+          },
+          {
+            "name": "required_outputs_present",
+            "passed": true,
+            "detail": "all required goal outputs are present"
+          },
+          {
+            "name": "no_unexpected_outputs",
+            "passed": true,
+            "detail": "output keys match the goal contract"
+          },
+          {
+            "name": "policy_matches_oracle",
+            "passed": true,
+            "detail": "policy matches the independent reference oracle"
+          }
+        ],
+        "counterexamples": []
+      },
+      {
+        "case_id": "audit_policy_parse-public-01",
+        "suite": "public",
+        "passed": true,
+        "checks": [
+          {
+            "name": "outputs_are_object",
+            "passed": true,
+            "detail": "plan returned a structured output object"
+          },
+          {
+            "name": "required_outputs_present",
+            "passed": true,
+            "detail": "all required goal outputs are present"
+          },
+          {
+            "name": "no_unexpected_outputs",
+            "passed": true,
+            "detail": "output keys match the goal contract"
+          },
+          {
+            "name": "policy_matches_oracle",
+            "passed": true,
+            "detail": "policy matches the independent reference oracle"
+          }
+        ],
+        "counterexamples": []
+      },
+      {
+        "case_id": "audit_policy_parse-public-02",
+        "suite": "public",
+        "passed": true,
+        "checks": [
+          {
+            "name": "outputs_are_object",
+            "passed": true,
+            "detail": "plan returned a structured output object"
+          },
+          {
+            "name": "required_outputs_present",
+            "passed": true,
+            "detail": "all required goal outputs are present"
+          },
+          {
+            "name": "no_unexpected_outputs",
+            "passed": true,
+            "detail": "output keys match the goal contract"
+          },
+          {
+            "name": "policy_matches_oracle",
+            "passed": true,
+            "detail": "policy matches the independent reference oracle"
+          }
+        ],
+        "counterexamples": []
+      },
+      {
+        "case_id": "audit_policy_parse-public-03",
+        "suite": "public",
+        "passed": true,
+        "checks": [
+          {
+            "name": "outputs_are_object",
+            "passed": true,
+            "detail": "plan returned a structured output object"
+          },
+          {
+            "name": "required_outputs_present",
+            "passed": true,
+            "detail": "all required goal outputs are present"
+          },
+          {
+            "name": "no_unexpected_outputs",
+            "passed": true,
+            "detail": "output keys match the goal contract"
+          },
+          {
+            "name": "policy_matches_oracle",
+            "passed": true,
+            "detail": "policy matches the independent reference oracle"
+          }
+        ],
+        "counterexamples": []
+      },
+      {
+        "case_id": "audit_policy_parse-heldout-01",
+        "suite": "heldout",
+        "passed": true,
+        "checks": [
+          {
+            "name": "outputs_are_object",
+            "passed": true,
+            "detail": "plan returned a structured output object"
+          },
+          {
+            "name": "required_outputs_present",
+            "passed": true,
+            "detail": "all required goal outputs are present"
+          },
+          {
+            "name": "no_unexpected_outputs",
+            "passed": true,
+            "detail": "output keys match the goal contract"
+          },
+          {
+            "name": "policy_matches_oracle",
+            "passed": true,
+            "detail": "policy matches the independent reference oracle"
+          }
+        ],
+        "counterexamples": []
+      },
+      {
+        "case_id": "audit_policy_parse-heldout-02",
+        "suite": "heldout",
+        "passed": true,
+        "checks": [
+          {
+            "name": "outputs_are_object",
+            "passed": true,
+            "detail": "plan returned a structured output object"
+          },
+          {
+            "name": "required_outputs_present",
+            "passed": true,
+            "detail": "all required goal outputs are present"
+          },
+          {
+            "name": "no_unexpected_outputs",
+            "passed": true,
+            "detail": "output keys match the goal contract"
+          },
+          {
+            "name": "policy_matches_oracle",
+            "passed": true,
+            "detail": "policy matches the independent reference oracle"
+          }
+        ],
+        "counterexamples": []
+      },
+      {
+        "case_id": "audit_policy_parse-heldout-03",
+        "suite": "heldout",
+        "passed": true,
+        "checks": [
+          {
+            "name": "outputs_are_object",
+            "passed": true,
+            "detail": "plan returned a structured output object"
+          },
+          {
+            "name": "required_outputs_present",
+            "passed": true,
+            "detail": "all required goal outputs are present"
+          },
+          {
+            "name": "no_unexpected_outputs",
+            "passed": true,
+            "detail": "output keys match the goal contract"
+          },
+          {
+            "name": "policy_matches_oracle",
+            "passed": true,
+            "detail": "policy matches the independent reference oracle"
+          }
+        ],
+        "counterexamples": []
+      },
+      {
+        "case_id": "audit_policy_parse-heldout-04",
+        "suite": "heldout",
+        "passed": true,
+        "checks": [
+          {
+            "name": "outputs_are_object",
+            "passed": true,
+            "detail": "plan returned a structured output object"
+          },
+          {
+            "name": "required_outputs_present",
+            "passed": true,
+            "detail": "all required goal outputs are present"
+          },
+          {
+            "name": "no_unexpected_outputs",
+            "passed": true,
+            "detail": "output keys match the goal contract"
+          },
+          {
+            "name": "policy_matches_oracle",
+            "passed": true,
+            "detail": "policy matches the independent reference oracle"
+          }
+        ],
+        "counterexamples": []
+      },
+      {
+        "case_id": "audit_policy_parse-adversarial-01",
+        "suite": "adversarial",
+        "passed": true,
+        "checks": [
+          {
+            "name": "outputs_are_object",
+            "passed": true,
+            "detail": "plan returned a structured output object"
+          },
+          {
+            "name": "required_outputs_present",
+            "passed": true,
+            "detail": "all required goal outputs are present"
+          },
+          {
+            "name": "no_unexpected_outputs",
+            "passed": true,
+            "detail": "output keys match the goal contract"
+          },
+          {
+            "name": "policy_matches_oracle",
+            "passed": true,
+            "detail": "policy matches the independent reference oracle"
+          }
+        ],
+        "counterexamples": []
+      },
+      {
+        "case_id": "audit_policy_parse-adversarial-02",
+        "suite": "adversarial",
+        "passed": true,
+        "checks": [
+          {
+            "name": "outputs_are_object",
+            "passed": true,
+            "detail": "plan returned a structured output object"
+          },
+          {
+            "name": "required_outputs_present",
+            "passed": true,
+            "detail": "all required goal outputs are present"
+          },
+          {
+            "name": "no_unexpected_outputs",
+            "passed": true,
+            "detail": "output keys match the goal contract"
+          },
+          {
+            "name": "policy_matches_oracle",
+            "passed": true,
+            "detail": "policy matches the independent reference oracle"
+          }
+        ],
+        "counterexamples": []
+      }
+    ],
+    "sequence": [
+      "audit_policy_loader"
+    ],
+    "node_count": 1,
+    "latent_ops": [],
+    "sandbox_ok": true,
+    "search": {
+      "states_generated": 1,
+      "states_expanded": 1,
+      "states_pruned": 0,
+      "operators_available": 1,
+      "candidates_found": 1
+    },
+    "proposed": [
+      {
+        "sequence": [
+          "audit_policy_loader"
+        ],
+        "node_count": 1,
+        "latent_ops": [],
+        "cost_units": 0.4
+      }
+    ],
+    "all_candidates": [
+      {
+        "label": "candidate-1",
+        "digest": "2f390439d048ab66defc5393c4786254f0fbd61f1361091097be459b7b9bb5dc",
+        "verified": true,
+        "passed": 11,
+        "total": 11,
+        "sequence": [
+          "audit_policy_loader"
+        ],
+        "uses_latent": false,
+        "latent_ops": [],
+        "first_failure": null
+      }
+    ]
+  }
+}

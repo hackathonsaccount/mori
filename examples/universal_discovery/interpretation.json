@@ -1,0 +1,202 @@
+{
+  "schema": "mori.interpretation.v1",
+  "request": "Normalize whitespace and lowercase the text",
+  "status": "matched",
+  "ready_to_run": true,
+  "requires_clarification": false,
+  "goal_id": "text_normalize",
+  "goal_title": "Normalise text into canonical lowercase words",
+  "goal_short_title": "Text normalisation",
+  "message": "Mapped to registered contract “Text normalisation” (text_normalize); independent validator and proof lab are available.",
+  "confidence": 0.892,
+  "contract": {
+    "goal_id": "text_normalize",
+    "title": "Normalise text into canonical lowercase words",
+    "family": "Data & text",
+    "formal_objective": "∃ text ∈ NormalizedText : raw text ⊢ text, with only lowercase a-z, digits and single spaces.",
+    "summary": "Lowercase the text, replace non-alphanumeric runs with spaces, trim and collapse whitespace, and report the original length.",
+    "inputs": [
+      {
+        "key": "text",
+        "type": "RawText",
+        "qualities": []
+      }
+    ],
+    "outputs": [
+      {
+        "key": "text",
+        "type": "NormalizedText",
+        "qualities": [
+          "normalized_text"
+        ]
+      }
+    ],
+    "constraints": [
+      "text: NormalizedText with qualities [normalized_text]"
+    ],
+    "preconditions": [
+      "Inputs must conform to the declared typed ports: text: RawText"
+    ],
+    "postconditions": [
+      "Outputs must provide text: NormalizedText and satisfy the independent validator."
+    ],
+    "assumptions": [
+      "The task is evaluated only on the declared deterministic cases and distributions.",
+      "Component contracts and the declared library scope the emergence claim."
+    ],
+    "validation_criteria": [
+      "Independent validator/oracle: independent_reference",
+      "All visible/development, public and held-out/adversarial suites must pass.",
+      "Necessity, ablation, reproducibility and sandbox checks are computed by the proof lab; language-model output is never verification evidence."
+    ],
+    "provenance": {
+      "origin": "mori2_extended_generator",
+      "generator": "deterministic_seeded",
+      "oracle": "independent_reference",
+      "domain": "data_and_text",
+      "spec_version": "mori2-benchmark-v1"
+    },
+    "suite_counts": {
+      "development": 2,
+      "public": 3,
+      "heldout": 3,
+      "adversarial": 2
+    }
+  },
+  "constraints_extracted": [],
+  "residual_terms": [],
+  "unsupported_requirements": [],
+  "clarification_questions": [],
+  "resolution": {
+    "goal_id": "text_normalize",
+    "source": "deterministic",
+    "deterministic_match": {
+      "status": "matched",
+      "goal_id": "text_normalize",
+      "score": 4,
+      "confidence": 0.892,
+      "matched_terms": [
+        "text",
+        "normalize",
+        "lowercase",
+        "whitespace"
+      ],
+      "runner_up": "zscore_standardize",
+      "runner_up_score": 1,
+      "ambiguous": false,
+      "core_match": {
+        "goal_id": null,
+        "status": "unsupported",
+        "score": 0,
+        "confidence": 0.0,
+        "matched_terms": [],
+        "runner_up": null,
+        "runner_up_score": 0,
+        "message": "I can't certify a capability for that request yet. MORI only runs discovery and proof for the formal goal contracts below — it will not invent a plan or fake a result for anything outside them. Pick a goal to see it work end to end.",
+        "suggestions": [
+          {
+            "goal_id": "energy",
+            "title": "Battery peak-shaving under a hard import cap",
+            "short_title": "Battery peak-shaving",
+            "family": "Energy",
+            "question": "Keep a factory under its 46 kW grid cap and cut its power bill using a 40 kWh battery.",
+            "example_prompts": [
+              "Keep a factory under its grid cap and cut its power bill using a battery.",
+              "Shift cheap overnight power to cover an evening demand peak."
+            ],
+            "expected_class": "latent",
+            "accent": "lavender"
+          },
+          {
+            "goal_id": "features",
+            "title": "Most informative feature panel under an acquisition budget",
+            "short_title": "Feature panel under budget",
+            "family": "Features",
+            "question": "Spend a $60 data budget on the feature set with the highest possible information gain.",
+            "example_prompts": [
+              "Choose the most informative features under a $60 budget.",
+              "Which columns should we buy to maximise information gain without exceeding budget?"
+            ],
+            "expected_class": "latent",
+            "accent": "sage"
+          },
+          {
+            "goal_id": "sensors",
+            "title": "Statistically calibrated coupling diagnosis between two sensor channels",
+            "short_title": "Sensor coupling diagnosis",
+            "family": "Sensors",
+            "question": "Are these two noisy sensor channels truly coupled, and by how many samples are they shifted?",
+            "example_prompts": [
+              "Are these two sensor channels truly coupled, and at what lag?",
+              "Tell me whether sensor A leads sensor B once drift and noise are handled."
+            ],
+            "expected_class": "composed",
+            "accent": "blue"
+          },
+          {
+            "goal_id": "audit",
+            "title": "Recover duplicate vendor payments from a messy ledger",
+            "short_title": "Duplicate payment recovery",
+            "family": "Audit",
+            "question": "Find duplicate vendor payments in a messy ledger and total how much can be recovered.",
+            "example_prompts": [
+              "Find duplicate vendor payments in this ledger and total the recoverable amount.",
+              "Which payments look like double-paid invoices once name variants and missing invoices are handled?"
+            ],
+            "expected_class": "composed",
+            "accent": "clay"
+          }
+        ]
+      },
+      "top_candidates": [
+        {
+          "goal_id": "text_normalize",
+          "score": 4,
+          "terms": [
+            "text",
+            "normalize",
+            "lowercase",
+            "whitespace"
+          ]
+        },
+        {
+          "goal_id": "zscore_standardize",
+          "score": 1,
+          "terms": [
+            "normalize"
+          ]
+        },
+        {
+          "goal_id": "sensor_detrend_zscore",
+          "score": 1,
+          "terms": [
+            "normalize"
+          ]
+        },
+        {
+          "goal_id": "ledger_normalize",
+          "score": 1,
+          "terms": [
+            "normalize"
+          ]
+        }
+      ]
+    }
+  },
+  "model_assistance": {
+    "requested_mode": "local",
+    "used": false,
+    "attempted": false,
+    "provider": null,
+    "model": null,
+    "available": false,
+    "reason": null,
+    "deterministic_fallback": true,
+    "verification_authority": "none"
+  },
+  "explicit_non_claims": [
+    "Interpretation is not verification. Only the deterministic discovery pipeline can produce a verified capability.",
+    "The mapped contract does not establish requirements outside its declared scope."
+  ],
+  "draft": null
+}

@@ -1,0 +1,26 @@
+{
+  "schema": "mori.report.benchmark_rerun_comparison.v1",
+  "rerun_path": "benchmark/results/mori3_rerun/latest.json",
+  "rerun_generated_at": "2026-12-26T13:06:21+00:00",
+  "rerun_wall_s": 67.49,
+  "baseline_path": "benchmark/results/mori2_full/latest.json",
+  "baseline_generated_at": "2026-12-19T11:43:48+00:00",
+  "baseline_wall_s": 77.74,
+  "rows_matched": 288,
+  "row_field_differences": [],
+  "aggregate_method_differences": {
+    "mori": {},
+    "manual_predefined": {},
+    "surface_graph_search": {},
+    "workflow_orchestration": {},
+    "llm_tool_selection": {},
+    "coding_agent": {}
+  },
+  "environment_differences": {
+    "mori_version": {
+      "rerun": "3.0.0",
+      "baseline": "0.1.0"
+    }
+  },
+  "regressions": 0
+}

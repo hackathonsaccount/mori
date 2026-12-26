@@ -1,0 +1,680 @@
+{
+  "schema": "mori.signed_certificate.v1",
+  "artifact": {
+    "schema": "mori.certificate.v2",
+    "claim_type": "verified_capability",
+    "created_at": "2026-12-26T12:53:15.469+00:00",
+    "expires_at": "2027-12-26T12:53:15+00:00",
+    "mori_version": "3.0.0",
+    "registry": {
+      "fingerprint": "97663f8f49b90c5a88759c4eb5a6079eda621a20b67380ef99526647b7651869",
+      "components": 53,
+      "operators": 55
+    },
+    "goal": {
+      "id": "csv_dedupe",
+      "identity_digest": "01f24b23cfcc6328b56f9ffa57a5d1e22904e367db0f381b8c68702b8a014c34",
+      "case_count": 11
+    },
+    "classification": "composed",
+    "claim": "This capability is a validated composition of advertised component contracts: it passes every visible, held-out and adversarial test, reproduces in a fresh worker and is not solved by any single operator. It is classified as composed, not latent.",
+    "all_passed": true,
+    "verified_plan": {
+      "digest": "1934d95a04af97681a3a5d74a11a3ac3fab0ad417737e5e30dda377e7677fb57",
+      "sequence": [
+        "csv_parse",
+        "table_dedupe"
+      ],
+      "node_count": 2,
+      "latent_ops": [],
+      "uses_latent": false,
+      "signature": "csv_parse → table_dedupe"
+    },
+    "plan": {
+      "nodes": [
+        {
+          "id": "n0",
+          "component_id": "csv_parse",
+          "mode": "surface",
+          "op_key": "csv_parse",
+          "inputs": {
+            "raw": "input:raw"
+          },
+          "params": {}
+        },
+        {
+          "id": "n1",
+          "component_id": "table_dedupe",
+          "mode": "surface",
+          "op_key": "table_dedupe",
+          "inputs": {
+            "table": "n0:table"
+          },
+          "params": {}
+        }
+      ],
+      "outputs": {
+        "table": "n1:table"
+      }
+    },
+    "checks": [
+      {
+        "name": "passes_all_suites",
+        "passed": true,
+        "detail": "11/11 cases passed (development 2/2, public 3/3, heldout 4/4, adversarial 2/2)"
+      },
+      {
+        "name": "no_single_component_solves_it",
+        "passed": true,
+        "detail": "0 single-operator plans bind the raw inputs to the goal outputs"
+      },
+      {
+        "name": "every_component_is_essential",
+        "passed": true,
+        "detail": "leave-one-out ablation of all 2 components leaves no verified plan"
+      },
+      {
+        "name": "reproducible_in_fresh_worker",
+        "passed": true,
+        "detail": "identical output hashes on 11 cases in a second fresh worker"
+      },
+      {
+        "name": "validator_catches_corruptions",
+        "passed": true,
+        "detail": "16/16 mutated outputs rejected; 4 clean control(s) accepted"
+      },
+      {
+        "name": "sandboxed_execution",
+        "passed": true,
+        "detail": "every case executed in the isolated worker under resource guards"
+      }
+    ],
+    "evidence": {
+      "cases": [
+        {
+          "case_id": "csv_dedupe-adversarial-01",
+          "suite": "adversarial",
+          "passed": true,
+          "execution_ok": true,
+          "checks": [
+            {
+              "name": "outputs_are_object",
+              "passed": true,
+              "detail": "plan returned a structured output object"
+            },
+            {
+              "name": "required_outputs_present",
+              "passed": true,
+              "detail": "all required goal outputs are present"
+            },
+            {
+              "name": "no_unexpected_outputs",
+              "passed": true,
+              "detail": "output keys match the goal contract"
+            },
+            {
+              "name": "table_matches_oracle",
+              "passed": true,
+              "detail": "table matches the independent reference oracle"
+            }
+          ],
+          "counterexamples": [],
+          "execution_ms": 2.1507,
+          "output_hashes": {
+            "table": "c326111cce4960fbad4259c72acb7f60eaed3a19aeaff8ba093d12252c97e94b"
+          }
+        },
+        {
+          "case_id": "csv_dedupe-adversarial-02",
+          "suite": "adversarial",
+          "passed": true,
+          "execution_ok": true,
+          "checks": [
+            {
+              "name": "outputs_are_object",
+              "passed": true,
+              "detail": "plan returned a structured output object"
+            },
+            {
+              "name": "required_outputs_present",
+              "passed": true,
+              "detail": "all required goal outputs are present"
+            },
+            {
+              "name": "no_unexpected_outputs",
+              "passed": true,
+              "detail": "output keys match the goal contract"
+            },
+            {
+              "name": "table_matches_oracle",
+              "passed": true,
+              "detail": "table matches the independent reference oracle"
+            }
+          ],
+          "counterexamples": [],
+          "execution_ms": 0.498,
+          "output_hashes": {
+            "table": "770d49ac4e256489fb57a4fd6d5b1972bf6e7b1810af0be3593c3d49ad6e8de7"
+          }
+        },
+        {
+          "case_id": "csv_dedupe-development-01",
+          "suite": "development",
+          "passed": true,
+          "execution_ok": true,
+          "checks": [
+            {
+              "name": "outputs_are_object",
+              "passed": true,
+              "detail": "plan returned a structured output object"
+            },
+            {
+              "name": "required_outputs_present",
+              "passed": true,
+              "detail": "all required goal outputs are present"
+            },
+            {
+              "name": "no_unexpected_outputs",
+              "passed": true,
+              "detail": "output keys match the goal contract"
+            },
+            {
+              "name": "table_matches_oracle",
+              "passed": true,
+              "detail": "table matches the independent reference oracle"
+            }
+          ],
+          "counterexamples": [],
+          "execution_ms": 1.4515,
+          "output_hashes": {
+            "table": "7c1afc038f147333fcca6e7bc9b50aebc046e2be928cecd79129925c1f925161"
+          }
+        },
+        {
+          "case_id": "csv_dedupe-development-02",
+          "suite": "development",
+          "passed": true,
+          "execution_ok": true,
+          "checks": [
+            {
+              "name": "outputs_are_object",
+              "passed": true,
+              "detail": "plan returned a structured output object"
+            },
+            {
+              "name": "required_outputs_present",
+              "passed": true,
+              "detail": "all required goal outputs are present"
+            },
+            {
+              "name": "no_unexpected_outputs",
+              "passed": true,
+              "detail": "output keys match the goal contract"
+            },
+            {
+              "name": "table_matches_oracle",
+              "passed": true,
+              "detail": "table matches the independent reference oracle"
+            }
+          ],
+          "counterexamples": [],
+          "execution_ms": 1.0504,
+          "output_hashes": {
+            "table": "f9a76a27797d30a0b715f78c0e480d52f087126e48b28b98742ead63787fd132"
+          }
+        },
+        {
+          "case_id": "csv_dedupe-heldout-01",
+          "suite": "heldout",
+          "passed": true,
+          "execution_ok": true,
+          "checks": [
+            {
+              "name": "outputs_are_object",
+              "passed": true,
+              "detail": "plan returned a structured output object"
+            },
+            {
+              "name": "required_outputs_present",
+              "passed": true,
+              "detail": "all required goal outputs are present"
+            },
+            {
+              "name": "no_unexpected_outputs",
+              "passed": true,
+              "detail": "output keys match the goal contract"
+            },
+            {
+              "name": "table_matches_oracle",
+              "passed": true,
+              "detail": "table matches the independent reference oracle"
+            }
+          ],
+          "counterexamples": [],
+          "execution_ms": 1.0472,
+          "output_hashes": {
+            "table": "92358299ef247bb0586b45d18783cb58655b3499241dcc7c9961d0b0168e35d6"
+          }
+        },
+        {
+          "case_id": "csv_dedupe-heldout-02",
+          "suite": "heldout",
+          "passed": true,
+          "execution_ok": true,
+          "checks": [
+            {
+              "name": "outputs_are_object",
+              "passed": true,
+              "detail": "plan returned a structured output object"
+            },
+            {
+              "name": "required_outputs_present",
+              "passed": true,
+              "detail": "all required goal outputs are present"
+            },
+            {
+              "name": "no_unexpected_outputs",
+              "passed": true,
+              "detail": "output keys match the goal contract"
+            },
+            {
+              "name": "table_matches_oracle",
+              "passed": true,
+              "detail": "table matches the independent reference oracle"
+            }
+          ],
+          "counterexamples": [],
+          "execution_ms": 1.0066,
+          "output_hashes": {
+            "table": "ccc7e149ed9fb8d2b1168f5b4dafec1033de7f5a901f1e05284a1ae49c6a1d40"
+          }
+        },
+        {
+          "case_id": "csv_dedupe-heldout-03",
+          "suite": "heldout",
+          "passed": true,
+          "execution_ok": true,
+          "checks": [
+            {
+              "name": "outputs_are_object",
+              "passed": true,
+              "detail": "plan returned a structured output object"
+            },
+            {
+              "name": "required_outputs_present",
+              "passed": true,
+              "detail": "all required goal outputs are present"
+            },
+            {
+              "name": "no_unexpected_outputs",
+              "passed": true,
+              "detail": "output keys match the goal contract"
+            },
+            {
+              "name": "table_matches_oracle",
+              "passed": true,
+              "detail": "table matches the independent reference oracle"
+            }
+          ],
+          "counterexamples": [],
+          "execution_ms": 1.0558,
+          "output_hashes": {
+            "table": "64f1bc526d3ada11c8791b1ccd6623c921d7267dab06cbe75b02df14d5a30d4f"
+          }
+        },
+        {
+          "case_id": "csv_dedupe-heldout-04",
+          "suite": "heldout",
+          "passed": true,
+          "execution_ok": true,
+          "checks": [
+            {
+              "name": "outputs_are_object",
+              "passed": true,
+              "detail": "plan returned a structured output object"
+            },
+            {
+              "name": "required_outputs_present",
+              "passed": true,
+              "detail": "all required goal outputs are present"
+            },
+            {
+              "name": "no_unexpected_outputs",
+              "passed": true,
+              "detail": "output keys match the goal contract"
+            },
+            {
+              "name": "table_matches_oracle",
+              "passed": true,
+              "detail": "table matches the independent reference oracle"
+            }
+          ],
+          "counterexamples": [],
+          "execution_ms": 1.1255,
+          "output_hashes": {
+            "table": "78814ce3fd5c29220290fe4666ea549eb9d2ec58e796c227d01595d2120cb930"
+          }
+        },
+        {
+          "case_id": "csv_dedupe-public-01",
+          "suite": "public",
+          "passed": true,
+          "execution_ok": true,
+          "checks": [
+            {
+              "name": "outputs_are_object",
+              "passed": true,
+              "detail": "plan returned a structured output object"
+            },
+            {
+              "name": "required_outputs_present",
+              "passed": true,
+              "detail": "all required goal outputs are present"
+            },
+            {
+              "name": "no_unexpected_outputs",
+              "passed": true,
+              "detail": "output keys match the goal contract"
+            },
+            {
+              "name": "table_matches_oracle",
+              "passed": true,
+              "detail": "table matches the independent reference oracle"
+            }
+          ],
+          "counterexamples": [],
+          "execution_ms": 1.6247,
+          "output_hashes": {
+            "table": "84e8e6c94159f343fa7d5fab179424fdcaa88d24945a1a07b7249e923b680ea6"
+          }
+        },
+        {
+          "case_id": "csv_dedupe-public-02",
+          "suite": "public",
+          "passed": true,
+          "execution_ok": true,
+          "checks": [
+            {
+              "name": "outputs_are_object",
+              "passed": true,
+              "detail": "plan returned a structured output object"
+            },
+            {
+              "name": "required_outputs_present",
+              "passed": true,
+              "detail": "all required goal outputs are present"
+            },
+            {
+              "name": "no_unexpected_outputs",
+              "passed": true,
+              "detail": "output keys match the goal contract"
+            },
+            {
+              "name": "table_matches_oracle",
+              "passed": true,
+              "detail": "table matches the independent reference oracle"
+            }
+          ],
+          "counterexamples": [],
+          "execution_ms": 2.6421,
+          "output_hashes": {
+            "table": "6813185d3c966baea82167793e0d650029a8cbbf4c1dfe557e00a797b77870de"
+          }
+        },
+        {
+          "case_id": "csv_dedupe-public-03",
+          "suite": "public",
+          "passed": true,
+          "execution_ok": true,
+          "checks": [
+            {
+              "name": "outputs_are_object",
+              "passed": true,
+              "detail": "plan returned a structured output object"
+            },
+            {
+              "name": "required_outputs_present",
+              "passed": true,
+              "detail": "all required goal outputs are present"
+            },
+            {
+              "name": "no_unexpected_outputs",
+              "passed": true,
+              "detail": "output keys match the goal contract"
+            },
+            {
+              "name": "table_matches_oracle",
+              "passed": true,
+              "detail": "table matches the independent reference oracle"
+            }
+          ],
+          "counterexamples": [],
+          "execution_ms": 4.3632,
+          "output_hashes": {
+            "table": "46602fc957069e82946debf4ee49ea9ccdb3c057431dd4e7b63cdd8e76e582ef"
+          }
+        }
+      ],
+      "suites": {},
+      "counts": {
+        "candidates": 1,
+        "verified": 1,
+        "rejected": 0
+      },
+      "execution": {
+        "sandbox_ok": true,
+        "worker": {
+          "pid": 19544,
+          "peak_rss_bytes": 31653888,
+          "limits": {
+            "cpu_seconds": 20,
+            "fsize_bytes": 0,
+            "nofile": 256
+          },
+          "guards": [
+            "socket_disabled",
+            "file_write_disabled"
+          ]
+        },
+        "candidate_wall_ms": 148.343
+      },
+      "singleton": {
+        "checked": true,
+        "operators_indexed": 55,
+        "candidates_found": 0,
+        "verified": 0,
+        "verified_sequences": [],
+        "pass": true
+      },
+      "surface_closure": {
+        "checked": true,
+        "include_latent": false,
+        "candidates_found": 1,
+        "verified": 1,
+        "verified_sequences": [
+          [
+            "csv_parse",
+            "table_dedupe"
+          ]
+        ],
+        "pass": false
+      },
+      "ablation": {
+        "primary_plan_digest": "1934d95a04af97681a3a5d74a11a3ac3fab0ad417737e5e30dda377e7677fb57",
+        "components_tested": 2,
+        "all_essential": true,
+        "essential_components": [
+          "csv_parse",
+          "table_dedupe"
+        ],
+        "redundant_components": [],
+        "tests": [
+          {
+            "component_id": "csv_parse",
+            "essential": true,
+            "candidates_found": 0,
+            "verified_found": 0,
+            "verified_sequences": []
+          },
+          {
+            "component_id": "table_dedupe",
+            "essential": true,
+            "candidates_found": 0,
+            "verified_found": 0,
+            "verified_sequences": []
+          }
+        ]
+      },
+      "reproducibility": {
+        "reproducible": true,
+        "fresh_worker": true,
+        "original_worker_pid": 19544,
+        "rerun_worker_pid": 19546,
+        "cases_compared": 11,
+        "mismatches": [],
+        "rerun_passed": 11,
+        "rerun_total": 11,
+        "wall_ms": 116.888
+      },
+      "validator_audit": {
+        "cases_tested": 4,
+        "mutants_tested": 16,
+        "mutants_rejected": 16,
+        "detection_rate": 1.0,
+        "clean_controls": 4,
+        "clean_controls_passed": 4,
+        "all_correct": true,
+        "disagreements": [],
+        "records_count": 4
+      },
+      "search": {
+        "elapsed_ms": 1.093,
+        "states_generated": 2,
+        "states_expanded": 2,
+        "states_pruned": 0,
+        "operators_indexed": 55,
+        "operators_available": 3,
+        "latent_operators_available": 0,
+        "surface_operators_available": 3,
+        "candidates_found": 1,
+        "exhausted": true,
+        "literal_steps_explored": 4,
+        "prune_reasons": {
+          "capability_dominance": 1,
+          "duplicate_artifact_signature": 1,
+          "no_binding": 2
+        },
+        "unique_recipes": 1,
+        "unique_sequences": 1,
+        "bindings_attempted": 4,
+        "diagnostics": {
+          "schema": "mori.observability.search.v1",
+          "branch": {
+            "states_generated": 2,
+            "states_expanded": 2,
+            "states_pruned": 0,
+            "prune_reasons": {
+              "capability_dominance": 1,
+              "duplicate_artifact_signature": 1,
+              "no_binding": 2
+            },
+            "total_branch_rejections": 4,
+            "literal_steps_explored": 4,
+            "exhausted": true,
+            "branching_factor": 1.0,
+            "candidates_found": 1
+          },
+          "diversity": {
+            "candidates": 1,
+            "unique_sequences": 1,
+            "unique_recipes": 1,
+            "unique_sequence_ratio": 1.0,
+            "unique_recipe_ratio": 1.0,
+            "latent_candidates": 0,
+            "latent_candidate_fraction": 0.0,
+            "surface_operators_used": [
+              "csv_parse",
+              "table_dedupe"
+            ],
+            "latent_operators_used": [],
+            "surface_operator_coverage": 0.6667,
+            "latent_operator_coverage": 0.0,
+            "surface_operators_available": 3,
+            "latent_operators_available": 0,
+            "nodes_per_candidate": [
+              2
+            ],
+            "mean_nodes": 2.0,
+            "operator_usage": {
+              "csv_parse": 1,
+              "table_dedupe": 1
+            },
+            "component_usage": {
+              "csv_parse": 1,
+              "table_dedupe": 1
+            },
+            "sequence_candidates": {
+              "csv_parse|table_dedupe": 1
+            },
+            "recipe_candidates": {
+              "csv_parse|table_dedupe": 1
+            }
+          },
+          "type_graph": {
+            "goal_input_types": {
+              "raw": "RawCSV<DedupeRow>"
+            },
+            "goal_output_types": {
+              "table": "Table<DedupeRow>"
+            },
+            "operators_indexed": 55,
+            "operators_available": 3,
+            "operators_used": 2,
+            "components_used": 2,
+            "transitions_observed": {
+              "RawCSV<DedupeRow> -> RawCSV<R>": 1,
+              "Table<R> -> Table<R>": 1
+            },
+            "unique_type_transitions": 2,
+            "reused_type_transitions": 0,
+            "reused_type_transition_list": [],
+            "type_graph_reuse_ratio": 0.0
+          }
+        }
+      }
+    },
+    "limitations": [
+      "Composed capability: verified within the declared library; no latent-emergence claim is made."
+    ],
+    "scope": {
+      "library_scoped": true,
+      "mathematical_proof": false,
+      "external_replication": false,
+      "scope_note": "Novelty is defined relative to the 53 declared components in this library, not to the world's literature or commercial tools."
+    },
+    "run_id": "run_194d239bb9ff4d16",
+    "evidence_digest": "43b89550ae56436ad2cb89fd393deea8e741b51dbd6bee61f92c3dca8cdfcf4a",
+    "artifact_digest": "fca1d3d01caadae2e7c16f8d6a6e1fd18c80f06495460a86591e2e11984b01ed"
+  },
+  "manifest": {
+    "schema": "mori.signed_manifest.v1",
+    "purpose": "mori.certificate",
+    "issued_at": "2026-12-26T12:53:15+00:00",
+    "expires_at": "2027-12-26T12:53:15+00:00",
+    "mori_version": "3.0.0",
+    "certificate_schema": "mori.certificate.v2",
+    "artifact_digest": "fca1d3d01caadae2e7c16f8d6a6e1fd18c80f06495460a86591e2e11984b01ed",
+    "evidence_digest": "43b89550ae56436ad2cb89fd393deea8e741b51dbd6bee61f92c3dca8cdfcf4a",
+    "run_id": "run_194d239bb9ff4d16",
+    "goal_id": "csv_dedupe",
+    "registry_fingerprint": "97663f8f49b90c5a88759c4eb5a6079eda621a20b67380ef99526647b7651869",
+    "key_id": "mori-example-key",
+    "key_fingerprint": "ffb870a301a7cca57fe6cd585745c8e2401c54ad2f109bdb5d5383df6ee87673",
+    "nonce": "30d0d5efb4356de6a91f4554"
+  },
+  "signature": {
+    "algorithm": "Ed25519",
+    "encoding": "base64",
+    "value": "Pyt0YsOX2yGAdvcx2inU0xfvtsNKC1rpI5PyQYpNdLZJfv+f8VEx4KUrw+1Y32Xm7c0N2gSTtKdwa7NlzbaaCw=="
+  }
+}

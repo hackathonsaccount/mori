@@ -950,6 +950,15 @@ def method() -> dict[str, Any]:
 
 
 # ---------------------------------------------------------------------------
+# MORI 3.0 router — must be included before the frontend catch-all below.
+# ---------------------------------------------------------------------------
+
+from .api_v3 import router as mori3_router  # noqa: E402
+
+app.include_router(mori3_router)
+
+
+# ---------------------------------------------------------------------------
 # Static frontend (built assets) — keep this catch-all last
 # ---------------------------------------------------------------------------
 

@@ -1,0 +1,436 @@
+{
+  "method": "surface_graph_search",
+  "goal_id": "duplicate_policy_classifier",
+  "goal_title": "Classify duplicate payment links under an explicit audit policy",
+  "goal_short_title": "Duplicate policy classifier",
+  "goal_family": "Audit",
+  "available": true,
+  "verified": true,
+  "visible_only_success": false,
+  "classification": null,
+  "certified": false,
+  "candidates_proposed": 2,
+  "valid_plans": 2,
+  "invalid_plans": 0,
+  "verified_plans": 1,
+  "tests_passed": 10,
+  "tests_total": 10,
+  "pass_rate": 1.0,
+  "suite_counts": {
+    "development": 2,
+    "public": 3,
+    "heldout": 3,
+    "adversarial": 2
+  },
+  "suites": {
+    "development": {
+      "passed": 2,
+      "total": 2
+    },
+    "public": {
+      "passed": 3,
+      "total": 3
+    },
+    "heldout": {
+      "passed": 3,
+      "total": 3
+    },
+    "adversarial": {
+      "passed": 2,
+      "total": 2
+    }
+  },
+  "search_ms": 4.774,
+  "execution_ms": 83.31,
+  "total_ms": 88.08,
+  "states_expanded": 9,
+  "llm_ms": null,
+  "llm_tokens": null,
+  "peak_rss_bytes": 31768576,
+  "uses_latent": false,
+  "failures": [],
+  "notes": "",
+  "details": {
+    "cases": [
+      {
+        "case_id": "duplicate_policy_classifier-development-01",
+        "suite": "development",
+        "passed": true,
+        "checks": [
+          {
+            "name": "outputs_are_object",
+            "passed": true,
+            "detail": "plan returned a structured output object"
+          },
+          {
+            "name": "required_outputs_present",
+            "passed": true,
+            "detail": "all required goal outputs are present"
+          },
+          {
+            "name": "no_unexpected_outputs",
+            "passed": true,
+            "detail": "output keys match the goal contract"
+          },
+          {
+            "name": "graph_matches_oracle",
+            "passed": true,
+            "detail": "graph matches the independent reference oracle"
+          }
+        ],
+        "counterexamples": []
+      },
+      {
+        "case_id": "duplicate_policy_classifier-development-02",
+        "suite": "development",
+        "passed": true,
+        "checks": [
+          {
+            "name": "outputs_are_object",
+            "passed": true,
+            "detail": "plan returned a structured output object"
+          },
+          {
+            "name": "required_outputs_present",
+            "passed": true,
+            "detail": "all required goal outputs are present"
+          },
+          {
+            "name": "no_unexpected_outputs",
+            "passed": true,
+            "detail": "output keys match the goal contract"
+          },
+          {
+            "name": "graph_matches_oracle",
+            "passed": true,
+            "detail": "graph matches the independent reference oracle"
+          }
+        ],
+        "counterexamples": []
+      },
+      {
+        "case_id": "duplicate_policy_classifier-public-01",
+        "suite": "public",
+        "passed": true,
+        "checks": [
+          {
+            "name": "outputs_are_object",
+            "passed": true,
+            "detail": "plan returned a structured output object"
+          },
+          {
+            "name": "required_outputs_present",
+            "passed": true,
+            "detail": "all required goal outputs are present"
+          },
+          {
+            "name": "no_unexpected_outputs",
+            "passed": true,
+            "detail": "output keys match the goal contract"
+          },
+          {
+            "name": "graph_matches_oracle",
+            "passed": true,
+            "detail": "graph matches the independent reference oracle"
+          }
+        ],
+        "counterexamples": []
+      },
+      {
+        "case_id": "duplicate_policy_classifier-public-02",
+        "suite": "public",
+        "passed": true,
+        "checks": [
+          {
+            "name": "outputs_are_object",
+            "passed": true,
+            "detail": "plan returned a structured output object"
+          },
+          {
+            "name": "required_outputs_present",
+            "passed": true,
+            "detail": "all required goal outputs are present"
+          },
+          {
+            "name": "no_unexpected_outputs",
+            "passed": true,
+            "detail": "output keys match the goal contract"
+          },
+          {
+            "name": "graph_matches_oracle",
+            "passed": true,
+            "detail": "graph matches the independent reference oracle"
+          }
+        ],
+        "counterexamples": []
+      },
+      {
+        "case_id": "duplicate_policy_classifier-public-03",
+        "suite": "public",
+        "passed": true,
+        "checks": [
+          {
+            "name": "outputs_are_object",
+            "passed": true,
+            "detail": "plan returned a structured output object"
+          },
+          {
+            "name": "required_outputs_present",
+            "passed": true,
+            "detail": "all required goal outputs are present"
+          },
+          {
+            "name": "no_unexpected_outputs",
+            "passed": true,
+            "detail": "output keys match the goal contract"
+          },
+          {
+            "name": "graph_matches_oracle",
+            "passed": true,
+            "detail": "graph matches the independent reference oracle"
+          }
+        ],
+        "counterexamples": []
+      },
+      {
+        "case_id": "duplicate_policy_classifier-heldout-01",
+        "suite": "heldout",
+        "passed": true,
+        "checks": [
+          {
+            "name": "outputs_are_object",
+            "passed": true,
+            "detail": "plan returned a structured output object"
+          },
+          {
+            "name": "required_outputs_present",
+            "passed": true,
+            "detail": "all required goal outputs are present"
+          },
+          {
+            "name": "no_unexpected_outputs",
+            "passed": true,
+            "detail": "output keys match the goal contract"
+          },
+          {
+            "name": "graph_matches_oracle",
+            "passed": true,
+            "detail": "graph matches the independent reference oracle"
+          }
+        ],
+        "counterexamples": []
+      },
+      {
+        "case_id": "duplicate_policy_classifier-heldout-02",
+        "suite": "heldout",
+        "passed": true,
+        "checks": [
+          {
+            "name": "outputs_are_object",
+            "passed": true,
+            "detail": "plan returned a structured output object"
+          },
+          {
+            "name": "required_outputs_present",
+            "passed": true,
+            "detail": "all required goal outputs are present"
+          },
+          {
+            "name": "no_unexpected_outputs",
+            "passed": true,
+            "detail": "output keys match the goal contract"
+          },
+          {
+            "name": "graph_matches_oracle",
+            "passed": true,
+            "detail": "graph matches the independent reference oracle"
+          }
+        ],
+        "counterexamples": []
+      },
+      {
+        "case_id": "duplicate_policy_classifier-heldout-03",
+        "suite": "heldout",
+        "passed": true,
+        "checks": [
+          {
+            "name": "outputs_are_object",
+            "passed": true,
+            "detail": "plan returned a structured output object"
+          },
+          {
+            "name": "required_outputs_present",
+            "passed": true,
+            "detail": "all required goal outputs are present"
+          },
+          {
+            "name": "no_unexpected_outputs",
+            "passed": true,
+            "detail": "output keys match the goal contract"
+          },
+          {
+            "name": "graph_matches_oracle",
+            "passed": true,
+            "detail": "graph matches the independent reference oracle"
+          }
+        ],
+        "counterexamples": []
+      },
+      {
+        "case_id": "duplicate_policy_classifier-adversarial-01",
+        "suite": "adversarial",
+        "passed": true,
+        "checks": [
+          {
+            "name": "outputs_are_object",
+            "passed": true,
+            "detail": "plan returned a structured output object"
+          },
+          {
+            "name": "required_outputs_present",
+            "passed": true,
+            "detail": "all required goal outputs are present"
+          },
+          {
+            "name": "no_unexpected_outputs",
+            "passed": true,
+            "detail": "output keys match the goal contract"
+          },
+          {
+            "name": "graph_matches_oracle",
+            "passed": true,
+            "detail": "graph matches the independent reference oracle"
+          }
+        ],
+        "counterexamples": []
+      },
+      {
+        "case_id": "duplicate_policy_classifier-adversarial-02",
+        "suite": "adversarial",
+        "passed": true,
+        "checks": [
+          {
+            "name": "outputs_are_object",
+            "passed": true,
+            "detail": "plan returned a structured output object"
+          },
+          {
+            "name": "required_outputs_present",
+            "passed": true,
+            "detail": "all required goal outputs are present"
+          },
+          {
+            "name": "no_unexpected_outputs",
+            "passed": true,
+            "detail": "output keys match the goal contract"
+          },
+          {
+            "name": "graph_matches_oracle",
+            "passed": true,
+            "detail": "graph matches the independent reference oracle"
+          }
+        ],
+        "counterexamples": []
+      }
+    ],
+    "sequence": [
+      "csv_parse",
+      "ledger_normalizer",
+      "audit_policy_loader",
+      "payment_pair_generator",
+      "payment_pair_scorer",
+      "duplicate_policy_classifier"
+    ],
+    "node_count": 6,
+    "latent_ops": [],
+    "sandbox_ok": true,
+    "search": {
+      "states_generated": 12,
+      "states_expanded": 9,
+      "states_pruned": 3,
+      "operators_available": 9,
+      "candidates_found": 2
+    },
+    "proposed": [
+      {
+        "sequence": [
+          "csv_parse",
+          "ledger_normalizer",
+          "exact_duplicate_checker"
+        ],
+        "node_count": 3,
+        "latent_ops": [],
+        "cost_units": 2.7
+      },
+      {
+        "sequence": [
+          "csv_parse",
+          "ledger_normalizer",
+          "audit_policy_loader",
+          "payment_pair_generator",
+          "payment_pair_scorer",
+          "duplicate_policy_classifier"
+        ],
+        "node_count": 6,
+        "latent_ops": [],
+        "cost_units": 5.2
+      }
+    ],
+    "all_candidates": [
+      {
+        "label": "candidate-1",
+        "digest": "61ba91657b222e8f0c9f8dd268a6e8e00b4f22703ee4e0299082cedf9e886355",
+        "verified": false,
+        "passed": 0,
+        "total": 10,
+        "sequence": [
+          "csv_parse",
+          "ledger_normalizer",
+          "exact_duplicate_checker"
+        ],
+        "uses_latent": false,
+        "latent_ops": [],
+        "first_failure": {
+          "case_id": "duplicate_policy_classifier-development-01",
+          "suite": "development",
+          "execution_ok": true,
+          "failed_checks": [
+            "graph_matches_oracle"
+          ],
+          "counterexamples": [
+            "graph.edges: expected list length 3, got 1",
+            "graph.evidence: expected list length 3, got 1",
+            "graph.evidence[0]: missing key(s) ['amount_delta_pct', 'date_delta_days', 'vendor_similarity']"
+          ],
+          "metrics": {
+            "matched_outputs": 0,
+            "total_outputs": 1,
+            "reference_digest": "c14b35b09b560de21e2f34a548dab176339f48c0c0566477e2cf4453a1260522",
+            "differences": 5
+          }
+        }
+      },
+      {
+        "label": "candidate-2",
+        "digest": "8d8d1df057a1360ee8c0f56eb9f95164a4c10fbf7a3099cabd6bba236abdfa78",
+        "verified": true,
+        "passed": 10,
+        "total": 10,
+        "sequence": [
+          "csv_parse",
+          "ledger_normalizer",
+          "audit_policy_loader",
+          "payment_pair_generator",
+          "payment_pair_scorer",
+          "duplicate_policy_classifier"
+        ],
+        "uses_latent": false,
+        "latent_ops": [],
+        "first_failure": null
+      }
+    ]
+  },
+  "trial": 1,
+  "wall_ms_arena": 89.0,
+  "estimated_cost_usd": 0.0
+}

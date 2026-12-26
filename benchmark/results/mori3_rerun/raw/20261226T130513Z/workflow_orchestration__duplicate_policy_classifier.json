@@ -1,0 +1,480 @@
+{
+  "method": "workflow_orchestration",
+  "goal_id": "duplicate_policy_classifier",
+  "goal_title": "Classify duplicate payment links under an explicit audit policy",
+  "goal_short_title": "Duplicate policy classifier",
+  "goal_family": "Audit",
+  "available": true,
+  "verified": false,
+  "visible_only_success": false,
+  "classification": null,
+  "certified": false,
+  "candidates_proposed": 1,
+  "valid_plans": 1,
+  "invalid_plans": 0,
+  "verified_plans": 0,
+  "tests_passed": 0,
+  "tests_total": 10,
+  "pass_rate": 0.0,
+  "suite_counts": {
+    "development": 2,
+    "public": 3,
+    "heldout": 3,
+    "adversarial": 2
+  },
+  "suites": {
+    "development": {
+      "passed": 0,
+      "total": 2
+    },
+    "public": {
+      "passed": 0,
+      "total": 3
+    },
+    "heldout": {
+      "passed": 0,
+      "total": 3
+    },
+    "adversarial": {
+      "passed": 0,
+      "total": 2
+    }
+  },
+  "search_ms": 2.966,
+  "execution_ms": 112.11,
+  "total_ms": 115.07,
+  "states_expanded": null,
+  "llm_ms": null,
+  "llm_tokens": null,
+  "peak_rss_bytes": 31637504,
+  "uses_latent": false,
+  "failures": [
+    "graph.edges: expected list length 3, got 1",
+    "graph.evidence: expected list length 3, got 1",
+    "graph.evidence[0]: missing key(s) ['amount_delta_pct', 'date_delta_days', 'vendor_similarity']"
+  ],
+  "notes": "Advertised-only workflow chain was bound and executed, but failed validation.",
+  "details": {
+    "trace": [
+      {
+        "depth": 1,
+        "operator": "csv_parse",
+        "relevance": -0.03,
+        "type_gain": 0,
+        "delta_score": -0.03
+      },
+      {
+        "depth": 2,
+        "operator": "ledger_normalizer",
+        "relevance": 1.967,
+        "type_gain": 1,
+        "delta_score": 2.717
+      },
+      {
+        "depth": 3,
+        "operator": "exact_duplicate_checker",
+        "relevance": 9.982,
+        "type_gain": 1,
+        "delta_score": 10.732
+      }
+    ],
+    "proposed_sequence": [
+      "csv_parse",
+      "ledger_normalizer",
+      "exact_duplicate_checker"
+    ],
+    "cases": [
+      {
+        "case_id": "duplicate_policy_classifier-development-01",
+        "suite": "development",
+        "passed": false,
+        "checks": [
+          {
+            "name": "outputs_are_object",
+            "passed": true,
+            "detail": "plan returned a structured output object"
+          },
+          {
+            "name": "required_outputs_present",
+            "passed": true,
+            "detail": "all required goal outputs are present"
+          },
+          {
+            "name": "no_unexpected_outputs",
+            "passed": true,
+            "detail": "output keys match the goal contract"
+          },
+          {
+            "name": "graph_matches_oracle",
+            "passed": false,
+            "detail": "graph.edges: expected list length 3, got 1"
+          }
+        ],
+        "counterexamples": [
+          "graph.edges: expected list length 3, got 1",
+          "graph.evidence: expected list length 3, got 1",
+          "graph.evidence[0]: missing key(s) ['amount_delta_pct', 'date_delta_days', 'vendor_similarity']",
+          "graph.evidence[0].rule: expected string 'same_invoice', got 'exact_vendor_invoice_amount'",
+          "graph.n_edges: expected 3, got 1"
+        ]
+      },
+      {
+        "case_id": "duplicate_policy_classifier-development-02",
+        "suite": "development",
+        "passed": false,
+        "checks": [
+          {
+            "name": "outputs_are_object",
+            "passed": true,
+            "detail": "plan returned a structured output object"
+          },
+          {
+            "name": "required_outputs_present",
+            "passed": true,
+            "detail": "all required goal outputs are present"
+          },
+          {
+            "name": "no_unexpected_outputs",
+            "passed": true,
+            "detail": "output keys match the goal contract"
+          },
+          {
+            "name": "graph_matches_oracle",
+            "passed": false,
+            "detail": "graph.edges: expected list length 3, got 1"
+          }
+        ],
+        "counterexamples": [
+          "graph.edges: expected list length 3, got 1",
+          "graph.evidence: expected list length 3, got 1",
+          "graph.evidence[0]: missing key(s) ['amount_delta_pct', 'date_delta_days', 'vendor_similarity']",
+          "graph.evidence[0].rule: expected string 'same_invoice', got 'exact_vendor_invoice_amount'",
+          "graph.n_edges: expected 3, got 1"
+        ]
+      },
+      {
+        "case_id": "duplicate_policy_classifier-public-01",
+        "suite": "public",
+        "passed": false,
+        "checks": [
+          {
+            "name": "outputs_are_object",
+            "passed": true,
+            "detail": "plan returned a structured output object"
+          },
+          {
+            "name": "required_outputs_present",
+            "passed": true,
+            "detail": "all required goal outputs are present"
+          },
+          {
+            "name": "no_unexpected_outputs",
+            "passed": true,
+            "detail": "output keys match the goal contract"
+          },
+          {
+            "name": "graph_matches_oracle",
+            "passed": false,
+            "detail": "graph.edges: expected list length 3, got 1"
+          }
+        ],
+        "counterexamples": [
+          "graph.edges: expected list length 3, got 1",
+          "graph.evidence: expected list length 3, got 1",
+          "graph.evidence[0]: missing key(s) ['amount_delta_pct', 'date_delta_days', 'vendor_similarity']",
+          "graph.evidence[0].rule: expected string 'same_invoice', got 'exact_vendor_invoice_amount'",
+          "graph.n_edges: expected 3, got 1"
+        ]
+      },
+      {
+        "case_id": "duplicate_policy_classifier-public-02",
+        "suite": "public",
+        "passed": false,
+        "checks": [
+          {
+            "name": "outputs_are_object",
+            "passed": true,
+            "detail": "plan returned a structured output object"
+          },
+          {
+            "name": "required_outputs_present",
+            "passed": true,
+            "detail": "all required goal outputs are present"
+          },
+          {
+            "name": "no_unexpected_outputs",
+            "passed": true,
+            "detail": "output keys match the goal contract"
+          },
+          {
+            "name": "graph_matches_oracle",
+            "passed": false,
+            "detail": "graph.edges: expected list length 3, got 1"
+          }
+        ],
+        "counterexamples": [
+          "graph.edges: expected list length 3, got 1",
+          "graph.evidence: expected list length 3, got 1",
+          "graph.evidence[0]: missing key(s) ['amount_delta_pct', 'date_delta_days', 'vendor_similarity']",
+          "graph.evidence[0].rule: expected string 'same_invoice', got 'exact_vendor_invoice_amount'",
+          "graph.n_edges: expected 3, got 1"
+        ]
+      },
+      {
+        "case_id": "duplicate_policy_classifier-public-03",
+        "suite": "public",
+        "passed": false,
+        "checks": [
+          {
+            "name": "outputs_are_object",
+            "passed": true,
+            "detail": "plan returned a structured output object"
+          },
+          {
+            "name": "required_outputs_present",
+            "passed": true,
+            "detail": "all required goal outputs are present"
+          },
+          {
+            "name": "no_unexpected_outputs",
+            "passed": true,
+            "detail": "output keys match the goal contract"
+          },
+          {
+            "name": "graph_matches_oracle",
+            "passed": false,
+            "detail": "graph.edges: expected list length 3, got 1"
+          }
+        ],
+        "counterexamples": [
+          "graph.edges: expected list length 3, got 1",
+          "graph.evidence: expected list length 3, got 1",
+          "graph.evidence[0]: missing key(s) ['amount_delta_pct', 'date_delta_days', 'vendor_similarity']",
+          "graph.evidence[0].rule: expected string 'same_invoice', got 'exact_vendor_invoice_amount'",
+          "graph.n_edges: expected 3, got 1"
+        ]
+      },
+      {
+        "case_id": "duplicate_policy_classifier-heldout-01",
+        "suite": "heldout",
+        "passed": false,
+        "checks": [
+          {
+            "name": "outputs_are_object",
+            "passed": true,
+            "detail": "plan returned a structured output object"
+          },
+          {
+            "name": "required_outputs_present",
+            "passed": true,
+            "detail": "all required goal outputs are present"
+          },
+          {
+            "name": "no_unexpected_outputs",
+            "passed": true,
+            "detail": "output keys match the goal contract"
+          },
+          {
+            "name": "graph_matches_oracle",
+            "passed": false,
+            "detail": "graph.edges: expected list length 3, got 1"
+          }
+        ],
+        "counterexamples": [
+          "graph.edges: expected list length 3, got 1",
+          "graph.evidence: expected list length 3, got 1",
+          "graph.evidence[0]: missing key(s) ['amount_delta_pct', 'date_delta_days', 'vendor_similarity']",
+          "graph.evidence[0].rule: expected string 'same_invoice', got 'exact_vendor_invoice_amount'",
+          "graph.n_edges: expected 3, got 1"
+        ]
+      },
+      {
+        "case_id": "duplicate_policy_classifier-heldout-02",
+        "suite": "heldout",
+        "passed": false,
+        "checks": [
+          {
+            "name": "outputs_are_object",
+            "passed": true,
+            "detail": "plan returned a structured output object"
+          },
+          {
+            "name": "required_outputs_present",
+            "passed": true,
+            "detail": "all required goal outputs are present"
+          },
+          {
+            "name": "no_unexpected_outputs",
+            "passed": true,
+            "detail": "output keys match the goal contract"
+          },
+          {
+            "name": "graph_matches_oracle",
+            "passed": false,
+            "detail": "graph.edges: expected list length 3, got 1"
+          }
+        ],
+        "counterexamples": [
+          "graph.edges: expected list length 3, got 1",
+          "graph.evidence: expected list length 3, got 1",
+          "graph.evidence[0]: missing key(s) ['amount_delta_pct', 'date_delta_days', 'vendor_similarity']",
+          "graph.evidence[0].rule: expected string 'same_invoice', got 'exact_vendor_invoice_amount'",
+          "graph.n_edges: expected 3, got 1"
+        ]
+      },
+      {
+        "case_id": "duplicate_policy_classifier-heldout-03",
+        "suite": "heldout",
+        "passed": false,
+        "checks": [
+          {
+            "name": "outputs_are_object",
+            "passed": true,
+            "detail": "plan returned a structured output object"
+          },
+          {
+            "name": "required_outputs_present",
+            "passed": true,
+            "detail": "all required goal outputs are present"
+          },
+          {
+            "name": "no_unexpected_outputs",
+            "passed": true,
+            "detail": "output keys match the goal contract"
+          },
+          {
+            "name": "graph_matches_oracle",
+            "passed": false,
+            "detail": "graph.edges: expected list length 3, got 1"
+          }
+        ],
+        "counterexamples": [
+          "graph.edges: expected list length 3, got 1",
+          "graph.evidence: expected list length 3, got 1",
+          "graph.evidence[0]: missing key(s) ['amount_delta_pct', 'date_delta_days', 'vendor_similarity']",
+          "graph.evidence[0].rule: expected string 'same_invoice', got 'exact_vendor_invoice_amount'",
+          "graph.n_edges: expected 3, got 1"
+        ]
+      },
+      {
+        "case_id": "duplicate_policy_classifier-adversarial-01",
+        "suite": "adversarial",
+        "passed": false,
+        "checks": [
+          {
+            "name": "outputs_are_object",
+            "passed": true,
+            "detail": "plan returned a structured output object"
+          },
+          {
+            "name": "required_outputs_present",
+            "passed": true,
+            "detail": "all required goal outputs are present"
+          },
+          {
+            "name": "no_unexpected_outputs",
+            "passed": true,
+            "detail": "output keys match the goal contract"
+          },
+          {
+            "name": "graph_matches_oracle",
+            "passed": false,
+            "detail": "graph.evidence[0]: missing key(s) ['amount_delta_pct', 'date_delta_days', 'vendor_similarity']"
+          }
+        ],
+        "counterexamples": [
+          "graph.evidence[0]: missing key(s) ['amount_delta_pct', 'date_delta_days', 'vendor_similarity']",
+          "graph.evidence[0].rule: expected string 'same_invoice', got 'exact_vendor_invoice_amount'"
+        ]
+      },
+      {
+        "case_id": "duplicate_policy_classifier-adversarial-02",
+        "suite": "adversarial",
+        "passed": false,
+        "checks": [
+          {
+            "name": "outputs_are_object",
+            "passed": true,
+            "detail": "plan returned a structured output object"
+          },
+          {
+            "name": "required_outputs_present",
+            "passed": true,
+            "detail": "all required goal outputs are present"
+          },
+          {
+            "name": "no_unexpected_outputs",
+            "passed": true,
+            "detail": "output keys match the goal contract"
+          },
+          {
+            "name": "graph_matches_oracle",
+            "passed": false,
+            "detail": "graph.evidence[0]: missing key(s) ['amount_delta_pct', 'date_delta_days', 'vendor_similarity']"
+          }
+        ],
+        "counterexamples": [
+          "graph.evidence[0]: missing key(s) ['amount_delta_pct', 'date_delta_days', 'vendor_similarity']",
+          "graph.evidence[0].rule: expected string 'same_invoice', got 'exact_vendor_invoice_amount'"
+        ]
+      }
+    ],
+    "sequence": [
+      "csv_parse",
+      "ledger_normalizer",
+      "exact_duplicate_checker"
+    ],
+    "node_count": 3,
+    "latent_ops": [],
+    "sandbox_ok": true,
+    "binding": {
+      "ok": true,
+      "plan": {
+        "nodes": [
+          {
+            "id": "n0",
+            "component_id": "csv_parse",
+            "mode": "surface",
+            "op_key": "csv_parse",
+            "inputs": {
+              "raw": "input:ledger"
+            },
+            "params": {}
+          },
+          {
+            "id": "n1",
+            "component_id": "ledger_normalizer",
+            "mode": "surface",
+            "op_key": "ledger_normalizer",
+            "inputs": {
+              "table": "n0:table"
+            },
+            "params": {}
+          },
+          {
+            "id": "n2",
+            "component_id": "exact_duplicate_checker",
+            "mode": "surface",
+            "op_key": "exact_duplicate_checker",
+            "inputs": {
+              "ledger": "n1:ledger"
+            },
+            "params": {}
+          }
+        ],
+        "outputs": {
+          "graph": "n2:graph"
+        }
+      },
+      "error": null,
+      "sequence": [
+        "csv_parse",
+        "ledger_normalizer",
+        "exact_duplicate_checker"
+      ],
+      "node_count": 3,
+      "notes": []
+    },
+    "digest": "61ba91657b222e8f0c9f8dd268a6e8e00b4f22703ee4e0299082cedf9e886355"
+  }
+}

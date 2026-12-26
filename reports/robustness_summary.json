@@ -1,0 +1,1791 @@
+{
+  "schema": "mori.evidence.robustness_summary.v1",
+  "seed": 20261226,
+  "per_category": 2,
+  "goals_total": 48,
+  "rows": [
+    {
+      "goal_id": "energy",
+      "run_id": "run_fe7aa9428b7844a0",
+      "experiment_id": "rob_20261226130709_77129e50",
+      "available": false,
+      "distributions_tested": [],
+      "cases_generated": 0,
+      "cases_executed": 0,
+      "passed": 0,
+      "failed": 0,
+      "pass_rate": null,
+      "wilson_95_ci": null,
+      "failure_categories": {},
+      "fresh_worker_reproducible": true,
+      "cross_platform": false,
+      "declared_replay_cases": 11,
+      "declared_replay_reproducible": true,
+      "replay_reproducible": true,
+      "replay_mismatches": [],
+      "unavailable": [
+        {
+          "component": "perturbation_generation",
+          "status": "unavailable",
+          "reason": "This hand-authored goal does not expose a parameterised generator plus independent oracle that recomputes expectations from mutated raw inputs. Semantic perturbation is reported unavailable instead of testing against stale expectations."
+        }
+      ],
+      "limitations": [
+        "Results are scoped to the tested mutation families, seeds and declared generator distributions; no out-of-distribution robustness is claimed.",
+        "Core hand-authored goals expose no parameterised generator + independent oracle for semantic mutation; perturbation is reported unavailable for them.",
+        "Cross-platform reproducibility is unavailable in a single-platform run.",
+        "Passing robustness probes is empirical evidence, not a correctness proof."
+      ]
+    },
+    {
+      "goal_id": "features",
+      "run_id": "run_2ef640d1f89a4838",
+      "experiment_id": "rob_20261226130712_b6cf2fa8",
+      "available": false,
+      "distributions_tested": [],
+      "cases_generated": 0,
+      "cases_executed": 0,
+      "passed": 0,
+      "failed": 0,
+      "pass_rate": null,
+      "wilson_95_ci": null,
+      "failure_categories": {},
+      "fresh_worker_reproducible": true,
+      "cross_platform": false,
+      "declared_replay_cases": 10,
+      "declared_replay_reproducible": true,
+      "replay_reproducible": true,
+      "replay_mismatches": [],
+      "unavailable": [
+        {
+          "component": "perturbation_generation",
+          "status": "unavailable",
+          "reason": "This hand-authored goal does not expose a parameterised generator plus independent oracle that recomputes expectations from mutated raw inputs. Semantic perturbation is reported unavailable instead of testing against stale expectations."
+        }
+      ],
+      "limitations": [
+        "Results are scoped to the tested mutation families, seeds and declared generator distributions; no out-of-distribution robustness is claimed.",
+        "Core hand-authored goals expose no parameterised generator + independent oracle for semantic mutation; perturbation is reported unavailable for them.",
+        "Cross-platform reproducibility is unavailable in a single-platform run.",
+        "Passing robustness probes is empirical evidence, not a correctness proof."
+      ]
+    },
+    {
+      "goal_id": "sensors",
+      "run_id": "run_27841ea8ffc94347",
+      "experiment_id": "rob_20261226130716_429be6f5",
+      "available": false,
+      "distributions_tested": [],
+      "cases_generated": 0,
+      "cases_executed": 0,
+      "passed": 0,
+      "failed": 0,
+      "pass_rate": null,
+      "wilson_95_ci": null,
+      "failure_categories": {},
+      "fresh_worker_reproducible": true,
+      "cross_platform": false,
+      "declared_replay_cases": 11,
+      "declared_replay_reproducible": true,
+      "replay_reproducible": true,
+      "replay_mismatches": [],
+      "unavailable": [
+        {
+          "component": "perturbation_generation",
+          "status": "unavailable",
+          "reason": "This hand-authored goal does not expose a parameterised generator plus independent oracle that recomputes expectations from mutated raw inputs. Semantic perturbation is reported unavailable instead of testing against stale expectations."
+        }
+      ],
+      "limitations": [
+        "Results are scoped to the tested mutation families, seeds and declared generator distributions; no out-of-distribution robustness is claimed.",
+        "Core hand-authored goals expose no parameterised generator + independent oracle for semantic mutation; perturbation is reported unavailable for them.",
+        "Cross-platform reproducibility is unavailable in a single-platform run.",
+        "Passing robustness probes is empirical evidence, not a correctness proof."
+      ]
+    },
+    {
+      "goal_id": "audit",
+      "run_id": "run_42f22095828f405a",
+      "experiment_id": "rob_20261226130719_4ea5a655",
+      "available": false,
+      "distributions_tested": [],
+      "cases_generated": 0,
+      "cases_executed": 0,
+      "passed": 0,
+      "failed": 0,
+      "pass_rate": null,
+      "wilson_95_ci": null,
+      "failure_categories": {},
+      "fresh_worker_reproducible": true,
+      "cross_platform": false,
+      "declared_replay_cases": 11,
+      "declared_replay_reproducible": true,
+      "replay_reproducible": true,
+      "replay_mismatches": [],
+      "unavailable": [
+        {
+          "component": "perturbation_generation",
+          "status": "unavailable",
+          "reason": "This hand-authored goal does not expose a parameterised generator plus independent oracle that recomputes expectations from mutated raw inputs. Semantic perturbation is reported unavailable instead of testing against stale expectations."
+        }
+      ],
+      "limitations": [
+        "Results are scoped to the tested mutation families, seeds and declared generator distributions; no out-of-distribution robustness is claimed.",
+        "Core hand-authored goals expose no parameterised generator + independent oracle for semantic mutation; perturbation is reported unavailable for them.",
+        "Cross-platform reproducibility is unavailable in a single-platform run.",
+        "Passing robustness probes is empirical evidence, not a correctness proof."
+      ]
+    },
+    {
+      "goal_id": "csv_parse",
+      "run_id": "run_120c9523500c46ff",
+      "experiment_id": "rob_20261226130720_748c472b",
+      "available": true,
+      "distributions_tested": [
+        "fresh_seed",
+        "noise",
+        "outlier",
+        "boundary",
+        "missing_data",
+        "distribution_shift"
+      ],
+      "cases_generated": 12,
+      "cases_executed": 12,
+      "passed": 10,
+      "failed": 2,
+      "pass_rate": 0.8333,
+      "wilson_95_ci": [
+        0.552,
+        0.953
+      ],
+      "failure_categories": {
+        "execution_error": 1,
+        "precondition_violation": 1
+      },
+      "fresh_worker_reproducible": true,
+      "cross_platform": false,
+      "declared_replay_cases": 11,
+      "declared_replay_reproducible": true,
+      "replay_reproducible": true,
+      "replay_mismatches": [],
+      "unavailable": [],
+      "limitations": [
+        "Results are scoped to the tested mutation families, seeds and declared generator distributions; no out-of-distribution robustness is claimed.",
+        "Core hand-authored goals expose no parameterised generator + independent oracle for semantic mutation; perturbation is reported unavailable for them.",
+        "Cross-platform reproducibility is unavailable in a single-platform run.",
+        "Passing robustness probes is empirical evidence, not a correctness proof."
+      ]
+    },
+    {
+      "goal_id": "csv_dedupe",
+      "run_id": "run_d561d18e68694bd0",
+      "experiment_id": "rob_20261226130722_46468602",
+      "available": true,
+      "distributions_tested": [
+        "fresh_seed",
+        "noise",
+        "outlier",
+        "boundary",
+        "missing_data",
+        "distribution_shift"
+      ],
+      "cases_generated": 12,
+      "cases_executed": 12,
+      "passed": 10,
+      "failed": 2,
+      "pass_rate": 0.8333,
+      "wilson_95_ci": [
+        0.552,
+        0.953
+      ],
+      "failure_categories": {
+        "execution_error": 1,
+        "precondition_violation": 1
+      },
+      "fresh_worker_reproducible": true,
+      "cross_platform": false,
+      "declared_replay_cases": 11,
+      "declared_replay_reproducible": true,
+      "replay_reproducible": true,
+      "replay_mismatches": [],
+      "unavailable": [],
+      "limitations": [
+        "Results are scoped to the tested mutation families, seeds and declared generator distributions; no out-of-distribution robustness is claimed.",
+        "Core hand-authored goals expose no parameterised generator + independent oracle for semantic mutation; perturbation is reported unavailable for them.",
+        "Cross-platform reproducibility is unavailable in a single-platform run.",
+        "Passing robustness probes is empirical evidence, not a correctness proof."
+      ]
+    },
+    {
+      "goal_id": "csv_sort",
+      "run_id": "run_49c449c9b5324a24",
+      "experiment_id": "rob_20261226130723_faed7a38",
+      "available": true,
+      "distributions_tested": [
+        "fresh_seed",
+        "noise",
+        "outlier",
+        "boundary",
+        "missing_data",
+        "distribution_shift"
+      ],
+      "cases_generated": 12,
+      "cases_executed": 12,
+      "passed": 10,
+      "failed": 2,
+      "pass_rate": 0.8333,
+      "wilson_95_ci": [
+        0.552,
+        0.953
+      ],
+      "failure_categories": {
+        "execution_error": 1,
+        "precondition_violation": 1
+      },
+      "fresh_worker_reproducible": true,
+      "cross_platform": false,
+      "declared_replay_cases": 10,
+      "declared_replay_reproducible": true,
+      "replay_reproducible": true,
+      "replay_mismatches": [],
+      "unavailable": [],
+      "limitations": [
+        "Results are scoped to the tested mutation families, seeds and declared generator distributions; no out-of-distribution robustness is claimed.",
+        "Core hand-authored goals expose no parameterised generator + independent oracle for semantic mutation; perturbation is reported unavailable for them.",
+        "Cross-platform reproducibility is unavailable in a single-platform run.",
+        "Passing robustness probes is empirical evidence, not a correctness proof."
+      ]
+    },
+    {
+      "goal_id": "text_normalize",
+      "run_id": "run_37cade8d120446be",
+      "experiment_id": "rob_20261226130724_d4d7c245",
+      "available": true,
+      "distributions_tested": [
+        "fresh_seed",
+        "noise",
+        "outlier",
+        "boundary",
+        "distribution_shift"
+      ],
+      "cases_generated": 10,
+      "cases_executed": 10,
+      "passed": 10,
+      "failed": 0,
+      "pass_rate": 1.0,
+      "wilson_95_ci": [
+        0.7225,
+        1.0
+      ],
+      "failure_categories": {},
+      "fresh_worker_reproducible": true,
+      "cross_platform": false,
+      "declared_replay_cases": 10,
+      "declared_replay_reproducible": true,
+      "replay_reproducible": true,
+      "replay_mismatches": [],
+      "unavailable": [],
+      "limitations": [
+        "Results are scoped to the tested mutation families, seeds and declared generator distributions; no out-of-distribution robustness is claimed.",
+        "Core hand-authored goals expose no parameterised generator + independent oracle for semantic mutation; perturbation is reported unavailable for them.",
+        "Cross-platform reproducibility is unavailable in a single-platform run.",
+        "Passing robustness probes is empirical evidence, not a correctness proof."
+      ]
+    },
+    {
+      "goal_id": "levenshtein_similarity",
+      "run_id": "run_71bdf16077a44601",
+      "experiment_id": "rob_20261226130726_093836a5",
+      "available": true,
+      "distributions_tested": [
+        "fresh_seed",
+        "noise",
+        "outlier",
+        "boundary",
+        "distribution_shift"
+      ],
+      "cases_generated": 10,
+      "cases_executed": 10,
+      "passed": 10,
+      "failed": 0,
+      "pass_rate": 1.0,
+      "wilson_95_ci": [
+        0.7225,
+        1.0
+      ],
+      "failure_categories": {},
+      "fresh_worker_reproducible": true,
+      "cross_platform": false,
+      "declared_replay_cases": 10,
+      "declared_replay_reproducible": true,
+      "replay_reproducible": true,
+      "replay_mismatches": [],
+      "unavailable": [],
+      "limitations": [
+        "Results are scoped to the tested mutation families, seeds and declared generator distributions; no out-of-distribution robustness is claimed.",
+        "Core hand-authored goals expose no parameterised generator + independent oracle for semantic mutation; perturbation is reported unavailable for them.",
+        "Cross-platform reproducibility is unavailable in a single-platform run.",
+        "Passing robustness probes is empirical evidence, not a correctness proof."
+      ]
+    },
+    {
+      "goal_id": "top_k_select",
+      "run_id": "run_42e5f95d0fc845e8",
+      "experiment_id": "rob_20261226130728_a9092d1e",
+      "available": true,
+      "distributions_tested": [
+        "fresh_seed",
+        "noise",
+        "outlier",
+        "boundary",
+        "missing_data",
+        "distribution_shift"
+      ],
+      "cases_generated": 12,
+      "cases_executed": 12,
+      "passed": 12,
+      "failed": 0,
+      "pass_rate": 1.0,
+      "wilson_95_ci": [
+        0.7575,
+        1.0
+      ],
+      "failure_categories": {},
+      "fresh_worker_reproducible": true,
+      "cross_platform": false,
+      "declared_replay_cases": 10,
+      "declared_replay_reproducible": true,
+      "replay_reproducible": true,
+      "replay_mismatches": [],
+      "unavailable": [],
+      "limitations": [
+        "Results are scoped to the tested mutation families, seeds and declared generator distributions; no out-of-distribution robustness is claimed.",
+        "Core hand-authored goals expose no parameterised generator + independent oracle for semantic mutation; perturbation is reported unavailable for them.",
+        "Cross-platform reproducibility is unavailable in a single-platform run.",
+        "Passing robustness probes is empirical evidence, not a correctness proof."
+      ]
+    },
+    {
+      "goal_id": "linear_regression",
+      "run_id": "run_80bc42166a5f471f",
+      "experiment_id": "rob_20261226130730_d48c8616",
+      "available": true,
+      "distributions_tested": [
+        "fresh_seed",
+        "noise",
+        "outlier",
+        "boundary",
+        "distribution_shift"
+      ],
+      "cases_generated": 10,
+      "cases_executed": 10,
+      "passed": 10,
+      "failed": 0,
+      "pass_rate": 1.0,
+      "wilson_95_ci": [
+        0.7225,
+        1.0
+      ],
+      "failure_categories": {},
+      "fresh_worker_reproducible": true,
+      "cross_platform": false,
+      "declared_replay_cases": 11,
+      "declared_replay_reproducible": true,
+      "replay_reproducible": true,
+      "replay_mismatches": [],
+      "unavailable": [],
+      "limitations": [
+        "Results are scoped to the tested mutation families, seeds and declared generator distributions; no out-of-distribution robustness is claimed.",
+        "Core hand-authored goals expose no parameterised generator + independent oracle for semantic mutation; perturbation is reported unavailable for them.",
+        "Cross-platform reproducibility is unavailable in a single-platform run.",
+        "Passing robustness probes is empirical evidence, not a correctness proof."
+      ]
+    },
+    {
+      "goal_id": "ridge_regression",
+      "run_id": "run_62502c24bc934a6b",
+      "experiment_id": "rob_20261226130731_24511b8f",
+      "available": true,
+      "distributions_tested": [
+        "fresh_seed",
+        "noise",
+        "outlier",
+        "boundary",
+        "distribution_shift"
+      ],
+      "cases_generated": 10,
+      "cases_executed": 10,
+      "passed": 10,
+      "failed": 0,
+      "pass_rate": 1.0,
+      "wilson_95_ci": [
+        0.7225,
+        1.0
+      ],
+      "failure_categories": {},
+      "fresh_worker_reproducible": true,
+      "cross_platform": false,
+      "declared_replay_cases": 11,
+      "declared_replay_reproducible": true,
+      "replay_reproducible": true,
+      "replay_mismatches": [],
+      "unavailable": [],
+      "limitations": [
+        "Results are scoped to the tested mutation families, seeds and declared generator distributions; no out-of-distribution robustness is claimed.",
+        "Core hand-authored goals expose no parameterised generator + independent oracle for semantic mutation; perturbation is reported unavailable for them.",
+        "Cross-platform reproducibility is unavailable in a single-platform run.",
+        "Passing robustness probes is empirical evidence, not a correctness proof."
+      ]
+    },
+    {
+      "goal_id": "bootstrap_ci",
+      "run_id": "run_5092009c850449b8",
+      "experiment_id": "rob_20261226130733_f666aa6f",
+      "available": true,
+      "distributions_tested": [
+        "fresh_seed",
+        "noise",
+        "outlier",
+        "boundary",
+        "missing_data",
+        "distribution_shift"
+      ],
+      "cases_generated": 12,
+      "cases_executed": 12,
+      "passed": 10,
+      "failed": 2,
+      "pass_rate": 0.8333,
+      "wilson_95_ci": [
+        0.552,
+        0.953
+      ],
+      "failure_categories": {
+        "precondition_violation": 2
+      },
+      "fresh_worker_reproducible": true,
+      "cross_platform": false,
+      "declared_replay_cases": 10,
+      "declared_replay_reproducible": true,
+      "replay_reproducible": true,
+      "replay_mismatches": [],
+      "unavailable": [],
+      "limitations": [
+        "Results are scoped to the tested mutation families, seeds and declared generator distributions; no out-of-distribution robustness is claimed.",
+        "Core hand-authored goals expose no parameterised generator + independent oracle for semantic mutation; perturbation is reported unavailable for them.",
+        "Cross-platform reproducibility is unavailable in a single-platform run.",
+        "Passing robustness probes is empirical evidence, not a correctness proof."
+      ]
+    },
+    {
+      "goal_id": "pearson_correlation",
+      "run_id": "run_32b60effbeb54063",
+      "experiment_id": "rob_20261226130743_07a79000",
+      "available": true,
+      "distributions_tested": [
+        "fresh_seed",
+        "noise",
+        "outlier",
+        "boundary",
+        "distribution_shift"
+      ],
+      "cases_generated": 10,
+      "cases_executed": 10,
+      "passed": 10,
+      "failed": 0,
+      "pass_rate": 1.0,
+      "wilson_95_ci": [
+        0.7225,
+        1.0
+      ],
+      "failure_categories": {},
+      "fresh_worker_reproducible": true,
+      "cross_platform": false,
+      "declared_replay_cases": 10,
+      "declared_replay_reproducible": true,
+      "replay_reproducible": true,
+      "replay_mismatches": [],
+      "unavailable": [],
+      "limitations": [
+        "Results are scoped to the tested mutation families, seeds and declared generator distributions; no out-of-distribution robustness is claimed.",
+        "Core hand-authored goals expose no parameterised generator + independent oracle for semantic mutation; perturbation is reported unavailable for them.",
+        "Cross-platform reproducibility is unavailable in a single-platform run.",
+        "Passing robustness probes is empirical evidence, not a correctness proof."
+      ]
+    },
+    {
+      "goal_id": "spearman_correlation",
+      "run_id": "run_d005e34d46d540e0",
+      "experiment_id": "rob_20261226130752_1e17efd4",
+      "available": true,
+      "distributions_tested": [
+        "fresh_seed",
+        "noise",
+        "outlier",
+        "boundary",
+        "distribution_shift"
+      ],
+      "cases_generated": 10,
+      "cases_executed": 10,
+      "passed": 10,
+      "failed": 0,
+      "pass_rate": 1.0,
+      "wilson_95_ci": [
+        0.7225,
+        1.0
+      ],
+      "failure_categories": {},
+      "fresh_worker_reproducible": true,
+      "cross_platform": false,
+      "declared_replay_cases": 10,
+      "declared_replay_reproducible": true,
+      "replay_reproducible": true,
+      "replay_mismatches": [],
+      "unavailable": [],
+      "limitations": [
+        "Results are scoped to the tested mutation families, seeds and declared generator distributions; no out-of-distribution robustness is claimed.",
+        "Core hand-authored goals expose no parameterised generator + independent oracle for semantic mutation; perturbation is reported unavailable for them.",
+        "Cross-platform reproducibility is unavailable in a single-platform run.",
+        "Passing robustness probes is empirical evidence, not a correctness proof."
+      ]
+    },
+    {
+      "goal_id": "histogram",
+      "run_id": "run_a1eeb5f11fb64aa0",
+      "experiment_id": "rob_20261226130755_f0410191",
+      "available": true,
+      "distributions_tested": [
+        "fresh_seed",
+        "noise",
+        "outlier",
+        "boundary",
+        "distribution_shift"
+      ],
+      "cases_generated": 10,
+      "cases_executed": 10,
+      "passed": 10,
+      "failed": 0,
+      "pass_rate": 1.0,
+      "wilson_95_ci": [
+        0.7225,
+        1.0
+      ],
+      "failure_categories": {},
+      "fresh_worker_reproducible": true,
+      "cross_platform": false,
+      "declared_replay_cases": 10,
+      "declared_replay_reproducible": true,
+      "replay_reproducible": true,
+      "replay_mismatches": [],
+      "unavailable": [],
+      "limitations": [
+        "Results are scoped to the tested mutation families, seeds and declared generator distributions; no out-of-distribution robustness is claimed.",
+        "Core hand-authored goals expose no parameterised generator + independent oracle for semantic mutation; perturbation is reported unavailable for them.",
+        "Cross-platform reproducibility is unavailable in a single-platform run.",
+        "Passing robustness probes is empirical evidence, not a correctness proof."
+      ]
+    },
+    {
+      "goal_id": "fft_peaks",
+      "run_id": "run_6e691ff7f12d4f27",
+      "experiment_id": "rob_20261226130757_cd8eabda",
+      "available": true,
+      "distributions_tested": [
+        "fresh_seed",
+        "noise",
+        "outlier",
+        "boundary",
+        "missing_data",
+        "distribution_shift"
+      ],
+      "cases_generated": 12,
+      "cases_executed": 12,
+      "passed": 11,
+      "failed": 1,
+      "pass_rate": 0.9167,
+      "wilson_95_ci": [
+        0.6461,
+        0.9851
+      ],
+      "failure_categories": {
+        "precondition_violation": 1
+      },
+      "fresh_worker_reproducible": true,
+      "cross_platform": false,
+      "declared_replay_cases": 11,
+      "declared_replay_reproducible": true,
+      "replay_reproducible": true,
+      "replay_mismatches": [],
+      "unavailable": [],
+      "limitations": [
+        "Results are scoped to the tested mutation families, seeds and declared generator distributions; no out-of-distribution robustness is claimed.",
+        "Core hand-authored goals expose no parameterised generator + independent oracle for semantic mutation; perturbation is reported unavailable for them.",
+        "Cross-platform reproducibility is unavailable in a single-platform run.",
+        "Passing robustness probes is empirical evidence, not a correctness proof."
+      ]
+    },
+    {
+      "goal_id": "moving_average",
+      "run_id": "run_5baab420d6004873",
+      "experiment_id": "rob_20261226130758_e2985bf8",
+      "available": true,
+      "distributions_tested": [
+        "fresh_seed",
+        "noise",
+        "outlier",
+        "boundary",
+        "missing_data",
+        "distribution_shift"
+      ],
+      "cases_generated": 12,
+      "cases_executed": 12,
+      "passed": 11,
+      "failed": 1,
+      "pass_rate": 0.9167,
+      "wilson_95_ci": [
+        0.6461,
+        0.9851
+      ],
+      "failure_categories": {
+        "precondition_violation": 1
+      },
+      "fresh_worker_reproducible": true,
+      "cross_platform": false,
+      "declared_replay_cases": 11,
+      "declared_replay_reproducible": true,
+      "replay_reproducible": true,
+      "replay_mismatches": [],
+      "unavailable": [],
+      "limitations": [
+        "Results are scoped to the tested mutation families, seeds and declared generator distributions; no out-of-distribution robustness is claimed.",
+        "Core hand-authored goals expose no parameterised generator + independent oracle for semantic mutation; perturbation is reported unavailable for them.",
+        "Cross-platform reproducibility is unavailable in a single-platform run.",
+        "Passing robustness probes is empirical evidence, not a correctness proof."
+      ]
+    },
+    {
+      "goal_id": "zscore_standardize",
+      "run_id": "run_bc5e05ff64c64afd",
+      "experiment_id": "rob_20261226130800_9cf4928c",
+      "available": true,
+      "distributions_tested": [
+        "fresh_seed",
+        "noise",
+        "outlier",
+        "boundary",
+        "missing_data",
+        "distribution_shift"
+      ],
+      "cases_generated": 12,
+      "cases_executed": 12,
+      "passed": 12,
+      "failed": 0,
+      "pass_rate": 1.0,
+      "wilson_95_ci": [
+        0.7575,
+        1.0
+      ],
+      "failure_categories": {},
+      "fresh_worker_reproducible": true,
+      "cross_platform": false,
+      "declared_replay_cases": 10,
+      "declared_replay_reproducible": true,
+      "replay_reproducible": true,
+      "replay_mismatches": [],
+      "unavailable": [],
+      "limitations": [
+        "Results are scoped to the tested mutation families, seeds and declared generator distributions; no out-of-distribution robustness is claimed.",
+        "Core hand-authored goals expose no parameterised generator + independent oracle for semantic mutation; perturbation is reported unavailable for them.",
+        "Cross-platform reproducibility is unavailable in a single-platform run.",
+        "Passing robustness probes is empirical evidence, not a correctness proof."
+      ]
+    },
+    {
+      "goal_id": "pca_project",
+      "run_id": "run_f25311e1b56e4f7c",
+      "experiment_id": "rob_20261226130802_bf161577",
+      "available": true,
+      "distributions_tested": [
+        "fresh_seed",
+        "noise",
+        "outlier",
+        "boundary",
+        "distribution_shift"
+      ],
+      "cases_generated": 10,
+      "cases_executed": 10,
+      "passed": 10,
+      "failed": 0,
+      "pass_rate": 1.0,
+      "wilson_95_ci": [
+        0.7225,
+        1.0
+      ],
+      "failure_categories": {},
+      "fresh_worker_reproducible": true,
+      "cross_platform": false,
+      "declared_replay_cases": 10,
+      "declared_replay_reproducible": true,
+      "replay_reproducible": true,
+      "replay_mismatches": [],
+      "unavailable": [],
+      "limitations": [
+        "Results are scoped to the tested mutation families, seeds and declared generator distributions; no out-of-distribution robustness is claimed.",
+        "Core hand-authored goals expose no parameterised generator + independent oracle for semantic mutation; perturbation is reported unavailable for them.",
+        "Cross-platform reproducibility is unavailable in a single-platform run.",
+        "Passing robustness probes is empirical evidence, not a correctness proof."
+      ]
+    },
+    {
+      "goal_id": "kmeans_cluster",
+      "run_id": "run_94cbf84ff99e4cdc",
+      "experiment_id": "rob_20261226130804_a1e9519d",
+      "available": true,
+      "distributions_tested": [
+        "fresh_seed",
+        "noise",
+        "outlier",
+        "boundary",
+        "missing_data",
+        "distribution_shift"
+      ],
+      "cases_generated": 12,
+      "cases_executed": 12,
+      "passed": 12,
+      "failed": 0,
+      "pass_rate": 1.0,
+      "wilson_95_ci": [
+        0.7575,
+        1.0
+      ],
+      "failure_categories": {},
+      "fresh_worker_reproducible": true,
+      "cross_platform": false,
+      "declared_replay_cases": 10,
+      "declared_replay_reproducible": true,
+      "replay_reproducible": true,
+      "replay_mismatches": [],
+      "unavailable": [],
+      "limitations": [
+        "Results are scoped to the tested mutation families, seeds and declared generator distributions; no out-of-distribution robustness is claimed.",
+        "Core hand-authored goals expose no parameterised generator + independent oracle for semantic mutation; perturbation is reported unavailable for them.",
+        "Cross-platform reproducibility is unavailable in a single-platform run.",
+        "Passing robustness probes is empirical evidence, not a correctness proof."
+      ]
+    },
+    {
+      "goal_id": "cargo_knapsack",
+      "run_id": "run_17882a6adef943bd",
+      "experiment_id": "rob_20261226130805_df2e18c2",
+      "available": true,
+      "distributions_tested": [
+        "fresh_seed",
+        "noise",
+        "outlier",
+        "boundary",
+        "missing_data",
+        "distribution_shift"
+      ],
+      "cases_generated": 12,
+      "cases_executed": 12,
+      "passed": 12,
+      "failed": 0,
+      "pass_rate": 1.0,
+      "wilson_95_ci": [
+        0.7575,
+        1.0
+      ],
+      "failure_categories": {},
+      "fresh_worker_reproducible": true,
+      "cross_platform": false,
+      "declared_replay_cases": 11,
+      "declared_replay_reproducible": true,
+      "replay_reproducible": true,
+      "replay_mismatches": [],
+      "unavailable": [],
+      "limitations": [
+        "Results are scoped to the tested mutation families, seeds and declared generator distributions; no out-of-distribution robustness is claimed.",
+        "Core hand-authored goals expose no parameterised generator + independent oracle for semantic mutation; perturbation is reported unavailable for them.",
+        "Cross-platform reproducibility is unavailable in a single-platform run.",
+        "Passing robustness probes is empirical evidence, not a correctness proof."
+      ]
+    },
+    {
+      "goal_id": "cargo_latent_selection",
+      "run_id": "run_5f0d803004ca4c57",
+      "experiment_id": "rob_20261226130807_55fcd9fb",
+      "available": true,
+      "distributions_tested": [
+        "fresh_seed",
+        "noise",
+        "outlier",
+        "boundary",
+        "missing_data",
+        "distribution_shift"
+      ],
+      "cases_generated": 12,
+      "cases_executed": 12,
+      "passed": 12,
+      "failed": 0,
+      "pass_rate": 1.0,
+      "wilson_95_ci": [
+        0.7575,
+        1.0
+      ],
+      "failure_categories": {},
+      "fresh_worker_reproducible": true,
+      "cross_platform": false,
+      "declared_replay_cases": 11,
+      "declared_replay_reproducible": true,
+      "replay_reproducible": true,
+      "replay_mismatches": [],
+      "unavailable": [],
+      "limitations": [
+        "Results are scoped to the tested mutation families, seeds and declared generator distributions; no out-of-distribution robustness is claimed.",
+        "Core hand-authored goals expose no parameterised generator + independent oracle for semantic mutation; perturbation is reported unavailable for them.",
+        "Cross-platform reproducibility is unavailable in a single-platform run.",
+        "Passing robustness probes is empirical evidence, not a correctness proof."
+      ]
+    },
+    {
+      "goal_id": "viterbi_hmm",
+      "run_id": "run_c01abd6351cd4619",
+      "experiment_id": "rob_20261226130808_9c731de1",
+      "available": true,
+      "distributions_tested": [
+        "fresh_seed",
+        "noise",
+        "outlier",
+        "boundary",
+        "missing_data",
+        "distribution_shift"
+      ],
+      "cases_generated": 12,
+      "cases_executed": 12,
+      "passed": 12,
+      "failed": 0,
+      "pass_rate": 1.0,
+      "wilson_95_ci": [
+        0.7575,
+        1.0
+      ],
+      "failure_categories": {},
+      "fresh_worker_reproducible": true,
+      "cross_platform": false,
+      "declared_replay_cases": 10,
+      "declared_replay_reproducible": true,
+      "replay_reproducible": true,
+      "replay_mismatches": [],
+      "unavailable": [],
+      "limitations": [
+        "Results are scoped to the tested mutation families, seeds and declared generator distributions; no out-of-distribution robustness is claimed.",
+        "Core hand-authored goals expose no parameterised generator + independent oracle for semantic mutation; perturbation is reported unavailable for them.",
+        "Cross-platform reproducibility is unavailable in a single-platform run.",
+        "Passing robustness probes is empirical evidence, not a correctness proof."
+      ]
+    },
+    {
+      "goal_id": "viterbi_latent",
+      "run_id": "run_f12691bb8bcf4390",
+      "experiment_id": "rob_20261226130810_32687638",
+      "available": true,
+      "distributions_tested": [
+        "fresh_seed",
+        "noise",
+        "outlier",
+        "boundary",
+        "missing_data",
+        "distribution_shift"
+      ],
+      "cases_generated": 11,
+      "cases_executed": 11,
+      "passed": 10,
+      "failed": 1,
+      "pass_rate": 0.9091,
+      "wilson_95_ci": [
+        0.6226,
+        0.9838
+      ],
+      "failure_categories": {
+        "precondition_violation": 1
+      },
+      "fresh_worker_reproducible": true,
+      "cross_platform": false,
+      "declared_replay_cases": 10,
+      "declared_replay_reproducible": true,
+      "replay_reproducible": true,
+      "replay_mismatches": [],
+      "unavailable": [],
+      "limitations": [
+        "Results are scoped to the tested mutation families, seeds and declared generator distributions; no out-of-distribution robustness is claimed.",
+        "Core hand-authored goals expose no parameterised generator + independent oracle for semantic mutation; perturbation is reported unavailable for them.",
+        "Cross-platform reproducibility is unavailable in a single-platform run.",
+        "Passing robustness probes is empirical evidence, not a correctness proof."
+      ]
+    },
+    {
+      "goal_id": "interval_scheduler",
+      "run_id": "run_9080850dd2114854",
+      "experiment_id": "rob_20261226130811_6c90f90e",
+      "available": true,
+      "distributions_tested": [
+        "fresh_seed",
+        "noise",
+        "outlier",
+        "boundary",
+        "missing_data",
+        "distribution_shift"
+      ],
+      "cases_generated": 11,
+      "cases_executed": 11,
+      "passed": 9,
+      "failed": 2,
+      "pass_rate": 0.8182,
+      "wilson_95_ci": [
+        0.523,
+        0.9486
+      ],
+      "failure_categories": {
+        "precondition_violation": 2
+      },
+      "fresh_worker_reproducible": true,
+      "cross_platform": false,
+      "declared_replay_cases": 10,
+      "declared_replay_reproducible": true,
+      "replay_reproducible": true,
+      "replay_mismatches": [],
+      "unavailable": [],
+      "limitations": [
+        "Results are scoped to the tested mutation families, seeds and declared generator distributions; no out-of-distribution robustness is claimed.",
+        "Core hand-authored goals expose no parameterised generator + independent oracle for semantic mutation; perturbation is reported unavailable for them.",
+        "Cross-platform reproducibility is unavailable in a single-platform run.",
+        "Passing robustness probes is empirical evidence, not a correctness proof."
+      ]
+    },
+    {
+      "goal_id": "energy_extended",
+      "run_id": "run_ef659e77dd0a4a38",
+      "experiment_id": "rob_20261226130821_c18a3986",
+      "available": true,
+      "distributions_tested": [
+        "fresh_seed"
+      ],
+      "cases_generated": 2,
+      "cases_executed": 2,
+      "passed": 2,
+      "failed": 0,
+      "pass_rate": 1.0,
+      "wilson_95_ci": [
+        0.3424,
+        1.0
+      ],
+      "failure_categories": {},
+      "fresh_worker_reproducible": true,
+      "cross_platform": false,
+      "declared_replay_cases": 10,
+      "declared_replay_reproducible": true,
+      "replay_reproducible": true,
+      "replay_mismatches": [],
+      "unavailable": [],
+      "limitations": [
+        "Results are scoped to the tested mutation families, seeds and declared generator distributions; no out-of-distribution robustness is claimed.",
+        "Core hand-authored goals expose no parameterised generator + independent oracle for semantic mutation; perturbation is reported unavailable for them.",
+        "Cross-platform reproducibility is unavailable in a single-platform run.",
+        "Passing robustness probes is empirical evidence, not a correctness proof."
+      ]
+    },
+    {
+      "goal_id": "budget_policy_parse",
+      "run_id": "run_e162a282c2d64c55",
+      "experiment_id": "rob_20261226130824_13bc016e",
+      "available": true,
+      "distributions_tested": [
+        "fresh_seed",
+        "noise",
+        "outlier",
+        "boundary",
+        "missing_data",
+        "distribution_shift"
+      ],
+      "cases_generated": 12,
+      "cases_executed": 12,
+      "passed": 10,
+      "failed": 2,
+      "pass_rate": 0.8333,
+      "wilson_95_ci": [
+        0.552,
+        0.953
+      ],
+      "failure_categories": {
+        "precondition_violation": 2
+      },
+      "fresh_worker_reproducible": true,
+      "cross_platform": false,
+      "declared_replay_cases": 11,
+      "declared_replay_reproducible": true,
+      "replay_reproducible": true,
+      "replay_mismatches": [],
+      "unavailable": [],
+      "limitations": [
+        "Results are scoped to the tested mutation families, seeds and declared generator distributions; no out-of-distribution robustness is claimed.",
+        "Core hand-authored goals expose no parameterised generator + independent oracle for semantic mutation; perturbation is reported unavailable for them.",
+        "Cross-platform reproducibility is unavailable in a single-platform run.",
+        "Passing robustness probes is empirical evidence, not a correctness proof."
+      ]
+    },
+    {
+      "goal_id": "feature_catalog_build",
+      "run_id": "run_b95ada2cddd14826",
+      "experiment_id": "rob_20261226130825_ecee5849",
+      "available": true,
+      "distributions_tested": [
+        "fresh_seed",
+        "noise",
+        "outlier",
+        "boundary",
+        "missing_data",
+        "distribution_shift"
+      ],
+      "cases_generated": 12,
+      "cases_executed": 12,
+      "passed": 10,
+      "failed": 2,
+      "pass_rate": 0.8333,
+      "wilson_95_ci": [
+        0.552,
+        0.953
+      ],
+      "failure_categories": {
+        "precondition_violation": 2
+      },
+      "fresh_worker_reproducible": true,
+      "cross_platform": false,
+      "declared_replay_cases": 11,
+      "declared_replay_reproducible": true,
+      "replay_reproducible": true,
+      "replay_mismatches": [],
+      "unavailable": [],
+      "limitations": [
+        "Results are scoped to the tested mutation families, seeds and declared generator distributions; no out-of-distribution robustness is claimed.",
+        "Core hand-authored goals expose no parameterised generator + independent oracle for semantic mutation; perturbation is reported unavailable for them.",
+        "Cross-platform reproducibility is unavailable in a single-platform run.",
+        "Passing robustness probes is empirical evidence, not a correctness proof."
+      ]
+    },
+    {
+      "goal_id": "selection_problem_build",
+      "run_id": "run_b17d8a09d4c14669",
+      "experiment_id": "rob_20261226130826_c7570db7",
+      "available": true,
+      "distributions_tested": [
+        "fresh_seed",
+        "noise",
+        "outlier",
+        "boundary",
+        "missing_data",
+        "distribution_shift"
+      ],
+      "cases_generated": 12,
+      "cases_executed": 12,
+      "passed": 8,
+      "failed": 4,
+      "pass_rate": 0.6667,
+      "wilson_95_ci": [
+        0.3906,
+        0.8619
+      ],
+      "failure_categories": {
+        "precondition_violation": 4
+      },
+      "fresh_worker_reproducible": true,
+      "cross_platform": false,
+      "declared_replay_cases": 10,
+      "declared_replay_reproducible": true,
+      "replay_reproducible": true,
+      "replay_mismatches": [],
+      "unavailable": [],
+      "limitations": [
+        "Results are scoped to the tested mutation families, seeds and declared generator distributions; no out-of-distribution robustness is claimed.",
+        "Core hand-authored goals expose no parameterised generator + independent oracle for semantic mutation; perturbation is reported unavailable for them.",
+        "Cross-platform reproducibility is unavailable in a single-platform run.",
+        "Passing robustness probes is empirical evidence, not a correctness proof."
+      ]
+    },
+    {
+      "goal_id": "selection_realize",
+      "run_id": "run_79b3df301fa64f9c",
+      "experiment_id": "rob_20261226130828_b6ede1fc",
+      "available": true,
+      "distributions_tested": [
+        "fresh_seed",
+        "noise",
+        "outlier",
+        "boundary",
+        "missing_data",
+        "distribution_shift"
+      ],
+      "cases_generated": 12,
+      "cases_executed": 12,
+      "passed": 12,
+      "failed": 0,
+      "pass_rate": 1.0,
+      "wilson_95_ci": [
+        0.7575,
+        1.0
+      ],
+      "failure_categories": {},
+      "fresh_worker_reproducible": true,
+      "cross_platform": false,
+      "declared_replay_cases": 10,
+      "declared_replay_reproducible": true,
+      "replay_reproducible": true,
+      "replay_mismatches": [],
+      "unavailable": [],
+      "limitations": [
+        "Results are scoped to the tested mutation families, seeds and declared generator distributions; no out-of-distribution robustness is claimed.",
+        "Core hand-authored goals expose no parameterised generator + independent oracle for semantic mutation; perturbation is reported unavailable for them.",
+        "Cross-platform reproducibility is unavailable in a single-platform run.",
+        "Passing robustness probes is empirical evidence, not a correctness proof."
+      ]
+    },
+    {
+      "goal_id": "evaluate_feature_selection",
+      "run_id": "run_907363a6ef074e5f",
+      "experiment_id": "rob_20261226130829_5a1f3f27",
+      "available": true,
+      "distributions_tested": [
+        "fresh_seed",
+        "noise",
+        "outlier",
+        "boundary",
+        "missing_data",
+        "distribution_shift"
+      ],
+      "cases_generated": 12,
+      "cases_executed": 12,
+      "passed": 11,
+      "failed": 1,
+      "pass_rate": 0.9167,
+      "wilson_95_ci": [
+        0.6461,
+        0.9851
+      ],
+      "failure_categories": {
+        "precondition_violation": 1
+      },
+      "fresh_worker_reproducible": true,
+      "cross_platform": false,
+      "declared_replay_cases": 10,
+      "declared_replay_reproducible": true,
+      "replay_reproducible": true,
+      "replay_mismatches": [],
+      "unavailable": [],
+      "limitations": [
+        "Results are scoped to the tested mutation families, seeds and declared generator distributions; no out-of-distribution robustness is claimed.",
+        "Core hand-authored goals expose no parameterised generator + independent oracle for semantic mutation; perturbation is reported unavailable for them.",
+        "Cross-platform reproducibility is unavailable in a single-platform run.",
+        "Passing robustness probes is empirical evidence, not a correctness proof."
+      ]
+    },
+    {
+      "goal_id": "sensor_log_parse",
+      "run_id": "run_c1962de6d35943a8",
+      "experiment_id": "rob_20261226130830_aa9b0079",
+      "available": true,
+      "distributions_tested": [
+        "fresh_seed",
+        "noise",
+        "outlier",
+        "boundary",
+        "missing_data",
+        "distribution_shift"
+      ],
+      "cases_generated": 12,
+      "cases_executed": 12,
+      "passed": 11,
+      "failed": 1,
+      "pass_rate": 0.9167,
+      "wilson_95_ci": [
+        0.6461,
+        0.9851
+      ],
+      "failure_categories": {
+        "precondition_violation": 1
+      },
+      "fresh_worker_reproducible": true,
+      "cross_platform": false,
+      "declared_replay_cases": 10,
+      "declared_replay_reproducible": true,
+      "replay_reproducible": true,
+      "replay_mismatches": [],
+      "unavailable": [],
+      "limitations": [
+        "Results are scoped to the tested mutation families, seeds and declared generator distributions; no out-of-distribution robustness is claimed.",
+        "Core hand-authored goals expose no parameterised generator + independent oracle for semantic mutation; perturbation is reported unavailable for them.",
+        "Cross-platform reproducibility is unavailable in a single-platform run.",
+        "Passing robustness probes is empirical evidence, not a correctness proof."
+      ]
+    },
+    {
+      "goal_id": "sensor_resample_align",
+      "run_id": "run_da4f390a271e4fc1",
+      "experiment_id": "rob_20261226130831_39c4b76a",
+      "available": true,
+      "distributions_tested": [
+        "fresh_seed",
+        "noise",
+        "outlier",
+        "boundary",
+        "missing_data",
+        "distribution_shift"
+      ],
+      "cases_generated": 12,
+      "cases_executed": 12,
+      "passed": 12,
+      "failed": 0,
+      "pass_rate": 1.0,
+      "wilson_95_ci": [
+        0.7575,
+        1.0
+      ],
+      "failure_categories": {},
+      "fresh_worker_reproducible": true,
+      "cross_platform": false,
+      "declared_replay_cases": 10,
+      "declared_replay_reproducible": true,
+      "replay_reproducible": true,
+      "replay_mismatches": [],
+      "unavailable": [],
+      "limitations": [
+        "Results are scoped to the tested mutation families, seeds and declared generator distributions; no out-of-distribution robustness is claimed.",
+        "Core hand-authored goals expose no parameterised generator + independent oracle for semantic mutation; perturbation is reported unavailable for them.",
+        "Cross-platform reproducibility is unavailable in a single-platform run.",
+        "Passing robustness probes is empirical evidence, not a correctness proof."
+      ]
+    },
+    {
+      "goal_id": "sensor_detrend_zscore",
+      "run_id": "run_6ca4b204034643a7",
+      "experiment_id": "rob_20261226130832_5e6bcda7",
+      "available": true,
+      "distributions_tested": [
+        "fresh_seed",
+        "noise",
+        "outlier",
+        "boundary",
+        "missing_data",
+        "distribution_shift"
+      ],
+      "cases_generated": 12,
+      "cases_executed": 12,
+      "passed": 12,
+      "failed": 0,
+      "pass_rate": 1.0,
+      "wilson_95_ci": [
+        0.7575,
+        1.0
+      ],
+      "failure_categories": {},
+      "fresh_worker_reproducible": true,
+      "cross_platform": false,
+      "declared_replay_cases": 11,
+      "declared_replay_reproducible": true,
+      "replay_reproducible": true,
+      "replay_mismatches": [],
+      "unavailable": [],
+      "limitations": [
+        "Results are scoped to the tested mutation families, seeds and declared generator distributions; no out-of-distribution robustness is claimed.",
+        "Core hand-authored goals expose no parameterised generator + independent oracle for semantic mutation; perturbation is reported unavailable for them.",
+        "Cross-platform reproducibility is unavailable in a single-platform run.",
+        "Passing robustness probes is empirical evidence, not a correctness proof."
+      ]
+    },
+    {
+      "goal_id": "sensor_lag_scan",
+      "run_id": "run_cf3816c38adc4185",
+      "experiment_id": "rob_20261226130833_810a985b",
+      "available": true,
+      "distributions_tested": [
+        "fresh_seed",
+        "noise",
+        "outlier",
+        "boundary",
+        "missing_data",
+        "distribution_shift"
+      ],
+      "cases_generated": 12,
+      "cases_executed": 12,
+      "passed": 11,
+      "failed": 1,
+      "pass_rate": 0.9167,
+      "wilson_95_ci": [
+        0.6461,
+        0.9851
+      ],
+      "failure_categories": {
+        "precondition_violation": 1
+      },
+      "fresh_worker_reproducible": true,
+      "cross_platform": false,
+      "declared_replay_cases": 10,
+      "declared_replay_reproducible": true,
+      "replay_reproducible": true,
+      "replay_mismatches": [],
+      "unavailable": [],
+      "limitations": [
+        "Results are scoped to the tested mutation families, seeds and declared generator distributions; no out-of-distribution robustness is claimed.",
+        "Core hand-authored goals expose no parameterised generator + independent oracle for semantic mutation; perturbation is reported unavailable for them.",
+        "Cross-platform reproducibility is unavailable in a single-platform run.",
+        "Passing robustness probes is empirical evidence, not a correctness proof."
+      ]
+    },
+    {
+      "goal_id": "sensor_coupling_evidence",
+      "run_id": "run_f425ca9e850840d5",
+      "experiment_id": "rob_20261226130839_2ff7ee49",
+      "available": true,
+      "distributions_tested": [
+        "fresh_seed",
+        "noise",
+        "outlier",
+        "boundary",
+        "missing_data",
+        "distribution_shift"
+      ],
+      "cases_generated": 12,
+      "cases_executed": 12,
+      "passed": 11,
+      "failed": 1,
+      "pass_rate": 0.9167,
+      "wilson_95_ci": [
+        0.6461,
+        0.9851
+      ],
+      "failure_categories": {
+        "precondition_violation": 1
+      },
+      "fresh_worker_reproducible": true,
+      "cross_platform": false,
+      "declared_replay_cases": 11,
+      "declared_replay_reproducible": true,
+      "replay_reproducible": true,
+      "replay_mismatches": [],
+      "unavailable": [],
+      "limitations": [
+        "Results are scoped to the tested mutation families, seeds and declared generator distributions; no out-of-distribution robustness is claimed.",
+        "Core hand-authored goals expose no parameterised generator + independent oracle for semantic mutation; perturbation is reported unavailable for them.",
+        "Cross-platform reproducibility is unavailable in a single-platform run.",
+        "Passing robustness probes is empirical evidence, not a correctness proof."
+      ]
+    },
+    {
+      "goal_id": "dijkstra_city",
+      "run_id": "run_fae0d147db6e4f35",
+      "experiment_id": "rob_20261226130841_01ea4f4c",
+      "available": true,
+      "distributions_tested": [
+        "fresh_seed",
+        "noise",
+        "outlier",
+        "boundary",
+        "distribution_shift"
+      ],
+      "cases_generated": 10,
+      "cases_executed": 10,
+      "passed": 10,
+      "failed": 0,
+      "pass_rate": 1.0,
+      "wilson_95_ci": [
+        0.7225,
+        1.0
+      ],
+      "failure_categories": {},
+      "fresh_worker_reproducible": true,
+      "cross_platform": false,
+      "declared_replay_cases": 11,
+      "declared_replay_reproducible": true,
+      "replay_reproducible": true,
+      "replay_mismatches": [],
+      "unavailable": [],
+      "limitations": [
+        "Results are scoped to the tested mutation families, seeds and declared generator distributions; no out-of-distribution robustness is claimed.",
+        "Core hand-authored goals expose no parameterised generator + independent oracle for semantic mutation; perturbation is reported unavailable for them.",
+        "Cross-platform reproducibility is unavailable in a single-platform run.",
+        "Passing robustness probes is empirical evidence, not a correctness proof."
+      ]
+    },
+    {
+      "goal_id": "dijkstra_station",
+      "run_id": "run_374940d5d4854224",
+      "experiment_id": "rob_20261226130842_7f53e1cd",
+      "available": true,
+      "distributions_tested": [
+        "fresh_seed",
+        "noise",
+        "outlier",
+        "boundary",
+        "distribution_shift"
+      ],
+      "cases_generated": 10,
+      "cases_executed": 10,
+      "passed": 10,
+      "failed": 0,
+      "pass_rate": 1.0,
+      "wilson_95_ci": [
+        0.7225,
+        1.0
+      ],
+      "failure_categories": {},
+      "fresh_worker_reproducible": true,
+      "cross_platform": false,
+      "declared_replay_cases": 10,
+      "declared_replay_reproducible": true,
+      "replay_reproducible": true,
+      "replay_mismatches": [],
+      "unavailable": [],
+      "limitations": [
+        "Results are scoped to the tested mutation families, seeds and declared generator distributions; no out-of-distribution robustness is claimed.",
+        "Core hand-authored goals expose no parameterised generator + independent oracle for semantic mutation; perturbation is reported unavailable for them.",
+        "Cross-platform reproducibility is unavailable in a single-platform run.",
+        "Passing robustness probes is empirical evidence, not a correctness proof."
+      ]
+    },
+    {
+      "goal_id": "dijkstra_task",
+      "run_id": "run_c04dba365bcf4c55",
+      "experiment_id": "rob_20261226130843_7048460a",
+      "available": true,
+      "distributions_tested": [
+        "fresh_seed",
+        "noise",
+        "outlier",
+        "boundary",
+        "distribution_shift"
+      ],
+      "cases_generated": 10,
+      "cases_executed": 10,
+      "passed": 10,
+      "failed": 0,
+      "pass_rate": 1.0,
+      "wilson_95_ci": [
+        0.7225,
+        1.0
+      ],
+      "failure_categories": {},
+      "fresh_worker_reproducible": true,
+      "cross_platform": false,
+      "declared_replay_cases": 10,
+      "declared_replay_reproducible": true,
+      "replay_reproducible": true,
+      "replay_mismatches": [],
+      "unavailable": [],
+      "limitations": [
+        "Results are scoped to the tested mutation families, seeds and declared generator distributions; no out-of-distribution robustness is claimed.",
+        "Core hand-authored goals expose no parameterised generator + independent oracle for semantic mutation; perturbation is reported unavailable for them.",
+        "Cross-platform reproducibility is unavailable in a single-platform run.",
+        "Passing robustness probes is empirical evidence, not a correctness proof."
+      ]
+    },
+    {
+      "goal_id": "union_find_account",
+      "run_id": "run_967230ac972e4438",
+      "experiment_id": "rob_20261226130844_7a2ca04f",
+      "available": true,
+      "distributions_tested": [
+        "fresh_seed",
+        "missing_data",
+        "distribution_shift"
+      ],
+      "cases_generated": 6,
+      "cases_executed": 6,
+      "passed": 6,
+      "failed": 0,
+      "pass_rate": 1.0,
+      "wilson_95_ci": [
+        0.6097,
+        1.0
+      ],
+      "failure_categories": {},
+      "fresh_worker_reproducible": true,
+      "cross_platform": false,
+      "declared_replay_cases": 11,
+      "declared_replay_reproducible": true,
+      "replay_reproducible": true,
+      "replay_mismatches": [],
+      "unavailable": [],
+      "limitations": [
+        "Results are scoped to the tested mutation families, seeds and declared generator distributions; no out-of-distribution robustness is claimed.",
+        "Core hand-authored goals expose no parameterised generator + independent oracle for semantic mutation; perturbation is reported unavailable for them.",
+        "Cross-platform reproducibility is unavailable in a single-platform run.",
+        "Passing robustness probes is empirical evidence, not a correctness proof."
+      ]
+    },
+    {
+      "goal_id": "union_find_alias",
+      "run_id": "run_439af4db50bc4b1e",
+      "experiment_id": "rob_20261226130844_d907ffbb",
+      "available": true,
+      "distributions_tested": [
+        "fresh_seed",
+        "missing_data",
+        "distribution_shift"
+      ],
+      "cases_generated": 6,
+      "cases_executed": 6,
+      "passed": 6,
+      "failed": 0,
+      "pass_rate": 1.0,
+      "wilson_95_ci": [
+        0.6097,
+        1.0
+      ],
+      "failure_categories": {},
+      "fresh_worker_reproducible": true,
+      "cross_platform": false,
+      "declared_replay_cases": 10,
+      "declared_replay_reproducible": true,
+      "replay_reproducible": true,
+      "replay_mismatches": [],
+      "unavailable": [],
+      "limitations": [
+        "Results are scoped to the tested mutation families, seeds and declared generator distributions; no out-of-distribution robustness is claimed.",
+        "Core hand-authored goals expose no parameterised generator + independent oracle for semantic mutation; perturbation is reported unavailable for them.",
+        "Cross-platform reproducibility is unavailable in a single-platform run.",
+        "Passing robustness probes is empirical evidence, not a correctness proof."
+      ]
+    },
+    {
+      "goal_id": "audit_policy_parse",
+      "run_id": "run_8d36863f6897497a",
+      "experiment_id": "rob_20261226130845_f660005c",
+      "available": true,
+      "distributions_tested": [
+        "fresh_seed",
+        "noise",
+        "outlier",
+        "boundary",
+        "missing_data",
+        "distribution_shift"
+      ],
+      "cases_generated": 12,
+      "cases_executed": 12,
+      "passed": 9,
+      "failed": 3,
+      "pass_rate": 0.75,
+      "wilson_95_ci": [
+        0.4677,
+        0.9111
+      ],
+      "failure_categories": {
+        "precondition_violation": 3
+      },
+      "fresh_worker_reproducible": true,
+      "cross_platform": false,
+      "declared_replay_cases": 11,
+      "declared_replay_reproducible": true,
+      "replay_reproducible": true,
+      "replay_mismatches": [],
+      "unavailable": [],
+      "limitations": [
+        "Results are scoped to the tested mutation families, seeds and declared generator distributions; no out-of-distribution robustness is claimed.",
+        "Core hand-authored goals expose no parameterised generator + independent oracle for semantic mutation; perturbation is reported unavailable for them.",
+        "Cross-platform reproducibility is unavailable in a single-platform run.",
+        "Passing robustness probes is empirical evidence, not a correctness proof."
+      ]
+    },
+    {
+      "goal_id": "ledger_normalize",
+      "run_id": "run_9461706d2de146e1",
+      "experiment_id": "rob_20261226130846_e43aa9a3",
+      "available": true,
+      "distributions_tested": [
+        "fresh_seed",
+        "noise",
+        "outlier",
+        "boundary",
+        "missing_data",
+        "distribution_shift"
+      ],
+      "cases_generated": 12,
+      "cases_executed": 12,
+      "passed": 11,
+      "failed": 1,
+      "pass_rate": 0.9167,
+      "wilson_95_ci": [
+        0.6461,
+        0.9851
+      ],
+      "failure_categories": {
+        "execution_error": 1
+      },
+      "fresh_worker_reproducible": true,
+      "cross_platform": false,
+      "declared_replay_cases": 11,
+      "declared_replay_reproducible": true,
+      "replay_reproducible": true,
+      "replay_mismatches": [],
+      "unavailable": [],
+      "limitations": [
+        "Results are scoped to the tested mutation families, seeds and declared generator distributions; no out-of-distribution robustness is claimed.",
+        "Core hand-authored goals expose no parameterised generator + independent oracle for semantic mutation; perturbation is reported unavailable for them.",
+        "Cross-platform reproducibility is unavailable in a single-platform run.",
+        "Passing robustness probes is empirical evidence, not a correctness proof."
+      ]
+    },
+    {
+      "goal_id": "payment_pair_generate",
+      "run_id": "run_70ea0170b0c24804",
+      "experiment_id": "rob_20261226130847_df1e41f7",
+      "available": true,
+      "distributions_tested": [
+        "fresh_seed",
+        "noise",
+        "outlier",
+        "boundary",
+        "missing_data",
+        "distribution_shift"
+      ],
+      "cases_generated": 12,
+      "cases_executed": 12,
+      "passed": 11,
+      "failed": 1,
+      "pass_rate": 0.9167,
+      "wilson_95_ci": [
+        0.6461,
+        0.9851
+      ],
+      "failure_categories": {
+        "execution_error": 1
+      },
+      "fresh_worker_reproducible": true,
+      "cross_platform": false,
+      "declared_replay_cases": 10,
+      "declared_replay_reproducible": true,
+      "replay_reproducible": true,
+      "replay_mismatches": [],
+      "unavailable": [],
+      "limitations": [
+        "Results are scoped to the tested mutation families, seeds and declared generator distributions; no out-of-distribution robustness is claimed.",
+        "Core hand-authored goals expose no parameterised generator + independent oracle for semantic mutation; perturbation is reported unavailable for them.",
+        "Cross-platform reproducibility is unavailable in a single-platform run.",
+        "Passing robustness probes is empirical evidence, not a correctness proof."
+      ]
+    },
+    {
+      "goal_id": "payment_pair_score",
+      "run_id": "run_58bf5c9b14224ebb",
+      "experiment_id": "rob_20261226130849_77f4ce1c",
+      "available": true,
+      "distributions_tested": [
+        "fresh_seed",
+        "noise",
+        "outlier",
+        "boundary",
+        "missing_data",
+        "distribution_shift"
+      ],
+      "cases_generated": 12,
+      "cases_executed": 12,
+      "passed": 9,
+      "failed": 3,
+      "pass_rate": 0.75,
+      "wilson_95_ci": [
+        0.4677,
+        0.9111
+      ],
+      "failure_categories": {
+        "precondition_violation": 3
+      },
+      "fresh_worker_reproducible": true,
+      "cross_platform": false,
+      "declared_replay_cases": 10,
+      "declared_replay_reproducible": true,
+      "replay_reproducible": true,
+      "replay_mismatches": [],
+      "unavailable": [],
+      "limitations": [
+        "Results are scoped to the tested mutation families, seeds and declared generator distributions; no out-of-distribution robustness is claimed.",
+        "Core hand-authored goals expose no parameterised generator + independent oracle for semantic mutation; perturbation is reported unavailable for them.",
+        "Cross-platform reproducibility is unavailable in a single-platform run.",
+        "Passing robustness probes is empirical evidence, not a correctness proof."
+      ]
+    },
+    {
+      "goal_id": "duplicate_policy_classifier",
+      "run_id": "run_5029f3c6668e40b8",
+      "experiment_id": "rob_20261226130850_cd8e3488",
+      "available": true,
+      "distributions_tested": [
+        "fresh_seed",
+        "noise",
+        "outlier",
+        "boundary",
+        "missing_data",
+        "distribution_shift"
+      ],
+      "cases_generated": 12,
+      "cases_executed": 12,
+      "passed": 9,
+      "failed": 3,
+      "pass_rate": 0.75,
+      "wilson_95_ci": [
+        0.4677,
+        0.9111
+      ],
+      "failure_categories": {
+        "precondition_violation": 3
+      },
+      "fresh_worker_reproducible": true,
+      "cross_platform": false,
+      "declared_replay_cases": 10,
+      "declared_replay_reproducible": true,
+      "replay_reproducible": true,
+      "replay_mismatches": [],
+      "unavailable": [],
+      "limitations": [
+        "Results are scoped to the tested mutation families, seeds and declared generator distributions; no out-of-distribution robustness is claimed.",
+        "Core hand-authored goals expose no parameterised generator + independent oracle for semantic mutation; perturbation is reported unavailable for them.",
+        "Cross-platform reproducibility is unavailable in a single-platform run.",
+        "Passing robustness probes is empirical evidence, not a correctness proof."
+      ]
+    },
+    {
+      "goal_id": "compose_audit_report",
+      "run_id": "run_114d12aa623b4c93",
+      "experiment_id": "rob_20261226130852_633ddfcd",
+      "available": true,
+      "distributions_tested": [
+        "fresh_seed",
+        "noise",
+        "outlier",
+        "boundary",
+        "missing_data",
+        "distribution_shift"
+      ],
+      "cases_generated": 12,
+      "cases_executed": 12,
+      "passed": 9,
+      "failed": 3,
+      "pass_rate": 0.75,
+      "wilson_95_ci": [
+        0.4677,
+        0.9111
+      ],
+      "failure_categories": {
+        "precondition_violation": 3
+      },
+      "fresh_worker_reproducible": true,
+      "cross_platform": false,
+      "declared_replay_cases": 11,
+      "declared_replay_reproducible": true,
+      "replay_reproducible": true,
+      "replay_mismatches": [],
+      "unavailable": [],
+      "limitations": [
+        "Results are scoped to the tested mutation families, seeds and declared generator distributions; no out-of-distribution robustness is claimed.",
+        "Core hand-authored goals expose no parameterised generator + independent oracle for semantic mutation; perturbation is reported unavailable for them.",
+        "Cross-platform reproducibility is unavailable in a single-platform run.",
+        "Passing robustness probes is empirical evidence, not a correctness proof."
+      ]
+    }
+  ]
+}

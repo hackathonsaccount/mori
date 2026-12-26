@@ -1,0 +1,2242 @@
+{
+  "schema": "mori.reproduction_bundle.v1",
+  "mori_version": "3.0.0",
+  "base_repro_bundle": {
+    "schema": "mori.reproducibility-bundle.v1",
+    "generated_from": {
+      "run_id": "run_194d239bb9ff4d16",
+      "goal_id": "csv_dedupe",
+      "request": "Remove exact duplicate rows from a CSV while preserving first-seen order",
+      "exclude_components": [],
+      "include_latent": true
+    },
+    "disclaimer": "This report is generated automatically from a local deterministic MORI proof run. It is a machine-generated evidence record, not an independent scientific certification or third-party audit. Emergence and necessity claims are relative to the declared component library and goal contract.",
+    "commands": {
+      "cli": "uv run mori discover --goal csv_dedupe",
+      "api_reproduce": "POST /api/runs/run_194d239bb9ff4d16/reproduce",
+      "api_discover_sync": "POST /api/discover",
+      "api_discover_stream": "/api/discover/stream?goal_id=csv_dedupe"
+    },
+    "request_payload": {
+      "goal_id": "csv_dedupe",
+      "prompt": "Remove exact duplicate rows from a CSV while preserving first-seen order",
+      "exclude_components": [],
+      "include_latent": true
+    },
+    "environment": {
+      "mori_version": "3.0.0",
+      "python": "3.12.16",
+      "platform": "macOS-27.0-arm64-arm-64bit",
+      "planner": "best-first typed search with h_add relaxation and capability dominance",
+      "worker": "fresh subprocess per batch, network disabled, read-only filesystem"
+    },
+    "reproducibility": {
+      "reproducible": true,
+      "fresh_worker": true,
+      "original_worker_pid": 19544,
+      "rerun_worker_pid": 19546,
+      "cases_compared": 11,
+      "mismatches": [],
+      "rerun_passed": 11,
+      "rerun_total": 11,
+      "wall_ms": 116.888,
+      "worker": {
+        "peak_rss_bytes": 31670272,
+        "limits": {
+          "cpu_seconds": 25,
+          "fsize_bytes": 0,
+          "nofile": 256
+        },
+        "guards": [
+          "socket_disabled",
+          "file_write_disabled"
+        ]
+      },
+      "case_hashes": [
+        {
+          "case_id": "csv_dedupe-development-01",
+          "suite": "development",
+          "first": {
+            "table": "7c1afc038f147333fcca6e7bc9b50aebc046e2be928cecd79129925c1f925161"
+          },
+          "rerun": {
+            "table": "7c1afc038f147333fcca6e7bc9b50aebc046e2be928cecd79129925c1f925161"
+          },
+          "identical": true
+        },
+        {
+          "case_id": "csv_dedupe-development-02",
+          "suite": "development",
+          "first": {
+            "table": "f9a76a27797d30a0b715f78c0e480d52f087126e48b28b98742ead63787fd132"
+          },
+          "rerun": {
+            "table": "f9a76a27797d30a0b715f78c0e480d52f087126e48b28b98742ead63787fd132"
+          },
+          "identical": true
+        },
+        {
+          "case_id": "csv_dedupe-public-01",
+          "suite": "public",
+          "first": {
+            "table": "84e8e6c94159f343fa7d5fab179424fdcaa88d24945a1a07b7249e923b680ea6"
+          },
+          "rerun": {
+            "table": "84e8e6c94159f343fa7d5fab179424fdcaa88d24945a1a07b7249e923b680ea6"
+          },
+          "identical": true
+        },
+        {
+          "case_id": "csv_dedupe-public-02",
+          "suite": "public",
+          "first": {
+            "table": "6813185d3c966baea82167793e0d650029a8cbbf4c1dfe557e00a797b77870de"
+          },
+          "rerun": {
+            "table": "6813185d3c966baea82167793e0d650029a8cbbf4c1dfe557e00a797b77870de"
+          },
+          "identical": true
+        },
+        {
+          "case_id": "csv_dedupe-public-03",
+          "suite": "public",
+          "first": {
+            "table": "46602fc957069e82946debf4ee49ea9ccdb3c057431dd4e7b63cdd8e76e582ef"
+          },
+          "rerun": {
+            "table": "46602fc957069e82946debf4ee49ea9ccdb3c057431dd4e7b63cdd8e76e582ef"
+          },
+          "identical": true
+        },
+        {
+          "case_id": "csv_dedupe-heldout-01",
+          "suite": "heldout",
+          "first": {
+            "table": "92358299ef247bb0586b45d18783cb58655b3499241dcc7c9961d0b0168e35d6"
+          },
+          "rerun": {
+            "table": "92358299ef247bb0586b45d18783cb58655b3499241dcc7c9961d0b0168e35d6"
+          },
+          "identical": true
+        },
+        {
+          "case_id": "csv_dedupe-heldout-02",
+          "suite": "heldout",
+          "first": {
+            "table": "ccc7e149ed9fb8d2b1168f5b4dafec1033de7f5a901f1e05284a1ae49c6a1d40"
+          },
+          "rerun": {
+            "table": "ccc7e149ed9fb8d2b1168f5b4dafec1033de7f5a901f1e05284a1ae49c6a1d40"
+          },
+          "identical": true
+        },
+        {
+          "case_id": "csv_dedupe-heldout-03",
+          "suite": "heldout",
+          "first": {
+            "table": "64f1bc526d3ada11c8791b1ccd6623c921d7267dab06cbe75b02df14d5a30d4f"
+          },
+          "rerun": {
+            "table": "64f1bc526d3ada11c8791b1ccd6623c921d7267dab06cbe75b02df14d5a30d4f"
+          },
+          "identical": true
+        },
+        {
+          "case_id": "csv_dedupe-heldout-04",
+          "suite": "heldout",
+          "first": {
+            "table": "78814ce3fd5c29220290fe4666ea549eb9d2ec58e796c227d01595d2120cb930"
+          },
+          "rerun": {
+            "table": "78814ce3fd5c29220290fe4666ea549eb9d2ec58e796c227d01595d2120cb930"
+          },
+          "identical": true
+        },
+        {
+          "case_id": "csv_dedupe-adversarial-01",
+          "suite": "adversarial",
+          "first": {
+            "table": "c326111cce4960fbad4259c72acb7f60eaed3a19aeaff8ba093d12252c97e94b"
+          },
+          "rerun": {
+            "table": "c326111cce4960fbad4259c72acb7f60eaed3a19aeaff8ba093d12252c97e94b"
+          },
+          "identical": true
+        },
+        {
+          "case_id": "csv_dedupe-adversarial-02",
+          "suite": "adversarial",
+          "first": {
+            "table": "770d49ac4e256489fb57a4fd6d5b1972bf6e7b1810af0be3593c3d49ad6e8de7"
+          },
+          "rerun": {
+            "table": "770d49ac4e256489fb57a4fd6d5b1972bf6e7b1810af0be3593c3d49ad6e8de7"
+          },
+          "identical": true
+        }
+      ],
+      "algorithm": "SHA-256 over canonical JSON of every declared output, compared across two fresh worker processes"
+    },
+    "certificate": {
+      "schema": "mori.proof-certificate.v1",
+      "issuer": "MORI local proof pipeline",
+      "disclaimer": "This report is generated automatically from a local deterministic MORI proof run. It is a machine-generated evidence record, not an independent scientific certification or third-party audit. Emergence and necessity claims are relative to the declared component library and goal contract.",
+      "identifier": {
+        "run_id": "run_194d239bb9ff4d16",
+        "goal_id": "csv_dedupe",
+        "mode": "discovery",
+        "created_at": "2026-12-26T12:53:14.739+00:00",
+        "completed_at": "2026-12-26T12:53:15.469+00:00",
+        "plan_digest": "1934d95a04af97681a3a5d74a11a3ac3fab0ad417737e5e30dda377e7677fb57",
+        "dna_code": "DNA-91B7CFCA40",
+        "exclude_components": [],
+        "include_latent": true
+      },
+      "goal": {
+        "goal_id": "csv_dedupe",
+        "goal_title": "Deduplicate exact rows in a raw CSV",
+        "short_title": "CSV exact dedupe",
+        "family": "Data & text",
+        "request": "Remove exact duplicate rows from a CSV while preserving first-seen order",
+        "formal_statement": "∃ table ∈ Table<DedupeRow> : raw CSV ⊢ table, with no two rows equal and first occurrences retained in order.",
+        "suite_counts": {
+          "development": 2,
+          "public": 3,
+          "heldout": 4,
+          "adversarial": 2
+        }
+      },
+      "verification_status": {
+        "classification": "composed",
+        "evidence_level": "COMPOSED · VERIFIED",
+        "all_checks_passed": true,
+        "claim": "This capability is a validated composition of advertised component contracts: it passes every visible, held-out and adversarial test, reproduces in a fresh worker and is not solved by any single operator. It is classified as composed, not latent.",
+        "reason": null,
+        "checks": [
+          {
+            "name": "passes_all_suites",
+            "passed": true,
+            "detail": "11/11 cases passed (development 2/2, public 3/3, heldout 4/4, adversarial 2/2)"
+          },
+          {
+            "name": "no_single_component_solves_it",
+            "passed": true,
+            "detail": "0 single-operator plans bind the raw inputs to the goal outputs"
+          },
+          {
+            "name": "every_component_is_essential",
+            "passed": true,
+            "detail": "leave-one-out ablation of all 2 components leaves no verified plan"
+          },
+          {
+            "name": "reproducible_in_fresh_worker",
+            "passed": true,
+            "detail": "identical output hashes on 11 cases in a second fresh worker"
+          },
+          {
+            "name": "validator_catches_corruptions",
+            "passed": true,
+            "detail": "16/16 mutated outputs rejected; 4 clean control(s) accepted"
+          },
+          {
+            "name": "sandboxed_execution",
+            "passed": true,
+            "detail": "every case executed in the isolated worker under resource guards"
+          }
+        ],
+        "evidence_dimensions": [
+          {
+            "id": "known",
+            "label": "KNOWN",
+            "active": false,
+            "definition": "Already achievable by a single existing component or operator.",
+            "evidence": "Singleton search found 0 verified single-operator plan(s)."
+          },
+          {
+            "id": "composed",
+            "label": "COMPOSED",
+            "active": true,
+            "definition": "Produced through a verified combination of advertised component contracts.",
+            "evidence": "Classification is composed; verified plan uses 0 latent operator(s)."
+          },
+          {
+            "id": "emergent",
+            "label": "EMERGENT",
+            "active": false,
+            "definition": "Relative to the declared library: the verified plan needs a latent affordance, no advertised-only plan survives, and every used component is essential under ablation.",
+            "evidence": "Not claimed: no valid latent-necessity certificate is recorded for this run."
+          },
+          {
+            "id": "verified",
+            "label": "VERIFIED",
+            "active": true,
+            "definition": "Passed every recorded test case in the visible, held-out and adversarial suites.",
+            "evidence": "Candidate candidate-1 passed 11/11 cases."
+          }
+        ]
+      },
+      "architecture": {
+        "sequence": [
+          "csv_parse",
+          "table_dedupe"
+        ],
+        "node_count": 2,
+        "uses_latent": false,
+        "latent_ops": [],
+        "outputs": {
+          "table": "n1:table"
+        },
+        "nodes": [
+          {
+            "id": "n0",
+            "component_id": "csv_parse",
+            "name": "CSV Parser",
+            "op_key": "csv_parse",
+            "mode": "surface",
+            "is_latent": false,
+            "family": "Data",
+            "stage": "ingest",
+            "inputs": {
+              "raw": "input:raw"
+            },
+            "guarantee": "declared contract",
+            "rationale": "",
+            "params": {}
+          },
+          {
+            "id": "n1",
+            "component_id": "table_dedupe",
+            "name": "Table Deduplicator",
+            "op_key": "table_dedupe",
+            "mode": "surface",
+            "is_latent": false,
+            "family": "Data",
+            "stage": "shape",
+            "inputs": {
+              "table": "n0:table"
+            },
+            "guarantee": "declared contract",
+            "rationale": "",
+            "params": {}
+          }
+        ],
+        "assumptions": [
+          {
+            "node_id": "n0",
+            "op_key": "csv_parse",
+            "kind": "declared constraint",
+            "text": "UTF-8 text"
+          },
+          {
+            "node_id": "n0",
+            "op_key": "csv_parse",
+            "kind": "declared constraint",
+            "text": "comma-separated"
+          },
+          {
+            "node_id": "n0",
+            "op_key": "csv_parse",
+            "kind": "precondition",
+            "text": "header row with unique non-empty column names"
+          },
+          {
+            "node_id": "n0",
+            "op_key": "csv_parse",
+            "kind": "precondition",
+            "text": "at least one data row"
+          },
+          {
+            "node_id": "n1",
+            "op_key": "table_dedupe",
+            "kind": "declared constraint",
+            "text": "row equality compares column values exactly"
+          }
+        ]
+      },
+      "methodology": {
+        "goal_oracle": "Independent deterministic validator defined by the “CSV exact dedupe” goal contract in mori/goals/csv_dedupe.py.",
+        "search": "best-first typed search with h_add relaxation and capability dominance",
+        "execution": {
+          "sandbox": {
+            "isolation": "fresh subprocess per execution batch",
+            "input_boundary": "declarative JSON plan (operator keys + bindings); no generated code is executed",
+            "guards": [
+              "network sockets disabled",
+              "filesystem writes denied",
+              "minimal environment passed"
+            ],
+            "limits": {
+              "wall_clock_timeout_s": 45.0,
+              "cpu_seconds": 20,
+              "max_plan_nodes": 64,
+              "note": "memory cgroup limits are not available on this platform; peak RSS is measured and reported"
+            },
+            "python": "3.12.16",
+            "platform": "darwin"
+          },
+          "note": "Plans are declarative DAGs of registered operators; no unrestricted generated code is executed."
+        },
+        "suites": {
+          "visible": "Public scenarios whose raw inputs are echoed as examples; expected values are still validated independently.",
+          "holdout": "Unseen scenarios; inputs and expected values are never exposed to the planner or shown in evidence.",
+          "adversarial": "Trap scenarios designed to catch shortcut heuristics, naive thresholds or greedy choices."
+        },
+        "adversarial_checks": {
+          "singleton": {
+            "checked": true,
+            "candidates_found": 0,
+            "candidates_evaluated": 0,
+            "verified": 0,
+            "pass": true
+          },
+          "advertised_only": {
+            "checked": true,
+            "candidates_found": 1,
+            "candidates_evaluated": 1,
+            "verified": 1,
+            "pass": false
+          },
+          "ablation": {
+            "components_tested": 2,
+            "essential_components": [
+              "csv_parse",
+              "table_dedupe"
+            ],
+            "redundant_components": [],
+            "all_essential": true,
+            "tests": [
+              {
+                "component_id": "csv_parse",
+                "used_as": "surface",
+                "essential": true,
+                "outcome": "Without csv_parse, the planner cannot bind the goal's types to any plan.",
+                "candidates_found": 0,
+                "verified_found": 0
+              },
+              {
+                "component_id": "table_dedupe",
+                "used_as": "surface",
+                "essential": true,
+                "outcome": "Without table_dedupe, the planner cannot bind the goal's types to any plan.",
+                "candidates_found": 0,
+                "verified_found": 0
+              }
+            ]
+          },
+          "validator_audit": {
+            "cases_tested": 4,
+            "mutants_tested": 16,
+            "mutants_rejected": 16,
+            "detection_rate": 1.0,
+            "clean_controls": 4,
+            "clean_controls_passed": 4,
+            "all_correct": true
+          }
+        },
+        "reproducibility_method": "The verified plan is re-executed in a second fresh isolated worker and per-case canonical output hashes are compared; the /reproduce endpoint repeats the entire run."
+      },
+      "execution_results": {
+        "primary_candidate": {
+          "label": "candidate-1",
+          "verified": true,
+          "passed": 11,
+          "total": 11,
+          "pass_rate": 1.0,
+          "suites": {
+            "development": {
+              "total": 2,
+              "passed": 2,
+              "pass_rate": 1.0,
+              "fully_passed": true
+            },
+            "public": {
+              "total": 3,
+              "passed": 3,
+              "pass_rate": 1.0,
+              "fully_passed": true
+            },
+            "heldout": {
+              "total": 4,
+              "passed": 4,
+              "pass_rate": 1.0,
+              "fully_passed": true
+            },
+            "adversarial": {
+              "total": 2,
+              "passed": 2,
+              "pass_rate": 1.0,
+              "fully_passed": true
+            }
+          },
+          "cases": [
+            {
+              "case_id": "csv_dedupe-development-01",
+              "suite": "development",
+              "title": "Deduplicate exact ledger rows (development #1)",
+              "passed": true,
+              "checks_passed": 4,
+              "checks_total": 4,
+              "failed_checks": [],
+              "execution_ms": 1.4515,
+              "counterexamples": [],
+              "metrics": {
+                "matched_outputs": 1,
+                "total_outputs": 1,
+                "reference_digest": "57fc861dda0106887cd584d5ee22125072393e2a558aef7410459fec2d180b6f",
+                "differences": 0
+              }
+            },
+            {
+              "case_id": "csv_dedupe-development-02",
+              "suite": "development",
+              "title": "Deduplicate exact ledger rows (development #2)",
+              "passed": true,
+              "checks_passed": 4,
+              "checks_total": 4,
+              "failed_checks": [],
+              "execution_ms": 1.0504,
+              "counterexamples": [],
+              "metrics": {
+                "matched_outputs": 1,
+                "total_outputs": 1,
+                "reference_digest": "0121aa7dd0df29a410b7bdb893f52228887851fb89de7001436ff010223363d0",
+                "differences": 0
+              }
+            },
+            {
+              "case_id": "csv_dedupe-public-01",
+              "suite": "public",
+              "title": "Deduplicate exact ledger rows (public #1)",
+              "passed": true,
+              "checks_passed": 4,
+              "checks_total": 4,
+              "failed_checks": [],
+              "execution_ms": 1.6247,
+              "counterexamples": [],
+              "metrics": {
+                "matched_outputs": 1,
+                "total_outputs": 1,
+                "reference_digest": "afa1b14789b326a6bc2e8b50837beed061531bbc537b5abe58884a2926fb5771",
+                "differences": 0
+              }
+            },
+            {
+              "case_id": "csv_dedupe-public-02",
+              "suite": "public",
+              "title": "Deduplicate exact ledger rows (public #2)",
+              "passed": true,
+              "checks_passed": 4,
+              "checks_total": 4,
+              "failed_checks": [],
+              "execution_ms": 2.6421,
+              "counterexamples": [],
+              "metrics": {
+                "matched_outputs": 1,
+                "total_outputs": 1,
+                "reference_digest": "fe642ef2e8f14271d8b906b9c6c6fb0eaa8e188dfb98dad9dce1ab66e0d41b0b",
+                "differences": 0
+              }
+            },
+            {
+              "case_id": "csv_dedupe-public-03",
+              "suite": "public",
+              "title": "Deduplicate exact ledger rows (public #3)",
+              "passed": true,
+              "checks_passed": 4,
+              "checks_total": 4,
+              "failed_checks": [],
+              "execution_ms": 4.3632,
+              "counterexamples": [],
+              "metrics": {
+                "matched_outputs": 1,
+                "total_outputs": 1,
+                "reference_digest": "7f1c977a7f409f4f06c76c523f9ee7606dfab86b49ffb210e993e78ab6cc93db",
+                "differences": 0
+              }
+            },
+            {
+              "case_id": "csv_dedupe-heldout-01",
+              "suite": "heldout",
+              "title": "Deduplicate exact ledger rows (heldout #1)",
+              "passed": true,
+              "checks_passed": 4,
+              "checks_total": 4,
+              "failed_checks": [],
+              "execution_ms": 1.0472,
+              "counterexamples": [],
+              "metrics": {
+                "matched_outputs": 1,
+                "total_outputs": 1,
+                "reference_digest": "750268b2baa641b42400ec4a7fde5825e078edde4a98593e162b59efd3ec75e2",
+                "differences": 0
+              }
+            },
+            {
+              "case_id": "csv_dedupe-heldout-02",
+              "suite": "heldout",
+              "title": "Deduplicate exact ledger rows (heldout #2)",
+              "passed": true,
+              "checks_passed": 4,
+              "checks_total": 4,
+              "failed_checks": [],
+              "execution_ms": 1.0066,
+              "counterexamples": [],
+              "metrics": {
+                "matched_outputs": 1,
+                "total_outputs": 1,
+                "reference_digest": "3f39745333bc2cd8db6b8ef8d8178dee86033875adf4ea95d91e72c313cd5928",
+                "differences": 0
+              }
+            },
+            {
+              "case_id": "csv_dedupe-heldout-03",
+              "suite": "heldout",
+              "title": "Deduplicate exact ledger rows (heldout #3)",
+              "passed": true,
+              "checks_passed": 4,
+              "checks_total": 4,
+              "failed_checks": [],
+              "execution_ms": 1.0558,
+              "counterexamples": [],
+              "metrics": {
+                "matched_outputs": 1,
+                "total_outputs": 1,
+                "reference_digest": "1fcb9afb11ce37392417a0ff47482304665c58906bd3dd1a7a016e45f8913d2e",
+                "differences": 0
+              }
+            },
+            {
+              "case_id": "csv_dedupe-heldout-04",
+              "suite": "heldout",
+              "title": "Deduplicate exact ledger rows (heldout #4)",
+              "passed": true,
+              "checks_passed": 4,
+              "checks_total": 4,
+              "failed_checks": [],
+              "execution_ms": 1.1255,
+              "counterexamples": [],
+              "metrics": {
+                "matched_outputs": 1,
+                "total_outputs": 1,
+                "reference_digest": "0bcd4be31040062879bc0bbe0f624fa22e30d9f51f7b565c4fcb1a339f89fff3",
+                "differences": 0
+              }
+            },
+            {
+              "case_id": "csv_dedupe-adversarial-01",
+              "suite": "adversarial",
+              "title": "Deduplicate exact ledger rows (adversarial #1)",
+              "passed": true,
+              "checks_passed": 4,
+              "checks_total": 4,
+              "failed_checks": [],
+              "execution_ms": 2.1507,
+              "counterexamples": [],
+              "metrics": {
+                "matched_outputs": 1,
+                "total_outputs": 1,
+                "reference_digest": "95368941a163d5ff704504f392853442d7cfd4ec7bcb027d6a0d0ce1c497243b",
+                "differences": 0
+              }
+            },
+            {
+              "case_id": "csv_dedupe-adversarial-02",
+              "suite": "adversarial",
+              "title": "Deduplicate exact ledger rows (adversarial #2)",
+              "passed": true,
+              "checks_passed": 4,
+              "checks_total": 4,
+              "failed_checks": [],
+              "execution_ms": 0.498,
+              "counterexamples": [],
+              "metrics": {
+                "matched_outputs": 1,
+                "total_outputs": 1,
+                "reference_digest": "5c0e81528ec088d08fb11031e78b0c23c953ddd30458d51fded474a8c0eb97a7",
+                "differences": 0
+              }
+            }
+          ]
+        },
+        "rejected_candidates": [],
+        "advertised_only_attempts": [],
+        "artifact_preview": {
+          "case_id": "csv_dedupe-public-01",
+          "title": "Deduplicate exact ledger rows (public #1)",
+          "outputs": {
+            "table": {
+              "columns": [
+                "account",
+                "amount",
+                "memo"
+              ],
+              "rows": [
+                {
+                  "account": "acct_88",
+                  "amount": 160,
+                  "memo": "ok"
+                },
+                {
+                  "account": "acct_24",
+                  "amount": 27.46,
+                  "memo": "review"
+                },
+                {
+                  "account": "acct_07",
+                  "amount": 100,
+                  "memo": null
+                }
+              ],
+              "n_rows": 3,
+              "n_cols": 3,
+              "source": "public_0_dupes.csv",
+              "removed": 2
+            }
+          },
+          "execution_ms": 1.6247
+        },
+        "counterfactual": null
+      },
+      "failed_tests": {
+        "verified_plan_failures": [],
+        "rejected_candidates": [],
+        "advertised_only_rejections": [],
+        "summary": "The verified plan has no failing cases across the recorded suites."
+      },
+      "performance": {
+        "timings_ms": {
+          "decompose_ms": 0.3,
+          "search_ms": 2.04,
+          "synthesise_ms": 0.7,
+          "execute_ms": 151.04,
+          "adversarial_ms": 122.17,
+          "certify_ms": 1.53,
+          "total_ms": 730.0
+        },
+        "search": {
+          "elapsed_ms": 1.093,
+          "states_generated": 2,
+          "states_expanded": 2,
+          "states_pruned": 0,
+          "operators_indexed": 55,
+          "operators_available": 3,
+          "latent_operators_available": 0,
+          "surface_operators_available": 3,
+          "candidates_found": 1,
+          "exhausted": true,
+          "literal_steps_explored": 4,
+          "prune_reasons": {
+            "capability_dominance": 1,
+            "duplicate_artifact_signature": 1,
+            "no_binding": 2
+          },
+          "unique_recipes": 1,
+          "unique_sequences": 1,
+          "bindings_attempted": 4,
+          "diagnostics": {
+            "schema": "mori.observability.search.v1",
+            "branch": {
+              "states_generated": 2,
+              "states_expanded": 2,
+              "states_pruned": 0,
+              "prune_reasons": {
+                "capability_dominance": 1,
+                "duplicate_artifact_signature": 1,
+                "no_binding": 2
+              },
+              "total_branch_rejections": 4,
+              "literal_steps_explored": 4,
+              "exhausted": true,
+              "branching_factor": 1.0,
+              "candidates_found": 1
+            },
+            "diversity": {
+              "candidates": 1,
+              "unique_sequences": 1,
+              "unique_recipes": 1,
+              "unique_sequence_ratio": 1.0,
+              "unique_recipe_ratio": 1.0,
+              "latent_candidates": 0,
+              "latent_candidate_fraction": 0.0,
+              "surface_operators_used": [
+                "csv_parse",
+                "table_dedupe"
+              ],
+              "latent_operators_used": [],
+              "surface_operator_coverage": 0.6667,
+              "latent_operator_coverage": 0.0,
+              "surface_operators_available": 3,
+              "latent_operators_available": 0,
+              "nodes_per_candidate": [
+                2
+              ],
+              "mean_nodes": 2.0,
+              "operator_usage": {
+                "csv_parse": 1,
+                "table_dedupe": 1
+              },
+              "component_usage": {
+                "csv_parse": 1,
+                "table_dedupe": 1
+              },
+              "sequence_candidates": {
+                "csv_parse|table_dedupe": 1
+              },
+              "recipe_candidates": {
+                "csv_parse|table_dedupe": 1
+              }
+            },
+            "type_graph": {
+              "goal_input_types": {
+                "raw": "RawCSV<DedupeRow>"
+              },
+              "goal_output_types": {
+                "table": "Table<DedupeRow>"
+              },
+              "operators_indexed": 55,
+              "operators_available": 3,
+              "operators_used": 2,
+              "components_used": 2,
+              "transitions_observed": {
+                "RawCSV<DedupeRow> -> RawCSV<R>": 1,
+                "Table<R> -> Table<R>": 1
+              },
+              "unique_type_transitions": 2,
+              "reused_type_transitions": 0,
+              "reused_type_transition_list": [],
+              "type_graph_reuse_ratio": 0.0
+            }
+          }
+        },
+        "primary_candidate_wall_ms": 148.343,
+        "worker_peak_rss_bytes": 31653888,
+        "planner_estimates": {
+          "pre_score": 95.53,
+          "cost_units": 1.8,
+          "latency_estimate_ms": 1.4
+        },
+        "note": "Timings are real measured wall-clock values from this run and are not expected to be bit-identical on re-execution."
+      },
+      "reproducibility": {
+        "run_reproducibility": {
+          "reproducible": true,
+          "fresh_worker": true,
+          "original_worker_pid": 19544,
+          "rerun_worker_pid": 19546,
+          "cases_compared": 11,
+          "mismatches": [],
+          "rerun_passed": 11,
+          "rerun_total": 11,
+          "wall_ms": 116.888,
+          "worker": {
+            "peak_rss_bytes": 31670272,
+            "limits": {
+              "cpu_seconds": 25,
+              "fsize_bytes": 0,
+              "nofile": 256
+            },
+            "guards": [
+              "socket_disabled",
+              "file_write_disabled"
+            ]
+          },
+          "case_hashes": [
+            {
+              "case_id": "csv_dedupe-development-01",
+              "suite": "development",
+              "first": {
+                "table": "7c1afc038f147333fcca6e7bc9b50aebc046e2be928cecd79129925c1f925161"
+              },
+              "rerun": {
+                "table": "7c1afc038f147333fcca6e7bc9b50aebc046e2be928cecd79129925c1f925161"
+              },
+              "identical": true
+            },
+            {
+              "case_id": "csv_dedupe-development-02",
+              "suite": "development",
+              "first": {
+                "table": "f9a76a27797d30a0b715f78c0e480d52f087126e48b28b98742ead63787fd132"
+              },
+              "rerun": {
+                "table": "f9a76a27797d30a0b715f78c0e480d52f087126e48b28b98742ead63787fd132"
+              },
+              "identical": true
+            },
+            {
+              "case_id": "csv_dedupe-public-01",
+              "suite": "public",
+              "first": {
+                "table": "84e8e6c94159f343fa7d5fab179424fdcaa88d24945a1a07b7249e923b680ea6"
+              },
+              "rerun": {
+                "table": "84e8e6c94159f343fa7d5fab179424fdcaa88d24945a1a07b7249e923b680ea6"
+              },
+              "identical": true
+            },
+            {
+              "case_id": "csv_dedupe-public-02",
+              "suite": "public",
+              "first": {
+                "table": "6813185d3c966baea82167793e0d650029a8cbbf4c1dfe557e00a797b77870de"
+              },
+              "rerun": {
+                "table": "6813185d3c966baea82167793e0d650029a8cbbf4c1dfe557e00a797b77870de"
+              },
+              "identical": true
+            },
+            {
+              "case_id": "csv_dedupe-public-03",
+              "suite": "public",
+              "first": {
+                "table": "46602fc957069e82946debf4ee49ea9ccdb3c057431dd4e7b63cdd8e76e582ef"
+              },
+              "rerun": {
+                "table": "46602fc957069e82946debf4ee49ea9ccdb3c057431dd4e7b63cdd8e76e582ef"
+              },
+              "identical": true
+            },
+            {
+              "case_id": "csv_dedupe-heldout-01",
+              "suite": "heldout",
+              "first": {
+                "table": "92358299ef247bb0586b45d18783cb58655b3499241dcc7c9961d0b0168e35d6"
+              },
+              "rerun": {
+                "table": "92358299ef247bb0586b45d18783cb58655b3499241dcc7c9961d0b0168e35d6"
+              },
+              "identical": true
+            },
+            {
+              "case_id": "csv_dedupe-heldout-02",
+              "suite": "heldout",
+              "first": {
+                "table": "ccc7e149ed9fb8d2b1168f5b4dafec1033de7f5a901f1e05284a1ae49c6a1d40"
+              },
+              "rerun": {
+                "table": "ccc7e149ed9fb8d2b1168f5b4dafec1033de7f5a901f1e05284a1ae49c6a1d40"
+              },
+              "identical": true
+            },
+            {
+              "case_id": "csv_dedupe-heldout-03",
+              "suite": "heldout",
+              "first": {
+                "table": "64f1bc526d3ada11c8791b1ccd6623c921d7267dab06cbe75b02df14d5a30d4f"
+              },
+              "rerun": {
+                "table": "64f1bc526d3ada11c8791b1ccd6623c921d7267dab06cbe75b02df14d5a30d4f"
+              },
+              "identical": true
+            },
+            {
+              "case_id": "csv_dedupe-heldout-04",
+              "suite": "heldout",
+              "first": {
+                "table": "78814ce3fd5c29220290fe4666ea549eb9d2ec58e796c227d01595d2120cb930"
+              },
+              "rerun": {
+                "table": "78814ce3fd5c29220290fe4666ea549eb9d2ec58e796c227d01595d2120cb930"
+              },
+              "identical": true
+            },
+            {
+              "case_id": "csv_dedupe-adversarial-01",
+              "suite": "adversarial",
+              "first": {
+                "table": "c326111cce4960fbad4259c72acb7f60eaed3a19aeaff8ba093d12252c97e94b"
+              },
+              "rerun": {
+                "table": "c326111cce4960fbad4259c72acb7f60eaed3a19aeaff8ba093d12252c97e94b"
+              },
+              "identical": true
+            },
+            {
+              "case_id": "csv_dedupe-adversarial-02",
+              "suite": "adversarial",
+              "first": {
+                "table": "770d49ac4e256489fb57a4fd6d5b1972bf6e7b1810af0be3593c3d49ad6e8de7"
+              },
+              "rerun": {
+                "table": "770d49ac4e256489fb57a4fd6d5b1972bf6e7b1810af0be3593c3d49ad6e8de7"
+              },
+              "identical": true
+            }
+          ],
+          "algorithm": "SHA-256 over canonical JSON of every declared output, compared across two fresh worker processes"
+        },
+        "environment": {
+          "mori_version": "3.0.0",
+          "python": "3.12.16",
+          "platform": "macOS-27.0-arm64-arm-64bit",
+          "planner": "best-first typed search with h_add relaxation and capability dominance",
+          "worker": "fresh subprocess per batch, network disabled, read-only filesystem"
+        },
+        "route": "Re-run with the /api/runs/{id}/reproduce endpoint or the command in the reproducibility bundle."
+      },
+      "literature_and_scope": {
+        "scope_note": "Novelty is defined relative to the 53 declared components in this library, not to the world's literature or commercial tools.",
+        "limitations": [
+          "Novelty is defined relative to the 53 declared components in this library, not to the world's literature or commercial tools.",
+          "Latent roles are declared in the library manifest; the proof lab tests whether they are necessary and sound, not whether they were discovered from scratch.",
+          "Search is bounded; a rejection is reported for this search bound and selected candidate budget, not as a proof that no plan exists anywhere.",
+          "The AI/interpretation layer is deterministic and never certifies results; execution, validation and certification are separate deterministic stages.",
+          "This report is generated automatically from a local deterministic MORI proof run. It is a machine-generated evidence record, not an independent scientific certification or third-party audit. Emergence and necessity claims are relative to the declared component library and goal contract."
+        ]
+      },
+      "provenance": {
+        "mori_version": "3.0.0",
+        "python": "3.12.16",
+        "platform": "macOS-27.0-arm64-arm-64bit",
+        "commands": {
+          "cli": "uv run mori discover --goal csv_dedupe",
+          "api": "POST /api/runs/run_194d239bb9ff4d16/reproduce"
+        }
+      }
+    },
+    "dna": {
+      "code": "DNA-91B7CFCA40",
+      "fingerprint": "91b7cfca402053c3c6f2ca226cb270a9f3f97d3e3a372c5e59db5582839c2dc8",
+      "seed": "91b7cfca402053c3",
+      "goal_id": "csv_dedupe",
+      "request": "Remove exact duplicate rows from a CSV while preserving first-seen order",
+      "classification": "composed",
+      "evidence_summary": "COMPOSED · VERIFIED",
+      "components": [
+        {
+          "node_id": "n0",
+          "component_id": "csv_parse",
+          "name": "CSV Parser",
+          "op_key": "csv_parse",
+          "is_latent": false,
+          "family": "Data",
+          "stage": "ingest",
+          "summary": "Parse a raw delimited file into a typed table with inferred scalar cells.",
+          "guarantee": "declared contract",
+          "role": null
+        },
+        {
+          "node_id": "n1",
+          "component_id": "table_dedupe",
+          "name": "Table Deduplicator",
+          "op_key": "table_dedupe",
+          "is_latent": false,
+          "family": "Data",
+          "stage": "shape",
+          "summary": "Remove exact duplicate rows while preserving first-seen order.",
+          "guarantee": "declared contract",
+          "role": null
+        }
+      ],
+      "sequence": [
+        "csv_parse",
+        "table_dedupe"
+      ],
+      "dependencies": [
+        {
+          "from": "raw",
+          "from_kind": "input",
+          "to": "n0",
+          "to_kind": "node",
+          "port": "raw"
+        },
+        {
+          "from": "n0",
+          "from_kind": "node",
+          "from_port": "table",
+          "to": "n1",
+          "to_kind": "node",
+          "port": "table"
+        },
+        {
+          "from": "n1",
+          "from_kind": "node",
+          "from_port": "table",
+          "to": "table",
+          "to_kind": "output",
+          "port": "table"
+        }
+      ],
+      "decisions": [
+        {
+          "title": "Verification claim",
+          "text": "This capability is a validated composition of advertised component contracts: it passes every visible, held-out and adversarial test, reproduces in a fresh worker and is not solved by any single operator. It is classified as composed, not latent.",
+          "source": "certificate"
+        },
+        {
+          "title": "Architecture ranking · candidate-1 selected",
+          "text": "Post-execution ranking placed candidate-1 first among 1 recorded candidate(s): verified=True, passed 11/11, 2 node(s). Ordering: verified first, then cases passed, then fewer nodes, then digest.",
+          "source": "candidate ranking"
+        },
+        {
+          "title": "Necessity under leave-one-out ablation",
+          "text": "2/2 used components are essential: removing any one leaves no verified plan within the search bound.",
+          "source": "ablation"
+        },
+        {
+          "title": "Fresh-worker reproducibility",
+          "text": "Identical output hashes on 11 cases in a second fresh worker (pid 19544 → 19546).",
+          "source": "reproducibility"
+        },
+        {
+          "title": "Validator audit",
+          "text": "Rejected 16/16 deliberately corrupted outputs; accepted 4/4 clean controls.",
+          "source": "validator audit"
+        }
+      ],
+      "verification": {
+        "all_passed": true,
+        "checks_passed": 6,
+        "checks_total": 6,
+        "cases_passed": 11,
+        "cases_total": 11,
+        "essential_components": [
+          "csv_parse",
+          "table_dedupe"
+        ],
+        "reproducible": true,
+        "mutants_rejected": 16,
+        "mutants_tested": 16
+      },
+      "palette": [
+        "lavender",
+        "sage",
+        "blue",
+        "clay",
+        "gold"
+      ],
+      "arcs": [
+        {
+          "tone": "lavender",
+          "start_deg": 203,
+          "sweep_deg": 124,
+          "radius": 34,
+          "width": 4,
+          "opacity": 0.77
+        },
+        {
+          "tone": "gold",
+          "start_deg": 257,
+          "sweep_deg": 96,
+          "radius": 41,
+          "width": 2,
+          "opacity": 0.83
+        },
+        {
+          "tone": "gold",
+          "start_deg": 291,
+          "sweep_deg": 64,
+          "radius": 48,
+          "width": 2,
+          "opacity": 0.6
+        },
+        {
+          "tone": "lavender",
+          "start_deg": 284,
+          "sweep_deg": 115,
+          "radius": 55,
+          "width": 4,
+          "opacity": 0.63
+        },
+        {
+          "tone": "clay",
+          "start_deg": 90,
+          "sweep_deg": 117,
+          "radius": 62,
+          "width": 2,
+          "opacity": 0.62
+        },
+        {
+          "tone": "blue",
+          "start_deg": 45,
+          "sweep_deg": 120,
+          "radius": 69,
+          "width": 2,
+          "opacity": 0.67
+        },
+        {
+          "tone": "gold",
+          "start_deg": 116,
+          "sweep_deg": 54,
+          "radius": 76,
+          "width": 4,
+          "opacity": 0.79
+        },
+        {
+          "tone": "blue",
+          "start_deg": 274,
+          "sweep_deg": 124,
+          "radius": 83,
+          "width": 2,
+          "opacity": 0.63
+        },
+        {
+          "tone": "sage",
+          "start_deg": 278,
+          "sweep_deg": 66,
+          "radius": 90,
+          "width": 2,
+          "opacity": 0.88
+        }
+      ],
+      "glyphs": [
+        {
+          "node_id": "n0",
+          "tone": "clay",
+          "angle_deg": 0,
+          "radius": 69,
+          "size": 6,
+          "latent": false
+        },
+        {
+          "node_id": "n1",
+          "tone": "blue",
+          "angle_deg": 257,
+          "radius": 27,
+          "size": 5,
+          "latent": false
+        }
+      ],
+      "note": "Discovery DNA is a deterministic visual fingerprint computed from this recorded run: its plan, components, dependencies and evidence. It is not biological or bibliographic lineage."
+    },
+    "replay": {
+      "run_id": "run_194d239bb9ff4d16",
+      "goal_id": "csv_dedupe",
+      "total_ms": 730.0,
+      "events": [
+        {
+          "id": "stage-synthesise",
+          "t_ms": 2.3,
+          "phase": "synthesise",
+          "phase_title": "Synthesise",
+          "kind": "stage",
+          "title": "Synthesise — done",
+          "text": "1 executable DAG(s) bound · 0 uses a latent affordance",
+          "source": "recorded stage",
+          "seq": 1016,
+          "index": 0
+        },
+        {
+          "id": "log-1",
+          "t_ms": 26.75,
+          "phase": "decompose",
+          "phase_title": "Decompose",
+          "kind": "info",
+          "title": "Interpret goal",
+          "text": "Formal contract: ∃ table ∈ Table<DedupeRow> : raw CSV ⊢ table, with no two rows equal and first occurrences retained in order.",
+          "source": "recorded log",
+          "seq": 1,
+          "index": 1
+        },
+        {
+          "id": "stage-decompose",
+          "t_ms": 26.76,
+          "phase": "decompose",
+          "phase_title": "Decompose",
+          "kind": "stage",
+          "title": "Decompose — done",
+          "text": "Matched “CSV exact dedupe” — 1 typed inputs, 1 required outputs",
+          "source": "recorded stage",
+          "seq": 1014,
+          "index": 2
+        },
+        {
+          "id": "log-2",
+          "t_ms": 26.76,
+          "phase": "decompose",
+          "phase_title": "Decompose",
+          "kind": "info",
+          "title": "Test plan",
+          "text": "Test plan: 2 development + 3 public + 4 heldout + 2 adversarial cases (hidden expected values are never shown to the planner or executor).",
+          "source": "recorded log",
+          "seq": 2,
+          "index": 3
+        },
+        {
+          "id": "stage-search",
+          "t_ms": 28.8,
+          "phase": "search",
+          "phase_title": "Search",
+          "kind": "stage",
+          "title": "Search — done",
+          "text": "1 candidate plan(s) found · expanded 2 states in 1.1 ms",
+          "source": "recorded stage",
+          "seq": 1015,
+          "index": 4
+        },
+        {
+          "id": "log-3",
+          "t_ms": 28.8,
+          "phase": "search",
+          "phase_title": "Search",
+          "kind": "info",
+          "title": "Candidate proposed",
+          "text": "Proposed 2-node plan (cost 1.8u) · advertised contracts only: csv_parse → table_dedupe",
+          "source": "recorded log",
+          "seq": 3,
+          "index": 5
+        },
+        {
+          "id": "stage-execute",
+          "t_ms": 180.53,
+          "phase": "execute",
+          "phase_title": "Execute & validate",
+          "kind": "stage",
+          "title": "Execute & validate — done",
+          "text": "1 of 1 candidate(s) verified across 11 cases · worker peak RSS 31.7 MB",
+          "source": "recorded stage",
+          "seq": 1017,
+          "index": 6
+        },
+        {
+          "id": "log-4",
+          "t_ms": 180.53,
+          "phase": "execute",
+          "phase_title": "Execute & validate",
+          "kind": "ok",
+          "title": "Candidate verified",
+          "text": "candidate-1: VERIFIED — passed 11/11 cases (development, public, heldout, adversarial).",
+          "source": "recorded log",
+          "seq": 4,
+          "index": 7
+        },
+        {
+          "id": "log-5",
+          "t_ms": 181.41,
+          "phase": "adversarial",
+          "phase_title": "Adversarial proof",
+          "kind": "info",
+          "title": "Singleton check",
+          "text": "Singleton check: 0 single-operator plan(s) bind the raw inputs to the goal; verified 0.",
+          "source": "recorded log",
+          "seq": 5,
+          "index": 8
+        },
+        {
+          "id": "log-6",
+          "t_ms": 182.84,
+          "phase": "adversarial",
+          "phase_title": "Adversarial proof",
+          "kind": "info",
+          "title": "Advertised-only search",
+          "text": "Advertised-only search: planner proposed 1 candidate(s) without latent roles; verified 1.",
+          "source": "recorded log",
+          "seq": 6,
+          "index": 9
+        },
+        {
+          "id": "log-7",
+          "t_ms": 184.07,
+          "phase": "adversarial",
+          "phase_title": "Adversarial proof",
+          "kind": "ok",
+          "title": "Validator audit",
+          "text": "Validator audit: rejected 16/16 deliberately corrupted outputs; accepted 4/4 clean controls.",
+          "source": "recorded log",
+          "seq": 7,
+          "index": 10
+        },
+        {
+          "id": "stage-adversarial",
+          "t_ms": 302.64,
+          "phase": "adversarial",
+          "phase_title": "Adversarial proof",
+          "kind": "stage",
+          "title": "Adversarial proof — done",
+          "text": "Passed: no singleton (0), advertised-only verified 1, mutants 16/16 rejected, replay identical on 11 cases",
+          "source": "recorded stage",
+          "seq": 1018,
+          "index": 11
+        },
+        {
+          "id": "log-8",
+          "t_ms": 302.64,
+          "phase": "adversarial",
+          "phase_title": "Adversarial proof",
+          "kind": "ok",
+          "title": "Fresh-worker replay",
+          "text": "Fresh-worker replay: SHA-256 output hashes identical on 11/11 cases in a second fresh worker (pid 19544 → 19546).",
+          "source": "recorded log",
+          "seq": 8,
+          "index": 12
+        },
+        {
+          "id": "log-9",
+          "t_ms": 304.14,
+          "phase": "certify",
+          "phase_title": "Certify",
+          "kind": "ok",
+          "title": "Leave-one-out ablation",
+          "text": "Ablate csv_parse: ESSENTIAL — Without csv_parse, the planner cannot bind the goal's types to any plan.",
+          "source": "recorded log",
+          "seq": 9,
+          "index": 13
+        },
+        {
+          "id": "log-10",
+          "t_ms": 304.14,
+          "phase": "certify",
+          "phase_title": "Certify",
+          "kind": "ok",
+          "title": "Leave-one-out ablation",
+          "text": "Ablate table_dedupe: ESSENTIAL — Without table_dedupe, the planner cannot bind the goal's types to any plan.",
+          "source": "recorded log",
+          "seq": 10,
+          "index": 14
+        },
+        {
+          "id": "log-11",
+          "t_ms": 304.14,
+          "phase": "certify",
+          "phase_title": "Certify",
+          "kind": "ok",
+          "title": "Ablation summary",
+          "text": "Leave-one-out ablation: 2/2 components used by the verified plan are essential.",
+          "source": "recorded log",
+          "seq": 11,
+          "index": 15
+        },
+        {
+          "id": "log-12",
+          "t_ms": 304.27,
+          "phase": "certify",
+          "phase_title": "Certify",
+          "kind": "ok",
+          "title": "Claim issued",
+          "text": "Claim: validated composition of advertised contracts (classified composed, not latent).",
+          "source": "recorded log",
+          "seq": 12,
+          "index": 16
+        },
+        {
+          "id": "artifact-preview",
+          "t_ms": 730.0,
+          "phase": "certify",
+          "phase_title": "Certify",
+          "kind": "artifact",
+          "title": "Visible artifact · Deduplicate exact ledger rows (public #1)",
+          "text": "First visible scenario output captured from the executed worker (shown on the Evidence tab).",
+          "source": "recorded artifact preview",
+          "seq": 2000,
+          "index": 17
+        },
+        {
+          "id": "stage-certify",
+          "t_ms": 730.07,
+          "phase": "certify",
+          "phase_title": "Certify",
+          "kind": "stage",
+          "title": "Certify — done",
+          "text": "Certificate issued — capability classified as composed (verified surface-only composition)",
+          "source": "recorded stage",
+          "seq": 1019,
+          "index": 18
+        },
+        {
+          "id": "log-13",
+          "t_ms": 730.07,
+          "phase": "certify",
+          "phase_title": "Certify",
+          "kind": "info",
+          "title": "Certify event",
+          "text": "Hypotheses: 7 generated from component metadata/call-graph analysis; 0 operator key(s) tested by this run; verified=0.",
+          "source": "recorded log",
+          "seq": 13,
+          "index": 19
+        }
+      ],
+      "phases": [
+        {
+          "id": "decompose",
+          "title": "Decompose",
+          "event_count": 3,
+          "start_ms": 26.75,
+          "end_ms": 26.76,
+          "status": "done"
+        },
+        {
+          "id": "search",
+          "title": "Search",
+          "event_count": 2,
+          "start_ms": 28.8,
+          "end_ms": 28.8,
+          "status": "done"
+        },
+        {
+          "id": "synthesise",
+          "title": "Synthesise",
+          "event_count": 1,
+          "start_ms": 2.3,
+          "end_ms": 2.3,
+          "status": "done"
+        },
+        {
+          "id": "execute",
+          "title": "Execute & validate",
+          "event_count": 2,
+          "start_ms": 180.53,
+          "end_ms": 180.53,
+          "status": "done"
+        },
+        {
+          "id": "adversarial",
+          "title": "Adversarial proof",
+          "event_count": 5,
+          "start_ms": 181.41,
+          "end_ms": 302.64,
+          "status": "done"
+        },
+        {
+          "id": "certify",
+          "title": "Certify",
+          "event_count": 7,
+          "start_ms": 304.14,
+          "end_ms": 730.07,
+          "status": "done"
+        }
+      ],
+      "event_count": 20,
+      "source": "Recorded stages, logs and artifact preview from this run. No synthetic replay events."
+    },
+    "artifact_preview": {
+      "case_id": "csv_dedupe-public-01",
+      "title": "Deduplicate exact ledger rows (public #1)",
+      "outputs": {
+        "table": {
+          "columns": [
+            "account",
+            "amount",
+            "memo"
+          ],
+          "rows": [
+            {
+              "account": "acct_88",
+              "amount": 160,
+              "memo": "ok"
+            },
+            {
+              "account": "acct_24",
+              "amount": 27.46,
+              "memo": "review"
+            },
+            {
+              "account": "acct_07",
+              "amount": 100,
+              "memo": null
+            }
+          ],
+          "n_rows": 3,
+          "n_cols": 3,
+          "source": "public_0_dupes.csv",
+          "removed": 2
+        }
+      },
+      "execution_ms": 1.6247
+    },
+    "limitations": [
+      "Novelty is defined relative to the 53 declared components in this library, not to the world's literature or commercial tools.",
+      "Latent roles are declared in the library manifest; the proof lab tests whether they are necessary and sound, not whether they were discovered from scratch.",
+      "Search is bounded; a rejection is reported for this search bound and selected candidate budget, not as a proof that no plan exists anywhere.",
+      "The AI/interpretation layer is deterministic and never certifies results; execution, validation and certification are separate deterministic stages.",
+      "This report is generated automatically from a local deterministic MORI proof run. It is a machine-generated evidence record, not an independent scientific certification or third-party audit. Emergence and necessity claims are relative to the declared component library and goal contract."
+    ],
+    "integrity": {
+      "run_payload_sha256": "66dcb6380417dcd7d90de3cac778305bffdeca83e7021c32b3f7213fce0fd386",
+      "certificate_sha256": "59d7f09549f7f941670bfdae019d2e4348bf15d79e874acf4779080257cbc4f4"
+    }
+  },
+  "certificate_artifact": null,
+  "signed_certificate": {
+    "schema": "mori.signed_certificate.v1",
+    "artifact": {
+      "schema": "mori.certificate.v2",
+      "claim_type": "verified_capability",
+      "created_at": "2026-12-26T12:53:15.469+00:00",
+      "expires_at": "2027-12-26T12:53:15.469+00:00",
+      "mori_version": "3.0.0",
+      "registry": {
+        "fingerprint": "97663f8f49b90c5a88759c4eb5a6079eda621a20b67380ef99526647b7651869",
+        "components": 53,
+        "operators": 55
+      },
+      "goal": {
+        "id": "csv_dedupe",
+        "identity_digest": "01f24b23cfcc6328b56f9ffa57a5d1e22904e367db0f381b8c68702b8a014c34",
+        "case_count": 11
+      },
+      "classification": "composed",
+      "claim": "This capability is a validated composition of advertised component contracts: it passes every visible, held-out and adversarial test, reproduces in a fresh worker and is not solved by any single operator. It is classified as composed, not latent.",
+      "all_passed": true,
+      "verified_plan": {
+        "digest": "1934d95a04af97681a3a5d74a11a3ac3fab0ad417737e5e30dda377e7677fb57",
+        "sequence": [
+          "csv_parse",
+          "table_dedupe"
+        ],
+        "node_count": 2,
+        "latent_ops": [],
+        "uses_latent": false,
+        "signature": "csv_parse → table_dedupe"
+      },
+      "plan": {
+        "nodes": [
+          {
+            "id": "n0",
+            "component_id": "csv_parse",
+            "mode": "surface",
+            "op_key": "csv_parse",
+            "inputs": {
+              "raw": "input:raw"
+            },
+            "params": {}
+          },
+          {
+            "id": "n1",
+            "component_id": "table_dedupe",
+            "mode": "surface",
+            "op_key": "table_dedupe",
+            "inputs": {
+              "table": "n0:table"
+            },
+            "params": {}
+          }
+        ],
+        "outputs": {
+          "table": "n1:table"
+        }
+      },
+      "checks": [
+        {
+          "name": "passes_all_suites",
+          "passed": true,
+          "detail": "11/11 cases passed (development 2/2, public 3/3, heldout 4/4, adversarial 2/2)"
+        },
+        {
+          "name": "no_single_component_solves_it",
+          "passed": true,
+          "detail": "0 single-operator plans bind the raw inputs to the goal outputs"
+        },
+        {
+          "name": "every_component_is_essential",
+          "passed": true,
+          "detail": "leave-one-out ablation of all 2 components leaves no verified plan"
+        },
+        {
+          "name": "reproducible_in_fresh_worker",
+          "passed": true,
+          "detail": "identical output hashes on 11 cases in a second fresh worker"
+        },
+        {
+          "name": "validator_catches_corruptions",
+          "passed": true,
+          "detail": "16/16 mutated outputs rejected; 4 clean control(s) accepted"
+        },
+        {
+          "name": "sandboxed_execution",
+          "passed": true,
+          "detail": "every case executed in the isolated worker under resource guards"
+        }
+      ],
+      "evidence": {
+        "cases": [
+          {
+            "case_id": "csv_dedupe-adversarial-01",
+            "suite": "adversarial",
+            "passed": true,
+            "execution_ok": true,
+            "checks": [
+              {
+                "name": "outputs_are_object",
+                "passed": true,
+                "detail": "plan returned a structured output object"
+              },
+              {
+                "name": "required_outputs_present",
+                "passed": true,
+                "detail": "all required goal outputs are present"
+              },
+              {
+                "name": "no_unexpected_outputs",
+                "passed": true,
+                "detail": "output keys match the goal contract"
+              },
+              {
+                "name": "table_matches_oracle",
+                "passed": true,
+                "detail": "table matches the independent reference oracle"
+              }
+            ],
+            "counterexamples": [],
+            "execution_ms": 2.1507,
+            "output_hashes": {
+              "table": "c326111cce4960fbad4259c72acb7f60eaed3a19aeaff8ba093d12252c97e94b"
+            }
+          },
+          {
+            "case_id": "csv_dedupe-adversarial-02",
+            "suite": "adversarial",
+            "passed": true,
+            "execution_ok": true,
+            "checks": [
+              {
+                "name": "outputs_are_object",
+                "passed": true,
+                "detail": "plan returned a structured output object"
+              },
+              {
+                "name": "required_outputs_present",
+                "passed": true,
+                "detail": "all required goal outputs are present"
+              },
+              {
+                "name": "no_unexpected_outputs",
+                "passed": true,
+                "detail": "output keys match the goal contract"
+              },
+              {
+                "name": "table_matches_oracle",
+                "passed": true,
+                "detail": "table matches the independent reference oracle"
+              }
+            ],
+            "counterexamples": [],
+            "execution_ms": 0.498,
+            "output_hashes": {
+              "table": "770d49ac4e256489fb57a4fd6d5b1972bf6e7b1810af0be3593c3d49ad6e8de7"
+            }
+          },
+          {
+            "case_id": "csv_dedupe-development-01",
+            "suite": "development",
+            "passed": true,
+            "execution_ok": true,
+            "checks": [
+              {
+                "name": "outputs_are_object",
+                "passed": true,
+                "detail": "plan returned a structured output object"
+              },
+              {
+                "name": "required_outputs_present",
+                "passed": true,
+                "detail": "all required goal outputs are present"
+              },
+              {
+                "name": "no_unexpected_outputs",
+                "passed": true,
+                "detail": "output keys match the goal contract"
+              },
+              {
+                "name": "table_matches_oracle",
+                "passed": true,
+                "detail": "table matches the independent reference oracle"
+              }
+            ],
+            "counterexamples": [],
+            "execution_ms": 1.4515,
+            "output_hashes": {
+              "table": "7c1afc038f147333fcca6e7bc9b50aebc046e2be928cecd79129925c1f925161"
+            }
+          },
+          {
+            "case_id": "csv_dedupe-development-02",
+            "suite": "development",
+            "passed": true,
+            "execution_ok": true,
+            "checks": [
+              {
+                "name": "outputs_are_object",
+                "passed": true,
+                "detail": "plan returned a structured output object"
+              },
+              {
+                "name": "required_outputs_present",
+                "passed": true,
+                "detail": "all required goal outputs are present"
+              },
+              {
+                "name": "no_unexpected_outputs",
+                "passed": true,
+                "detail": "output keys match the goal contract"
+              },
+              {
+                "name": "table_matches_oracle",
+                "passed": true,
+                "detail": "table matches the independent reference oracle"
+              }
+            ],
+            "counterexamples": [],
+            "execution_ms": 1.0504,
+            "output_hashes": {
+              "table": "f9a76a27797d30a0b715f78c0e480d52f087126e48b28b98742ead63787fd132"
+            }
+          },
+          {
+            "case_id": "csv_dedupe-heldout-01",
+            "suite": "heldout",
+            "passed": true,
+            "execution_ok": true,
+            "checks": [
+              {
+                "name": "outputs_are_object",
+                "passed": true,
+                "detail": "plan returned a structured output object"
+              },
+              {
+                "name": "required_outputs_present",
+                "passed": true,
+                "detail": "all required goal outputs are present"
+              },
+              {
+                "name": "no_unexpected_outputs",
+                "passed": true,
+                "detail": "output keys match the goal contract"
+              },
+              {
+                "name": "table_matches_oracle",
+                "passed": true,
+                "detail": "table matches the independent reference oracle"
+              }
+            ],
+            "counterexamples": [],
+            "execution_ms": 1.0472,
+            "output_hashes": {
+              "table": "92358299ef247bb0586b45d18783cb58655b3499241dcc7c9961d0b0168e35d6"
+            }
+          },
+          {
+            "case_id": "csv_dedupe-heldout-02",
+            "suite": "heldout",
+            "passed": true,
+            "execution_ok": true,
+            "checks": [
+              {
+                "name": "outputs_are_object",
+                "passed": true,
+                "detail": "plan returned a structured output object"
+              },
+              {
+                "name": "required_outputs_present",
+                "passed": true,
+                "detail": "all required goal outputs are present"
+              },
+              {
+                "name": "no_unexpected_outputs",
+                "passed": true,
+                "detail": "output keys match the goal contract"
+              },
+              {
+                "name": "table_matches_oracle",
+                "passed": true,
+                "detail": "table matches the independent reference oracle"
+              }
+            ],
+            "counterexamples": [],
+            "execution_ms": 1.0066,
+            "output_hashes": {
+              "table": "ccc7e149ed9fb8d2b1168f5b4dafec1033de7f5a901f1e05284a1ae49c6a1d40"
+            }
+          },
+          {
+            "case_id": "csv_dedupe-heldout-03",
+            "suite": "heldout",
+            "passed": true,
+            "execution_ok": true,
+            "checks": [
+              {
+                "name": "outputs_are_object",
+                "passed": true,
+                "detail": "plan returned a structured output object"
+              },
+              {
+                "name": "required_outputs_present",
+                "passed": true,
+                "detail": "all required goal outputs are present"
+              },
+              {
+                "name": "no_unexpected_outputs",
+                "passed": true,
+                "detail": "output keys match the goal contract"
+              },
+              {
+                "name": "table_matches_oracle",
+                "passed": true,
+                "detail": "table matches the independent reference oracle"
+              }
+            ],
+            "counterexamples": [],
+            "execution_ms": 1.0558,
+            "output_hashes": {
+              "table": "64f1bc526d3ada11c8791b1ccd6623c921d7267dab06cbe75b02df14d5a30d4f"
+            }
+          },
+          {
+            "case_id": "csv_dedupe-heldout-04",
+            "suite": "heldout",
+            "passed": true,
+            "execution_ok": true,
+            "checks": [
+              {
+                "name": "outputs_are_object",
+                "passed": true,
+                "detail": "plan returned a structured output object"
+              },
+              {
+                "name": "required_outputs_present",
+                "passed": true,
+                "detail": "all required goal outputs are present"
+              },
+              {
+                "name": "no_unexpected_outputs",
+                "passed": true,
+                "detail": "output keys match the goal contract"
+              },
+              {
+                "name": "table_matches_oracle",
+                "passed": true,
+                "detail": "table matches the independent reference oracle"
+              }
+            ],
+            "counterexamples": [],
+            "execution_ms": 1.1255,
+            "output_hashes": {
+              "table": "78814ce3fd5c29220290fe4666ea549eb9d2ec58e796c227d01595d2120cb930"
+            }
+          },
+          {
+            "case_id": "csv_dedupe-public-01",
+            "suite": "public",
+            "passed": true,
+            "execution_ok": true,
+            "checks": [
+              {
+                "name": "outputs_are_object",
+                "passed": true,
+                "detail": "plan returned a structured output object"
+              },
+              {
+                "name": "required_outputs_present",
+                "passed": true,
+                "detail": "all required goal outputs are present"
+              },
+              {
+                "name": "no_unexpected_outputs",
+                "passed": true,
+                "detail": "output keys match the goal contract"
+              },
+              {
+                "name": "table_matches_oracle",
+                "passed": true,
+                "detail": "table matches the independent reference oracle"
+              }
+            ],
+            "counterexamples": [],
+            "execution_ms": 1.6247,
+            "output_hashes": {
+              "table": "84e8e6c94159f343fa7d5fab179424fdcaa88d24945a1a07b7249e923b680ea6"
+            }
+          },
+          {
+            "case_id": "csv_dedupe-public-02",
+            "suite": "public",
+            "passed": true,
+            "execution_ok": true,
+            "checks": [
+              {
+                "name": "outputs_are_object",
+                "passed": true,
+                "detail": "plan returned a structured output object"
+              },
+              {
+                "name": "required_outputs_present",
+                "passed": true,
+                "detail": "all required goal outputs are present"
+              },
+              {
+                "name": "no_unexpected_outputs",
+                "passed": true,
+                "detail": "output keys match the goal contract"
+              },
+              {
+                "name": "table_matches_oracle",
+                "passed": true,
+                "detail": "table matches the independent reference oracle"
+              }
+            ],
+            "counterexamples": [],
+            "execution_ms": 2.6421,
+            "output_hashes": {
+              "table": "6813185d3c966baea82167793e0d650029a8cbbf4c1dfe557e00a797b77870de"
+            }
+          },
+          {
+            "case_id": "csv_dedupe-public-03",
+            "suite": "public",
+            "passed": true,
+            "execution_ok": true,
+            "checks": [
+              {
+                "name": "outputs_are_object",
+                "passed": true,
+                "detail": "plan returned a structured output object"
+              },
+              {
+                "name": "required_outputs_present",
+                "passed": true,
+                "detail": "all required goal outputs are present"
+              },
+              {
+                "name": "no_unexpected_outputs",
+                "passed": true,
+                "detail": "output keys match the goal contract"
+              },
+              {
+                "name": "table_matches_oracle",
+                "passed": true,
+                "detail": "table matches the independent reference oracle"
+              }
+            ],
+            "counterexamples": [],
+            "execution_ms": 4.3632,
+            "output_hashes": {
+              "table": "46602fc957069e82946debf4ee49ea9ccdb3c057431dd4e7b63cdd8e76e582ef"
+            }
+          }
+        ],
+        "suites": {},
+        "counts": {
+          "candidates": 1,
+          "verified": 1,
+          "rejected": 0
+        },
+        "execution": {
+          "sandbox_ok": true,
+          "worker": {
+            "pid": 19544,
+            "peak_rss_bytes": 31653888,
+            "limits": {
+              "cpu_seconds": 20,
+              "fsize_bytes": 0,
+              "nofile": 256
+            },
+            "guards": [
+              "socket_disabled",
+              "file_write_disabled"
+            ]
+          },
+          "candidate_wall_ms": 148.343
+        },
+        "singleton": {
+          "checked": true,
+          "operators_indexed": 55,
+          "candidates_found": 0,
+          "verified": 0,
+          "verified_sequences": [],
+          "pass": true
+        },
+        "surface_closure": {
+          "checked": true,
+          "include_latent": false,
+          "candidates_found": 1,
+          "verified": 1,
+          "verified_sequences": [
+            [
+              "csv_parse",
+              "table_dedupe"
+            ]
+          ],
+          "pass": false
+        },
+        "ablation": {
+          "primary_plan_digest": "1934d95a04af97681a3a5d74a11a3ac3fab0ad417737e5e30dda377e7677fb57",
+          "components_tested": 2,
+          "all_essential": true,
+          "essential_components": [
+            "csv_parse",
+            "table_dedupe"
+          ],
+          "redundant_components": [],
+          "tests": [
+            {
+              "component_id": "csv_parse",
+              "essential": true,
+              "candidates_found": 0,
+              "verified_found": 0,
+              "verified_sequences": []
+            },
+            {
+              "component_id": "table_dedupe",
+              "essential": true,
+              "candidates_found": 0,
+              "verified_found": 0,
+              "verified_sequences": []
+            }
+          ]
+        },
+        "reproducibility": {
+          "reproducible": true,
+          "fresh_worker": true,
+          "original_worker_pid": 19544,
+          "rerun_worker_pid": 19546,
+          "cases_compared": 11,
+          "mismatches": [],
+          "rerun_passed": 11,
+          "rerun_total": 11,
+          "wall_ms": 116.888
+        },
+        "validator_audit": {
+          "cases_tested": 4,
+          "mutants_tested": 16,
+          "mutants_rejected": 16,
+          "detection_rate": 1.0,
+          "clean_controls": 4,
+          "clean_controls_passed": 4,
+          "all_correct": true,
+          "disagreements": [],
+          "records_count": 4
+        },
+        "search": {
+          "elapsed_ms": 1.093,
+          "states_generated": 2,
+          "states_expanded": 2,
+          "states_pruned": 0,
+          "operators_indexed": 55,
+          "operators_available": 3,
+          "latent_operators_available": 0,
+          "surface_operators_available": 3,
+          "candidates_found": 1,
+          "exhausted": true,
+          "literal_steps_explored": 4,
+          "prune_reasons": {
+            "capability_dominance": 1,
+            "duplicate_artifact_signature": 1,
+            "no_binding": 2
+          },
+          "unique_recipes": 1,
+          "unique_sequences": 1,
+          "bindings_attempted": 4,
+          "diagnostics": {
+            "schema": "mori.observability.search.v1",
+            "branch": {
+              "states_generated": 2,
+              "states_expanded": 2,
+              "states_pruned": 0,
+              "prune_reasons": {
+                "capability_dominance": 1,
+                "duplicate_artifact_signature": 1,
+                "no_binding": 2
+              },
+              "total_branch_rejections": 4,
+              "literal_steps_explored": 4,
+              "exhausted": true,
+              "branching_factor": 1.0,
+              "candidates_found": 1
+            },
+            "diversity": {
+              "candidates": 1,
+              "unique_sequences": 1,
+              "unique_recipes": 1,
+              "unique_sequence_ratio": 1.0,
+              "unique_recipe_ratio": 1.0,
+              "latent_candidates": 0,
+              "latent_candidate_fraction": 0.0,
+              "surface_operators_used": [
+                "csv_parse",
+                "table_dedupe"
+              ],
+              "latent_operators_used": [],
+              "surface_operator_coverage": 0.6667,
+              "latent_operator_coverage": 0.0,
+              "surface_operators_available": 3,
+              "latent_operators_available": 0,
+              "nodes_per_candidate": [
+                2
+              ],
+              "mean_nodes": 2.0,
+              "operator_usage": {
+                "csv_parse": 1,
+                "table_dedupe": 1
+              },
+              "component_usage": {
+                "csv_parse": 1,
+                "table_dedupe": 1
+              },
+              "sequence_candidates": {
+                "csv_parse|table_dedupe": 1
+              },
+              "recipe_candidates": {
+                "csv_parse|table_dedupe": 1
+              }
+            },
+            "type_graph": {
+              "goal_input_types": {
+                "raw": "RawCSV<DedupeRow>"
+              },
+              "goal_output_types": {
+                "table": "Table<DedupeRow>"
+              },
+              "operators_indexed": 55,
+              "operators_available": 3,
+              "operators_used": 2,
+              "components_used": 2,
+              "transitions_observed": {
+                "RawCSV<DedupeRow> -> RawCSV<R>": 1,
+                "Table<R> -> Table<R>": 1
+              },
+              "unique_type_transitions": 2,
+              "reused_type_transitions": 0,
+              "reused_type_transition_list": [],
+              "type_graph_reuse_ratio": 0.0
+            }
+          }
+        }
+      },
+      "limitations": [
+        "Composed capability: verified within the declared library; no latent-emergence claim is made."
+      ],
+      "scope": {
+        "library_scoped": true,
+        "mathematical_proof": false,
+        "external_replication": false,
+        "scope_note": "Novelty is defined relative to the 53 declared components in this library, not to the world's literature or commercial tools."
+      },
+      "run_id": "run_194d239bb9ff4d16",
+      "evidence_digest": "43b89550ae56436ad2cb89fd393deea8e741b51dbd6bee61f92c3dca8cdfcf4a",
+      "artifact_digest": "ae7e6f96a96c8a62bcbe495e4a21d638d4f19379ce572d7a3ff36d801c740f4f"
+    },
+    "manifest": {
+      "schema": "mori.signed_manifest.v1",
+      "purpose": "mori.certificate",
+      "issued_at": "2026-12-26T12:53:15+00:00",
+      "expires_at": "2027-12-26T12:53:15+00:00",
+      "mori_version": "3.0.0",
+      "certificate_schema": "mori.certificate.v2",
+      "artifact_digest": "ae7e6f96a96c8a62bcbe495e4a21d638d4f19379ce572d7a3ff36d801c740f4f",
+      "evidence_digest": "43b89550ae56436ad2cb89fd393deea8e741b51dbd6bee61f92c3dca8cdfcf4a",
+      "run_id": "run_194d239bb9ff4d16",
+      "goal_id": "csv_dedupe",
+      "registry_fingerprint": "97663f8f49b90c5a88759c4eb5a6079eda621a20b67380ef99526647b7651869",
+      "key_id": "mori-example-key",
+      "key_fingerprint": "ffb870a301a7cca57fe6cd585745c8e2401c54ad2f109bdb5d5383df6ee87673",
+      "nonce": "4ea8d4ad21406a963361e22e"
+    },
+    "signature": {
+      "algorithm": "Ed25519",
+      "encoding": "base64",
+      "value": "nINekle9aUndcRtEiiAHe4CrEVUvc+X0JNCOeqMDUXfbOAhZZTSU5sBXCRifsYcDKzwfeMyeClO65yfzuo5/CA=="
+    }
+  },
+  "verification": {
+    "standalone_cli": "mori verify-certificate <saved-envelope.json> --require-signature --json",
+    "api": "POST /api/certificates/verify",
+    "instructions": [
+      "Save signed_certificate to a file and run the standalone verifier.",
+      "For independent trust, pass --trusted-key <public_key.pem> obtained out of band.",
+      "Use --revalidate to re-execute the certified plan in a fresh isolated worker."
+    ]
+  },
+  "limitations": [
+    "A reproduction bundle contains declarative plans and evidence, not executable model weights.",
+    "Re-validation requires the matching MORI version, registry and Python runtime."
+  ]
+}

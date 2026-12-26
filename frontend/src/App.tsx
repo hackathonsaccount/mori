@@ -13,6 +13,14 @@ import Connections from './components/Connections';
 import Challenges from './components/Challenges';
 import RunRoute from './components/RunRoute';
 import Onboarding from './components/Onboarding';
+import DiscoveryStudioV3 from './components/v3/DiscoveryStudio';
+import AutonomousInvention from './components/v3/AutonomousInvention';
+import BenchmarkArena from './components/v3/BenchmarkArena';
+import ResearchMissions from './components/v3/ResearchMissions';
+import ComponentEcosystem from './components/v3/ComponentEcosystem';
+import CertificateExplorer from './components/v3/CertificateExplorer';
+import RobustnessLab from './components/v3/RobustnessLab';
+import DiscoveryNetwork from './components/v3/DiscoveryNetwork';
 import { getJSON } from './api';
 import type { GoalSummary, Health, LaunchSpec, RunRecord } from './types';
 
@@ -35,6 +43,14 @@ function parseHash(): Route {
   if (parts[0] === 'map') return { view: 'map', param: parts[1] };
   if (parts[0] === 'benchmark') return { view: 'benchmark' };
   if (parts[0] === 'method') return { view: 'method' };
+  if (parts[0] === 'discovery-studio') return { view: 'discovery-studio' };
+  if (parts[0] === 'invention') return { view: 'invention' };
+  if (parts[0] === 'arena') return { view: 'arena' };
+  if (parts[0] === 'missions') return { view: 'missions' };
+  if (parts[0] === 'ecosystem') return { view: 'ecosystem' };
+  if (parts[0] === 'certificates') return { view: 'certificates' };
+  if (parts[0] === 'robustness') return { view: 'robustness' };
+  if (parts[0] === 'network') return { view: 'network' };
   return { view: 'discover' };
 }
 
@@ -50,6 +66,14 @@ const TITLES: Record<ViewId, string> = {
   map: 'Capability Map',
   benchmark: 'Benchmark',
   method: 'Method',
+  'discovery-studio': 'Discovery Studio (MORI 3)',
+  invention: 'Autonomous Invention',
+  arena: 'Benchmark Arena',
+  missions: 'Research Missions',
+  ecosystem: 'Component Ecosystem',
+  certificates: 'Certificate Explorer',
+  robustness: 'Robustness Laboratory',
+  network: 'Discovery Network',
 };
 
 export default function App() {
@@ -218,6 +242,14 @@ export default function App() {
         {route.view === 'method' && (
           <Method onOpenDiscover={() => navigate('discover')} onOpenMap={() => navigate('map')} onOpenBenchmark={() => navigate('benchmark')} />
         )}
+        {route.view === 'discovery-studio' && <DiscoveryStudioV3 onOpenRun={openRun} />}
+        {route.view === 'invention' && <AutonomousInvention />}
+        {route.view === 'arena' && <BenchmarkArena />}
+        {route.view === 'missions' && <ResearchMissions />}
+        {route.view === 'ecosystem' && <ComponentEcosystem />}
+        {route.view === 'certificates' && <CertificateExplorer />}
+        {route.view === 'robustness' && <RobustnessLab />}
+        {route.view === 'network' && <DiscoveryNetwork />}
       </main>
 
       <footer className="footer">

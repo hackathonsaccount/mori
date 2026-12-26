@@ -1,0 +1,448 @@
+{
+  "method": "workflow_orchestration",
+  "goal_id": "csv_sort",
+  "goal_title": "Canonically sort a typed CSV table",
+  "goal_short_title": "CSV canonical sort",
+  "goal_family": "Data & text",
+  "available": true,
+  "verified": false,
+  "visible_only_success": false,
+  "classification": null,
+  "certified": false,
+  "candidates_proposed": 1,
+  "valid_plans": 1,
+  "invalid_plans": 0,
+  "verified_plans": 0,
+  "tests_passed": 0,
+  "tests_total": 10,
+  "pass_rate": 0.0,
+  "suite_counts": {
+    "development": 2,
+    "public": 3,
+    "heldout": 3,
+    "adversarial": 2
+  },
+  "suites": {
+    "development": {
+      "passed": 0,
+      "total": 2
+    },
+    "public": {
+      "passed": 0,
+      "total": 3
+    },
+    "heldout": {
+      "passed": 0,
+      "total": 3
+    },
+    "adversarial": {
+      "passed": 0,
+      "total": 2
+    }
+  },
+  "search_ms": 1.167,
+  "execution_ms": 62.86,
+  "total_ms": 64.03,
+  "states_expanded": null,
+  "llm_ms": null,
+  "llm_tokens": null,
+  "peak_rss_bytes": 31621120,
+  "uses_latent": false,
+  "failures": [
+    "table.rows[0].key: expected -1, got 8",
+    "table.rows[0].rank: expected 1, got 0",
+    "table.rows[0].value: expected -5.05, got 8.47"
+  ],
+  "notes": "Advertised-only workflow chain was bound and executed, but failed validation.",
+  "details": {
+    "trace": [
+      {
+        "depth": 1,
+        "operator": "csv_parse",
+        "relevance": 6.97,
+        "type_gain": 1,
+        "delta_score": 7.57
+      }
+    ],
+    "proposed_sequence": [
+      "csv_parse"
+    ],
+    "cases": [
+      {
+        "case_id": "csv_sort-development-01",
+        "suite": "development",
+        "passed": false,
+        "checks": [
+          {
+            "name": "outputs_are_object",
+            "passed": true,
+            "detail": "plan returned a structured output object"
+          },
+          {
+            "name": "required_outputs_present",
+            "passed": true,
+            "detail": "all required goal outputs are present"
+          },
+          {
+            "name": "no_unexpected_outputs",
+            "passed": true,
+            "detail": "output keys match the goal contract"
+          },
+          {
+            "name": "table_matches_oracle",
+            "passed": false,
+            "detail": "table.rows[0].key: expected -1, got 8"
+          }
+        ],
+        "counterexamples": [
+          "table.rows[0].key: expected -1, got 8",
+          "table.rows[0].rank: expected 1, got 0",
+          "table.rows[0].value: expected -5.05, got 8.47",
+          "table.rows[1].key: expected -2, got -1",
+          "table.rows[1].rank: expected 4, got 1"
+        ]
+      },
+      {
+        "case_id": "csv_sort-development-02",
+        "suite": "development",
+        "passed": false,
+        "checks": [
+          {
+            "name": "outputs_are_object",
+            "passed": true,
+            "detail": "plan returned a structured output object"
+          },
+          {
+            "name": "required_outputs_present",
+            "passed": true,
+            "detail": "all required goal outputs are present"
+          },
+          {
+            "name": "no_unexpected_outputs",
+            "passed": true,
+            "detail": "output keys match the goal contract"
+          },
+          {
+            "name": "table_matches_oracle",
+            "passed": false,
+            "detail": "table.rows[1].key: expected 18, got 8"
+          }
+        ],
+        "counterexamples": [
+          "table.rows[1].key: expected 18, got 8",
+          "table.rows[1].rank: expected 3, got 1",
+          "table.rows[1].value: expected -8.65, got -6.04",
+          "table.rows[2].key: expected 18, got 8",
+          "table.rows[2].rank: expected 0, got 4"
+        ]
+      },
+      {
+        "case_id": "csv_sort-public-01",
+        "suite": "public",
+        "passed": false,
+        "checks": [
+          {
+            "name": "outputs_are_object",
+            "passed": true,
+            "detail": "plan returned a structured output object"
+          },
+          {
+            "name": "required_outputs_present",
+            "passed": true,
+            "detail": "all required goal outputs are present"
+          },
+          {
+            "name": "no_unexpected_outputs",
+            "passed": true,
+            "detail": "output keys match the goal contract"
+          },
+          {
+            "name": "table_matches_oracle",
+            "passed": false,
+            "detail": "table.rows[0].key: expected 19, got 28"
+          }
+        ],
+        "counterexamples": [
+          "table.rows[0].key: expected 19, got 28",
+          "table.rows[0].rank: expected 1, got 2",
+          "table.rows[0].value: expected 8.63, got -0.69",
+          "table.rows[2].value: expected -0.69, got -4.61",
+          "table.rows[3].key: expected 28, got 19"
+        ]
+      },
+      {
+        "case_id": "csv_sort-public-02",
+        "suite": "public",
+        "passed": false,
+        "checks": [
+          {
+            "name": "outputs_are_object",
+            "passed": true,
+            "detail": "plan returned a structured output object"
+          },
+          {
+            "name": "required_outputs_present",
+            "passed": true,
+            "detail": "all required goal outputs are present"
+          },
+          {
+            "name": "no_unexpected_outputs",
+            "passed": true,
+            "detail": "output keys match the goal contract"
+          },
+          {
+            "name": "table_matches_oracle",
+            "passed": false,
+            "detail": "table.rows[0].key: expected 13, got 29"
+          }
+        ],
+        "counterexamples": [
+          "table.rows[0].key: expected 13, got 29",
+          "table.rows[0].rank: expected 0, got 2",
+          "table.rows[0].value: expected 7.61, got -5.48",
+          "table.rows[1].key: expected 18, got 4",
+          "table.rows[1].rank: expected 2, got 0"
+        ]
+      },
+      {
+        "case_id": "csv_sort-public-03",
+        "suite": "public",
+        "passed": false,
+        "checks": [
+          {
+            "name": "outputs_are_object",
+            "passed": true,
+            "detail": "plan returned a structured output object"
+          },
+          {
+            "name": "required_outputs_present",
+            "passed": true,
+            "detail": "all required goal outputs are present"
+          },
+          {
+            "name": "no_unexpected_outputs",
+            "passed": true,
+            "detail": "output keys match the goal contract"
+          },
+          {
+            "name": "table_matches_oracle",
+            "passed": false,
+            "detail": "table.rows[0].key: expected -1, got 12"
+          }
+        ],
+        "counterexamples": [
+          "table.rows[0].key: expected -1, got 12",
+          "table.rows[0].rank: expected 3, got 0",
+          "table.rows[0].value: expected -6.45, got 1.6",
+          "table.rows[1].key: expected -3, got 14",
+          "table.rows[1].rank: expected 3, got 0"
+        ]
+      },
+      {
+        "case_id": "csv_sort-heldout-01",
+        "suite": "heldout",
+        "passed": false,
+        "checks": [
+          {
+            "name": "outputs_are_object",
+            "passed": true,
+            "detail": "plan returned a structured output object"
+          },
+          {
+            "name": "required_outputs_present",
+            "passed": true,
+            "detail": "all required goal outputs are present"
+          },
+          {
+            "name": "no_unexpected_outputs",
+            "passed": true,
+            "detail": "output keys match the goal contract"
+          },
+          {
+            "name": "table_matches_oracle",
+            "passed": false,
+            "detail": "table.rows[0].key: expected 16, got 26"
+          }
+        ],
+        "counterexamples": [
+          "table.rows[0].key: expected 16, got 26",
+          "table.rows[0].value: expected 3.45, got 2.74",
+          "table.rows[1].key: expected 26, got 16",
+          "table.rows[1].value: expected 2.74, got 3.45"
+        ]
+      },
+      {
+        "case_id": "csv_sort-heldout-02",
+        "suite": "heldout",
+        "passed": false,
+        "checks": [
+          {
+            "name": "outputs_are_object",
+            "passed": true,
+            "detail": "plan returned a structured output object"
+          },
+          {
+            "name": "required_outputs_present",
+            "passed": true,
+            "detail": "all required goal outputs are present"
+          },
+          {
+            "name": "no_unexpected_outputs",
+            "passed": true,
+            "detail": "output keys match the goal contract"
+          },
+          {
+            "name": "table_matches_oracle",
+            "passed": false,
+            "detail": "table.rows[0].key: expected 0, got 9"
+          }
+        ],
+        "counterexamples": [
+          "table.rows[0].key: expected 0, got 9",
+          "table.rows[0].rank: expected 3, got 2",
+          "table.rows[0].value: expected -2.47, got 0.37",
+          "table.rows[2].key: expected 11, got 7",
+          "table.rows[2].rank: expected 3, got 1"
+        ]
+      },
+      {
+        "case_id": "csv_sort-heldout-03",
+        "suite": "heldout",
+        "passed": false,
+        "checks": [
+          {
+            "name": "outputs_are_object",
+            "passed": true,
+            "detail": "plan returned a structured output object"
+          },
+          {
+            "name": "required_outputs_present",
+            "passed": true,
+            "detail": "all required goal outputs are present"
+          },
+          {
+            "name": "no_unexpected_outputs",
+            "passed": true,
+            "detail": "output keys match the goal contract"
+          },
+          {
+            "name": "table_matches_oracle",
+            "passed": false,
+            "detail": "table.rows[0].key: expected 10, got 25"
+          }
+        ],
+        "counterexamples": [
+          "table.rows[0].key: expected 10, got 25",
+          "table.rows[0].rank: expected 0, got 3",
+          "table.rows[0].value: expected -0.24, got -4.82",
+          "table.rows[1].key: expected 15, got 10",
+          "table.rows[1].rank: expected 2, got 0"
+        ]
+      },
+      {
+        "case_id": "csv_sort-adversarial-01",
+        "suite": "adversarial",
+        "passed": false,
+        "checks": [
+          {
+            "name": "outputs_are_object",
+            "passed": true,
+            "detail": "plan returned a structured output object"
+          },
+          {
+            "name": "required_outputs_present",
+            "passed": true,
+            "detail": "all required goal outputs are present"
+          },
+          {
+            "name": "no_unexpected_outputs",
+            "passed": true,
+            "detail": "output keys match the goal contract"
+          },
+          {
+            "name": "table_matches_oracle",
+            "passed": false,
+            "detail": "table.rows[0].key: expected -1, got 23"
+          }
+        ],
+        "counterexamples": [
+          "table.rows[0].key: expected -1, got 23",
+          "table.rows[0].rank: expected 0, got 1",
+          "table.rows[0].value: expected -4.78, got -3.87",
+          "table.rows[1].key: expected -5, got 16",
+          "table.rows[1].rank: expected 0, got 1"
+        ]
+      },
+      {
+        "case_id": "csv_sort-adversarial-02",
+        "suite": "adversarial",
+        "passed": false,
+        "checks": [
+          {
+            "name": "outputs_are_object",
+            "passed": true,
+            "detail": "plan returned a structured output object"
+          },
+          {
+            "name": "required_outputs_present",
+            "passed": true,
+            "detail": "all required goal outputs are present"
+          },
+          {
+            "name": "no_unexpected_outputs",
+            "passed": true,
+            "detail": "output keys match the goal contract"
+          },
+          {
+            "name": "table_matches_oracle",
+            "passed": false,
+            "detail": "table.rows[0].key: expected -1, got 21"
+          }
+        ],
+        "counterexamples": [
+          "table.rows[0].key: expected -1, got 21",
+          "table.rows[0].rank: expected 4, got 3",
+          "table.rows[0].value: expected -5.96, got 0.36",
+          "table.rows[1].key: expected string '010', got 22",
+          "table.rows[1].rank: expected 0, got 3"
+        ]
+      }
+    ],
+    "sequence": [
+      "csv_parse"
+    ],
+    "node_count": 1,
+    "latent_ops": [],
+    "sandbox_ok": true,
+    "binding": {
+      "ok": true,
+      "plan": {
+        "nodes": [
+          {
+            "id": "n0",
+            "component_id": "csv_parse",
+            "mode": "surface",
+            "op_key": "csv_parse",
+            "inputs": {
+              "raw": "input:raw"
+            },
+            "params": {}
+          }
+        ],
+        "outputs": {
+          "table": "n0:table"
+        }
+      },
+      "error": null,
+      "sequence": [
+        "csv_parse"
+      ],
+      "node_count": 1,
+      "notes": []
+    },
+    "digest": "e337c50b944a663ff793f55397bc80d175ee8288d911647df64fceef48fcd432"
+  },
+  "trial": 1,
+  "wall_ms_arena": 65.0,
+  "estimated_cost_usd": 0.0
+}

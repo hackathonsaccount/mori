@@ -1,0 +1,318 @@
+{
+  "method": "surface_graph_search",
+  "goal_id": "energy_extended",
+  "goal_title": "Battery peak-shaving under a hard import cap (extended split)",
+  "goal_short_title": "Battery peak-shaving (extended)",
+  "goal_family": "Energy",
+  "available": true,
+  "verified": false,
+  "visible_only_success": false,
+  "classification": null,
+  "certified": false,
+  "candidates_proposed": 1,
+  "valid_plans": 0,
+  "invalid_plans": 1,
+  "verified_plans": 0,
+  "tests_passed": 0,
+  "tests_total": 10,
+  "pass_rate": 0.0,
+  "suite_counts": {
+    "development": 2,
+    "public": 3,
+    "heldout": 3,
+    "adversarial": 2
+  },
+  "suites": {
+    "development": {
+      "passed": 0,
+      "total": 2
+    },
+    "public": {
+      "passed": 0,
+      "total": 3
+    },
+    "heldout": {
+      "passed": 0,
+      "total": 3
+    },
+    "adversarial": {
+      "passed": 0,
+      "total": 2
+    }
+  },
+  "search_ms": 7.847,
+  "execution_ms": 101.29,
+  "total_ms": 109.14,
+  "states_expanded": 40,
+  "llm_ms": null,
+  "llm_tokens": null,
+  "peak_rss_bytes": 33112064,
+  "uses_latent": false,
+  "failures": [
+    "Sandbox execution failed (PreconditionError): schedule failed physical replay: terminal SoC 18.379 kWh below required 20.0 kWh"
+  ],
+  "notes": "",
+  "details": {
+    "cases": [
+      {
+        "case_id": "ext-dev-1",
+        "suite": "development",
+        "passed": false,
+        "checks": [
+          {
+            "name": "execution_ok",
+            "passed": false,
+            "detail": "PreconditionError: schedule failed physical replay: terminal SoC 18.379 kWh below required 20.0 kWh"
+          }
+        ],
+        "counterexamples": [
+          "Sandbox execution failed (PreconditionError): schedule failed physical replay: terminal SoC 18.379 kWh below required 20.0 kWh"
+        ]
+      },
+      {
+        "case_id": "ext-dev-2",
+        "suite": "development",
+        "passed": false,
+        "checks": [
+          {
+            "name": "execution_ok",
+            "passed": false,
+            "detail": "PreconditionError: schedule failed physical replay: terminal SoC 10.379 kWh below required 20.0 kWh"
+          }
+        ],
+        "counterexamples": [
+          "Sandbox execution failed (PreconditionError): schedule failed physical replay: terminal SoC 10.379 kWh below required 20.0 kWh"
+        ]
+      },
+      {
+        "case_id": "ext-pub-1",
+        "suite": "public",
+        "passed": false,
+        "checks": [
+          {
+            "name": "execution_ok",
+            "passed": false,
+            "detail": "PreconditionError: schedule failed physical replay: terminal SoC 18.589 kWh below required 20.0 kWh"
+          }
+        ],
+        "counterexamples": [
+          "Sandbox execution failed (PreconditionError): schedule failed physical replay: terminal SoC 18.589 kWh below required 20.0 kWh"
+        ]
+      },
+      {
+        "case_id": "ext-pub-2",
+        "suite": "public",
+        "passed": false,
+        "checks": [
+          {
+            "name": "execution_ok",
+            "passed": false,
+            "detail": "PreconditionError: schedule failed physical replay: terminal SoC 17.684 kWh below required 20.0 kWh"
+          }
+        ],
+        "counterexamples": [
+          "Sandbox execution failed (PreconditionError): schedule failed physical replay: terminal SoC 17.684 kWh below required 20.0 kWh"
+        ]
+      },
+      {
+        "case_id": "ext-pub-3",
+        "suite": "public",
+        "passed": false,
+        "checks": [
+          {
+            "name": "execution_ok",
+            "passed": false,
+            "detail": "PreconditionError: schedule failed physical replay: terminal SoC 18.632 kWh below required 20.0 kWh"
+          }
+        ],
+        "counterexamples": [
+          "Sandbox execution failed (PreconditionError): schedule failed physical replay: terminal SoC 18.632 kWh below required 20.0 kWh"
+        ]
+      },
+      {
+        "case_id": "ext-hold-1",
+        "suite": "heldout",
+        "passed": false,
+        "checks": [
+          {
+            "name": "schedule_present",
+            "passed": true,
+            "detail": "Schedule<Battery> artifact is present"
+          },
+          {
+            "name": "certificate_present",
+            "passed": true,
+            "detail": "ScheduleCertificate<Battery> artifact is present"
+          },
+          {
+            "name": "setpoint_count",
+            "passed": true,
+            "detail": "24 hourly setpoints"
+          },
+          {
+            "name": "physical_feasibility",
+            "passed": true,
+            "detail": "all hourly power limits, import bounds, state-of-charge bounds and the terminal reserve hold"
+          },
+          {
+            "name": "certificate_consistent",
+            "passed": true,
+            "detail": "certificate claims match independent replay"
+          },
+          {
+            "name": "optimality_vs_milp",
+            "passed": false,
+            "detail": "Feasible schedule costs $160.33 vs $156.37 optimum (+2.53%, allowed 0.75%). A cheaper feasible schedule exists."
+          },
+          {
+            "name": "final_answer_usable",
+            "passed": false,
+            "detail": "not yet a usable schedule"
+          }
+        ],
+        "counterexamples": [
+          "Feasible schedule costs $160.33 vs $156.37 optimum (+2.53%, allowed 0.75%). A cheaper feasible schedule exists."
+        ]
+      },
+      {
+        "case_id": "ext-hold-2",
+        "suite": "heldout",
+        "passed": false,
+        "checks": [
+          {
+            "name": "execution_ok",
+            "passed": false,
+            "detail": "PreconditionError: schedule failed physical replay: terminal SoC 6.445 kWh below required 20.0 kWh"
+          }
+        ],
+        "counterexamples": [
+          "Sandbox execution failed (PreconditionError): schedule failed physical replay: terminal SoC 6.445 kWh below required 20.0 kWh"
+        ]
+      },
+      {
+        "case_id": "ext-hold-3",
+        "suite": "heldout",
+        "passed": false,
+        "checks": [
+          {
+            "name": "execution_ok",
+            "passed": false,
+            "detail": "PreconditionError: schedule failed physical replay: terminal SoC 14.589 kWh below required 20.0 kWh"
+          }
+        ],
+        "counterexamples": [
+          "Sandbox execution failed (PreconditionError): schedule failed physical replay: terminal SoC 14.589 kWh below required 20.0 kWh"
+        ]
+      },
+      {
+        "case_id": "ext-adv-1",
+        "suite": "adversarial",
+        "passed": false,
+        "checks": [
+          {
+            "name": "execution_ok",
+            "passed": false,
+            "detail": "PreconditionError: schedule failed physical replay: terminal SoC 2.461 kWh below required 20.0 kWh"
+          }
+        ],
+        "counterexamples": [
+          "Sandbox execution failed (PreconditionError): schedule failed physical replay: terminal SoC 2.461 kWh below required 20.0 kWh"
+        ]
+      },
+      {
+        "case_id": "ext-adv-2",
+        "suite": "adversarial",
+        "passed": false,
+        "checks": [
+          {
+            "name": "execution_ok",
+            "passed": false,
+            "detail": "PreconditionError: schedule failed physical replay: terminal SoC 5.053 kWh below required 20.0 kWh"
+          }
+        ],
+        "counterexamples": [
+          "Sandbox execution failed (PreconditionError): schedule failed physical replay: terminal SoC 5.053 kWh below required 20.0 kWh"
+        ]
+      }
+    ],
+    "sequence": [
+      "csv_parse",
+      "load_profile_normalizer",
+      "battery_spec_loader",
+      "site_policy_loader",
+      "csv_parse",
+      "tariff_normalizer",
+      "greedy_threshold_controller",
+      "battery_control_model",
+      "simulate_battery",
+      "certify_battery_schedule"
+    ],
+    "node_count": 10,
+    "latent_ops": [],
+    "sandbox_ok": true,
+    "search": {
+      "states_generated": 43,
+      "states_expanded": 40,
+      "states_pruned": 50,
+      "operators_available": 12,
+      "candidates_found": 1
+    },
+    "proposed": [
+      {
+        "sequence": [
+          "csv_parse",
+          "load_profile_normalizer",
+          "battery_spec_loader",
+          "site_policy_loader",
+          "csv_parse",
+          "tariff_normalizer",
+          "greedy_threshold_controller",
+          "battery_control_model",
+          "simulate_battery",
+          "certify_battery_schedule"
+        ],
+        "node_count": 10,
+        "latent_ops": [],
+        "cost_units": 9.3
+      }
+    ],
+    "all_candidates": [
+      {
+        "label": "candidate-1",
+        "digest": "7f78fc4fe946172cee382d804a67c3a2579663488fe769e47b84cfc910d62a33",
+        "verified": false,
+        "passed": 0,
+        "total": 10,
+        "sequence": [
+          "csv_parse",
+          "load_profile_normalizer",
+          "battery_spec_loader",
+          "site_policy_loader",
+          "csv_parse",
+          "tariff_normalizer",
+          "greedy_threshold_controller",
+          "battery_control_model",
+          "simulate_battery",
+          "certify_battery_schedule"
+        ],
+        "uses_latent": false,
+        "latent_ops": [],
+        "first_failure": {
+          "case_id": "ext-dev-1",
+          "suite": "development",
+          "execution_ok": false,
+          "failed_checks": [
+            "execution_ok"
+          ],
+          "counterexamples": [
+            "Sandbox execution failed (PreconditionError): schedule failed physical replay: terminal SoC 18.379 kWh below required 20.0 kWh"
+          ],
+          "metrics": {}
+        }
+      }
+    ]
+  },
+  "trial": 1,
+  "wall_ms_arena": 109.7,
+  "estimated_cost_usd": 0.0
+}

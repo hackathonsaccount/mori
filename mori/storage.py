@@ -43,6 +43,23 @@ CREATE TABLE IF NOT EXISTS component_registrations (
     created_at TEXT NOT NULL,
     updated_at TEXT NOT NULL
 );
+CREATE TABLE IF NOT EXISTS records (
+    namespace TEXT NOT NULL,
+    id TEXT NOT NULL,
+    created_at TEXT NOT NULL,
+    updated_at TEXT NOT NULL,
+    payload TEXT NOT NULL,
+    PRIMARY KEY (namespace, id)
+);
+CREATE INDEX IF NOT EXISTS idx_records_ns_created ON records(namespace, created_at DESC);
+CREATE TABLE IF NOT EXISTS audit_log (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    ts TEXT NOT NULL,
+    actor TEXT NOT NULL,
+    action TEXT NOT NULL,
+    subject TEXT NOT NULL,
+    detail TEXT NOT NULL
+);
 """
 
 
@@ -235,6 +252,76 @@ class RunStore:
         self.init()
         with self._connect() as conn:
             return int(conn.execute("SELECT COUNT(*) FROM runs").fetchone()[0])
+
+    # ------------------------------------------------------------------
+    # MORI 3.0 generic durable records + audit log (additive; no existing
+    # table semantics change).
+    # ------------------------------------------------------------------
+
+    def put_record(self, namespace: str, record_id: str, payload: dict[str, Any]) -> dict[str, Any]:
+        self.init()
+        clean = sanitize_json(payload)
+        now = datetime.now(timezone.utc).isoformat(timespec="milliseconds")
+        created = str(clean.get("created_at") or now)
+        clean.setdefault("created_at", created)
+        clean["updated_at"] = now
+        raw = json.dumps(clean, ensure_ascii=False, allow_nan=False)
+        with self._lock, self._connect() as conn:
+            conn.execute(
+                "INSERT INTO records (namespace, id, created_at, updated_at, payload) VALUES (?, ?, ?, ?, ?) "
+                "ON CONFLICT(namespace, id) DO UPDATE SET updated_at = excluded.updated_at, payload = excluded.payload",
+                (str(namespace), str(record_id), created, now, raw),
+            )
+        return clean
+
+    def get_record(self, namespace: str, record_id: str) -> dict[str, Any] | None:
+        self.init()
+        with self._connect() as conn:
+            row = conn.execute("SELECT payload FROM records WHERE namespace = ? AND id = ?", (str(namespace), str(record_id))).fetchone()
+        return json.loads(row["payload"]) if row is not None else None
+
+    def list_records(self, namespace: str, limit: int = 100, newest_first: bool = True) -> list[dict[str, Any]]:
+        self.init()
+        limit = max(1, min(500, int(limit)))
+        order = "DESC" if newest_first else "ASC"
+        with self._connect() as conn:
+            rows = conn.execute(
+                f"SELECT payload FROM records WHERE namespace = ? ORDER BY created_at {order}, rowid {order} LIMIT ?",
+                (str(namespace), limit),
+            ).fetchall()
+        return [json.loads(r["payload"]) for r in rows]
+
+    def delete_record(self, namespace: str, record_id: str) -> bool:
+        self.init()
+        with self._lock, self._connect() as conn:
+            cur = conn.execute("DELETE FROM records WHERE namespace = ? AND id = ?", (str(namespace), str(record_id)))
+            return cur.rowcount > 0
+
+    def add_audit_event(self, *, actor: str, action: str, subject: str, detail: dict[str, Any] | None = None) -> dict[str, Any]:
+        self.init()
+        ts = datetime.now(timezone.utc).isoformat(timespec="milliseconds")
+        detail_text = json.dumps(sanitize_json(detail or {}), ensure_ascii=False, sort_keys=True, allow_nan=False)
+        with self._lock, self._connect() as conn:
+            cur = conn.execute(
+                "INSERT INTO audit_log (ts, actor, action, subject, detail) VALUES (?, ?, ?, ?, ?)",
+                (ts, str(actor)[:120], str(action)[:120], str(subject)[:200], detail_text[:8000]),
+            )
+            event_id = cur.lastrowid
+        return {"id": event_id, "ts": ts, "actor": actor, "action": action, "subject": subject, "detail": detail or {}}
+
+    def list_audit_events(self, limit: int = 100) -> list[dict[str, Any]]:
+        self.init()
+        limit = max(1, min(500, int(limit)))
+        with self._connect() as conn:
+            rows = conn.execute("SELECT id, ts, actor, action, subject, detail FROM audit_log ORDER BY id DESC LIMIT ?", (limit,)).fetchall()
+        out = []
+        for r in rows:
+            try:
+                detail = json.loads(r["detail"] or "{}")
+            except Exception:  # noqa: BLE001
+                detail = {}
+            out.append({"id": r["id"], "ts": r["ts"], "actor": r["actor"], "action": r["action"], "subject": r["subject"], "detail": detail})
+        return out
 
 
 _DEFAULT_STORE: RunStore | None = None

@@ -1,0 +1,586 @@
+{
+  "schema": "mori.acie.invention.v1",
+  "id": "inv_20261226125303_962357a0",
+  "version": "3.0.0",
+  "status": "REGISTERED",
+  "component_id": "gen_affine_clamp_50f33a77",
+  "kind": "affine_clamp",
+  "objective": "Clamp 2x+1 between -10 and 10",
+  "request": "Clamp 2x+1 between -10 and 10",
+  "created_at": "2026-12-26T12:53:03.562+00:00",
+  "completed_at": "2026-12-26T12:53:03.906+00:00",
+  "registered_at": "2026-12-26T12:53:03.907+00:00",
+  "registered": true,
+  "component_spec": {
+    "schema": "mori.acie.component_spec.v1",
+    "id": "gen_affine_clamp_50f33a77",
+    "kind": "affine_clamp",
+    "title": "Clamped affine transform on numeric vector",
+    "summary": "Apply y = clamp(a*x + b, lo, hi) elementwise to a finite numeric vector.",
+    "inputs": [
+      {
+        "name": "input",
+        "type": "NumericVector",
+        "description": "inputs contains 'values': a list of finite JSON numbers"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "output",
+        "type": "NumericVector",
+        "description": "outputs contains 'values': a list of the same length with finite numbers"
+      }
+    ],
+    "params": {
+      "a": 2.0,
+      "b": 1.0,
+      "lo": -10.0,
+      "hi": 10.0
+    },
+    "preconditions": [
+      "inputs contains 'values': a list of finite JSON numbers",
+      "a and b are finite numbers; if both lo and hi are present then lo <= hi"
+    ],
+    "postconditions": [
+      "outputs contains 'values': a list of the same length with finite numbers",
+      "every output value equals a*x+b clamped to [lo, hi] within 1e-9"
+    ],
+    "constraints": [
+      "No filesystem, network, subprocess or external dependency access.",
+      "Only deterministic pure computation; no hidden state."
+    ],
+    "assumptions": [
+      "Inputs are JSON-serialisable and conform to the declared preconditions."
+    ],
+    "independent_oracle": {
+      "kind": "reference implementation in mori.acie, independent of generated source",
+      "template": "affine_clamp"
+    },
+    "permissions": [
+      "read supplied inputs only",
+      "pure deterministic computation"
+    ],
+    "non_goals": [
+      "No claim of generality beyond declared template and test distributions."
+    ]
+  },
+  "params": {
+    "a": 2.0,
+    "b": 1.0,
+    "lo": -10.0,
+    "hi": 10.0
+  },
+  "source": "def run(inputs):\n    if not isinstance(inputs, dict) or 'values' not in inputs:\n        raise TypeError('inputs must contain values')\n    values = inputs['values']\n    if not isinstance(values, list):\n        raise TypeError('values must be a list of finite numbers')\n    out = []\n    for x in values:\n        if isinstance(x, bool) or not isinstance(x, (int, float)):\n            raise TypeError('values must be a list of finite numbers')\n        xf = float(x)\n        if xf != xf or xf == float('inf') or xf == float('-inf'):\n            raise ValueError('values must be finite')\n        y = 2.0 * xf + 1.0\n        if y < -10.0: y = -10.0\n        if y > 10.0: y = 10.0\n        out.append(y)\n    return {'values': out}\n",
+  "source_digest": "1cbc45ab77f1171a06bfef2aa2ab69ce630b66648069125a9a4e39d0da7bd573",
+  "ast_audit": {
+    "ok": true,
+    "reasons": [],
+    "functions": [
+      "run"
+    ]
+  },
+  "type_check": {
+    "ok": true,
+    "type_errors": []
+  },
+  "test_records": [
+    {
+      "case_id": "dev-1",
+      "suite": "development",
+      "passed": true,
+      "problems": [],
+      "oracle_expected_digest": "5ec037fe319b8a8371fe7ca397eebbfde0435c54ff35f7c10932116f16aed5a0",
+      "actual_output_digest": "5ec037fe319b8a8371fe7ca397eebbfde0435c54ff35f7c10932116f16aed5a0"
+    },
+    {
+      "case_id": "dev-2",
+      "suite": "development",
+      "passed": true,
+      "problems": [],
+      "oracle_expected_digest": "e375fe06eed996c9d39057882c8e11575c7d6e4dbed12bca04b403a2856e435d",
+      "actual_output_digest": "e375fe06eed996c9d39057882c8e11575c7d6e4dbed12bca04b403a2856e435d"
+    },
+    {
+      "case_id": "dev-3",
+      "suite": "development",
+      "passed": true,
+      "problems": [],
+      "oracle_expected_digest": "8138e5e9bb95f27b029fa5e119d99c2e9a6b7f44c8a07faada29f295b76297d3",
+      "actual_output_digest": "8138e5e9bb95f27b029fa5e119d99c2e9a6b7f44c8a07faada29f295b76297d3"
+    },
+    {
+      "case_id": "pub-1",
+      "suite": "public",
+      "passed": true,
+      "problems": [],
+      "oracle_expected_digest": "642cd30d42396b0345b175c4e4e14eaf1182df950469c628eceb57edfcc2192a",
+      "actual_output_digest": "642cd30d42396b0345b175c4e4e14eaf1182df950469c628eceb57edfcc2192a"
+    },
+    {
+      "case_id": "pub-2",
+      "suite": "public",
+      "passed": true,
+      "problems": [],
+      "oracle_expected_digest": "d40c3ce8d808df201811612ad8fe5af5c62c066c76468703ab037a99883e639c",
+      "actual_output_digest": "d40c3ce8d808df201811612ad8fe5af5c62c066c76468703ab037a99883e639c"
+    },
+    {
+      "case_id": "pub-3",
+      "suite": "public",
+      "passed": true,
+      "problems": [],
+      "oracle_expected_digest": "894dafa177eb637a1352fb86bc4192c97e2da20fcdb952a80c49641678b56f8d",
+      "actual_output_digest": "894dafa177eb637a1352fb86bc4192c97e2da20fcdb952a80c49641678b56f8d"
+    }
+  ],
+  "adversarial_records": [
+    {
+      "case_id": "adv-1",
+      "suite": "adversarial",
+      "passed": true,
+      "problems": [],
+      "oracle_expected_digest": "1c7d80f52c3f34cf4cc935dded289a928679f3163d67664780068dfb50bdf203",
+      "actual_output_digest": "1c7d80f52c3f34cf4cc935dded289a928679f3163d67664780068dfb50bdf203"
+    },
+    {
+      "case_id": "adv-2",
+      "suite": "adversarial",
+      "passed": true,
+      "problems": [],
+      "oracle_expected_digest": "e75bbba9e1f7a294bb4c27091b45664a52bccf3013415f76891991fe4c261f38",
+      "actual_output_digest": "e75bbba9e1f7a294bb4c27091b45664a52bccf3013415f76891991fe4c261f38"
+    },
+    {
+      "case_id": "adv-3",
+      "suite": "adversarial",
+      "passed": true,
+      "problems": [],
+      "oracle_expected_digest": "4ed014835a5acd25648603345f4f80665decae5e9d7cacbbfd94433a62b2b13c",
+      "actual_output_digest": "4ed014835a5acd25648603345f4f80665decae5e9d7cacbbfd94433a62b2b13c"
+    },
+    {
+      "case_id": "adv-4",
+      "suite": "adversarial",
+      "passed": true,
+      "problems": [],
+      "expected_error": true,
+      "error_type": "TypeError"
+    },
+    {
+      "case_id": "adv-5",
+      "suite": "adversarial",
+      "passed": true,
+      "problems": [],
+      "expected_error": true,
+      "error_type": "TypeError"
+    },
+    {
+      "case_id": "adv-6",
+      "suite": "adversarial",
+      "passed": true,
+      "problems": [],
+      "expected_error": true,
+      "error_type": "TypeError"
+    }
+  ],
+  "mutation_audit": {
+    "all_correct": true,
+    "cases_tested": 6,
+    "mutants_tested": 17,
+    "mutants_rejected": 17,
+    "controls_tested": 6
+  },
+  "reproducibility": {
+    "reproducible": true,
+    "cases_compared": 12,
+    "mismatches": [],
+    "original_worker_pid": 19447,
+    "rerun_worker_pid": 19450,
+    "fresh_worker": true
+  },
+  "ablation": {
+    "description": "raw identity pass-through (component removed) evaluated by the same independent validator",
+    "cases_tested": 6,
+    "cases_failed_without_component": 5,
+    "necessary": true
+  },
+  "verification": {
+    "independent_oracle_cases_checked": 9,
+    "all_cases_passed": true,
+    "cases_passed": 12,
+    "cases_total": 12,
+    "pass_rate": 1.0,
+    "wilson_95_ci": [
+      0.7575,
+      1.0
+    ],
+    "mutation_audit": {
+      "all_correct": true,
+      "cases_tested": 6,
+      "mutants_tested": 17,
+      "mutants_rejected": 17,
+      "controls_tested": 6
+    },
+    "ablation": {
+      "description": "raw identity pass-through (component removed) evaluated by the same independent validator",
+      "cases_tested": 6,
+      "cases_failed_without_component": 5,
+      "necessary": true
+    },
+    "source_digest": "1cbc45ab77f1171a06bfef2aa2ab69ce630b66648069125a9a4e39d0da7bd573",
+    "oracle_digest": "e9bc8148454489703af4798571b2de0a0eb2af21992fd3696fa40fe1c203f4e6",
+    "builtin_library_modified": false,
+    "generated_code_in_api_process": false,
+    "independent_oracle": true
+  },
+  "trace": [
+    {
+      "stage": "PROPOSED",
+      "status": "done",
+      "message": "Invention request recorded",
+      "details": {
+        "request": "Clamp 2x+1 between -10 and 10",
+        "requested_kind": null
+      },
+      "at": "2026-12-26T12:53:03.562+00:00"
+    },
+    {
+      "stage": "PROPOSED",
+      "status": "done",
+      "message": "Matched bounded template 'affine_clamp'",
+      "details": {
+        "template": "affine_clamp"
+      },
+      "at": "2026-12-26T12:53:03.562+00:00"
+    },
+    {
+      "stage": "SPECIFIED",
+      "status": "done",
+      "message": "Typed contract, params, preconditions, postconditions, constraints and independent oracle defined",
+      "details": {
+        "component_spec": {
+          "schema": "mori.acie.component_spec.v1",
+          "id": "gen_affine_clamp_50f33a77",
+          "kind": "affine_clamp",
+          "title": "Clamped affine transform on numeric vector",
+          "summary": "Apply y = clamp(a*x + b, lo, hi) elementwise to a finite numeric vector.",
+          "inputs": [
+            {
+              "name": "input",
+              "type": "NumericVector",
+              "description": "inputs contains 'values': a list of finite JSON numbers"
+            }
+          ],
+          "outputs": [
+            {
+              "name": "output",
+              "type": "NumericVector",
+              "description": "outputs contains 'values': a list of the same length with finite numbers"
+            }
+          ],
+          "params": {
+            "a": 2.0,
+            "b": 1.0,
+            "lo": -10.0,
+            "hi": 10.0
+          },
+          "preconditions": [
+            "inputs contains 'values': a list of finite JSON numbers",
+            "a and b are finite numbers; if both lo and hi are present then lo <= hi"
+          ],
+          "postconditions": [
+            "outputs contains 'values': a list of the same length with finite numbers",
+            "every output value equals a*x+b clamped to [lo, hi] within 1e-9"
+          ],
+          "constraints": [
+            "No filesystem, network, subprocess or external dependency access.",
+            "Only deterministic pure computation; no hidden state."
+          ],
+          "assumptions": [
+            "Inputs are JSON-serialisable and conform to the declared preconditions."
+          ],
+          "independent_oracle": {
+            "kind": "reference implementation in mori.acie, independent of generated source",
+            "template": "affine_clamp"
+          },
+          "permissions": [
+            "read supplied inputs only",
+            "pure deterministic computation"
+          ],
+          "non_goals": [
+            "No claim of generality beyond declared template and test distributions."
+          ]
+        }
+      },
+      "at": "2026-12-26T12:53:03.563+00:00"
+    },
+    {
+      "stage": "GENERATED",
+      "status": "done",
+      "message": "Source generated deterministically and passed static AST audit",
+      "details": {
+        "source_digest": "1cbc45ab77f1171a06bfef2aa2ab69ce630b66648069125a9a4e39d0da7bd573",
+        "source_chars": 720,
+        "ast_audit": {
+          "ok": true,
+          "reasons": [],
+          "functions": [
+            "run"
+          ]
+        }
+      },
+      "at": "2026-12-26T12:53:03.564+00:00"
+    },
+    {
+      "stage": "TYPE_CHECKED",
+      "status": "done",
+      "message": "Contract types are ground and non-empty; isolated type probe matched declared output structure",
+      "details": {
+        "probe_worker_pid": 19446,
+        "probe_wall_ms": 82.403
+      },
+      "at": "2026-12-26T12:53:03.646+00:00"
+    },
+    {
+      "stage": "TESTED",
+      "status": "done",
+      "message": "6/6 development+public cases passed independent oracle validation in isolated worker",
+      "details": {
+        "passed": 6,
+        "total": 6,
+        "cases": [
+          {
+            "case_id": "dev-1",
+            "suite": "development",
+            "passed": true,
+            "problems": [],
+            "oracle_expected_digest": "5ec037fe319b8a8371fe7ca397eebbfde0435c54ff35f7c10932116f16aed5a0",
+            "actual_output_digest": "5ec037fe319b8a8371fe7ca397eebbfde0435c54ff35f7c10932116f16aed5a0"
+          },
+          {
+            "case_id": "dev-2",
+            "suite": "development",
+            "passed": true,
+            "problems": [],
+            "oracle_expected_digest": "e375fe06eed996c9d39057882c8e11575c7d6e4dbed12bca04b403a2856e435d",
+            "actual_output_digest": "e375fe06eed996c9d39057882c8e11575c7d6e4dbed12bca04b403a2856e435d"
+          },
+          {
+            "case_id": "dev-3",
+            "suite": "development",
+            "passed": true,
+            "problems": [],
+            "oracle_expected_digest": "8138e5e9bb95f27b029fa5e119d99c2e9a6b7f44c8a07faada29f295b76297d3",
+            "actual_output_digest": "8138e5e9bb95f27b029fa5e119d99c2e9a6b7f44c8a07faada29f295b76297d3"
+          },
+          {
+            "case_id": "pub-1",
+            "suite": "public",
+            "passed": true,
+            "problems": [],
+            "oracle_expected_digest": "642cd30d42396b0345b175c4e4e14eaf1182df950469c628eceb57edfcc2192a",
+            "actual_output_digest": "642cd30d42396b0345b175c4e4e14eaf1182df950469c628eceb57edfcc2192a"
+          },
+          {
+            "case_id": "pub-2",
+            "suite": "public",
+            "passed": true,
+            "problems": [],
+            "oracle_expected_digest": "d40c3ce8d808df201811612ad8fe5af5c62c066c76468703ab037a99883e639c",
+            "actual_output_digest": "d40c3ce8d808df201811612ad8fe5af5c62c066c76468703ab037a99883e639c"
+          },
+          {
+            "case_id": "pub-3",
+            "suite": "public",
+            "passed": true,
+            "problems": [],
+            "oracle_expected_digest": "894dafa177eb637a1352fb86bc4192c97e2da20fcdb952a80c49641678b56f8d",
+            "actual_output_digest": "894dafa177eb637a1352fb86bc4192c97e2da20fcdb952a80c49641678b56f8d"
+          }
+        ],
+        "worker": {
+          "pid": 19447,
+          "python": "3.12.16",
+          "limits": {
+            "RLIMIT_CPU": 3,
+            "RLIMIT_FSIZE": 1048576,
+            "RLIMIT_NOFILE": 32,
+            "RLIMIT_NPROC": 0
+          },
+          "sandbox_restrictions": [
+            "restricted builtins and import whitelist",
+            "Python audit hook blocks file opens, network, subprocesses, ctypes",
+            "POSIX rlimits applied where supported",
+            "minimal environment and temporary cwd"
+          ],
+          "returncode": 0,
+          "stderr_tail": ""
+        },
+        "wall_ms": 149.968
+      },
+      "at": "2026-12-26T12:53:03.797+00:00"
+    },
+    {
+      "stage": "ADVERSARIAL_TESTED",
+      "status": "done",
+      "message": "adversarial 6/6 passed; validator rejected 17/17 corrupted outputs and accepted all controls",
+      "details": {
+        "adversarial": [
+          {
+            "case_id": "adv-1",
+            "suite": "adversarial",
+            "passed": true,
+            "problems": [],
+            "oracle_expected_digest": "1c7d80f52c3f34cf4cc935dded289a928679f3163d67664780068dfb50bdf203",
+            "actual_output_digest": "1c7d80f52c3f34cf4cc935dded289a928679f3163d67664780068dfb50bdf203"
+          },
+          {
+            "case_id": "adv-2",
+            "suite": "adversarial",
+            "passed": true,
+            "problems": [],
+            "oracle_expected_digest": "e75bbba9e1f7a294bb4c27091b45664a52bccf3013415f76891991fe4c261f38",
+            "actual_output_digest": "e75bbba9e1f7a294bb4c27091b45664a52bccf3013415f76891991fe4c261f38"
+          },
+          {
+            "case_id": "adv-3",
+            "suite": "adversarial",
+            "passed": true,
+            "problems": [],
+            "oracle_expected_digest": "4ed014835a5acd25648603345f4f80665decae5e9d7cacbbfd94433a62b2b13c",
+            "actual_output_digest": "4ed014835a5acd25648603345f4f80665decae5e9d7cacbbfd94433a62b2b13c"
+          },
+          {
+            "case_id": "adv-4",
+            "suite": "adversarial",
+            "passed": true,
+            "problems": [],
+            "expected_error": true,
+            "error_type": "TypeError"
+          },
+          {
+            "case_id": "adv-5",
+            "suite": "adversarial",
+            "passed": true,
+            "problems": [],
+            "expected_error": true,
+            "error_type": "TypeError"
+          },
+          {
+            "case_id": "adv-6",
+            "suite": "adversarial",
+            "passed": true,
+            "problems": [],
+            "expected_error": true,
+            "error_type": "TypeError"
+          }
+        ],
+        "mutation_audit": {
+          "all_correct": true,
+          "cases_tested": 6,
+          "mutants_tested": 17,
+          "mutants_rejected": 17,
+          "controls_tested": 6
+        }
+      },
+      "at": "2026-12-26T12:53:03.857+00:00"
+    },
+    {
+      "stage": "REPRODUCIBLE",
+      "status": "done",
+      "message": "Fresh worker rerun matched on 12/12 cases (pids 19447 vs 19450)",
+      "details": {
+        "cases_compared": 12,
+        "mismatches": [],
+        "original_worker_pid": 19447,
+        "rerun_worker_pid": 19450,
+        "rerun_wall_ms": 48.457
+      },
+      "at": "2026-12-26T12:53:03.906+00:00"
+    },
+    {
+      "stage": "VERIFIED",
+      "status": "done",
+      "message": "12/12 cases passed; oracle consistent on 9 non-error cases; ablation necessary on 5/6 cases",
+      "details": {
+        "verification": {
+          "independent_oracle_cases_checked": 9,
+          "all_cases_passed": true,
+          "cases_passed": 12,
+          "cases_total": 12,
+          "pass_rate": 1.0,
+          "wilson_95_ci": [
+            0.7575,
+            1.0
+          ],
+          "mutation_audit": {
+            "all_correct": true,
+            "cases_tested": 6,
+            "mutants_tested": 17,
+            "mutants_rejected": 17,
+            "controls_tested": 6
+          },
+          "ablation": {
+            "description": "raw identity pass-through (component removed) evaluated by the same independent validator",
+            "cases_tested": 6,
+            "cases_failed_without_component": 5,
+            "necessary": true
+          },
+          "source_digest": "1cbc45ab77f1171a06bfef2aa2ab69ce630b66648069125a9a4e39d0da7bd573",
+          "oracle_digest": "e9bc8148454489703af4798571b2de0a0eb2af21992fd3696fa40fe1c203f4e6",
+          "builtin_library_modified": false,
+          "generated_code_in_api_process": false,
+          "independent_oracle": true
+        }
+      },
+      "at": "2026-12-26T12:53:03.906+00:00"
+    },
+    {
+      "stage": "REGISTERED",
+      "status": "done",
+      "message": "Registered in the isolated generated-component catalog after independent oracle verification",
+      "details": {
+        "component_id": "gen_affine_clamp_50f33a77",
+        "registry_fingerprint": "405a0d3bbea3ee3c66144789c08b1dd3480996080a239d45d4b80bd7d71670f0"
+      },
+      "at": "2026-12-26T12:53:03.907+00:00"
+    }
+  ],
+  "registry": {
+    "registered": true,
+    "registry_namespace": "acie_inventions",
+    "registry_fingerprint": "405a0d3bbea3ee3c66144789c08b1dd3480996080a239d45d4b80bd7d71670f0",
+    "loaded_into_trusted_library": false,
+    "note": "Registered in the ACIE generated-component catalog with full evidence; not loaded into the trusted API process or declared discovery library."
+  },
+  "sandbox": {
+    "type": "fresh subprocess with Python-level restrictions and POSIX rlimits",
+    "worker": "mori.acie_worker via python -m",
+    "restrictions": [
+      "restricted builtin namespace; only the math module can be imported",
+      "Python audit hook blocking open(), network sockets, subprocesses, ctypes, dynamic exec/eval",
+      "POSIX rlimits: CPU, address space, file size, open files, process count where supported",
+      "minimal environment, temporary working directory, parent-enforced wall-clock timeout and output cap"
+    ],
+    "not_claimed": [
+      "NOT a container, virtual machine, seccomp or OS-level syscall sandbox",
+      "NOT hardened multi-tenant isolation: same-user process memory/kernel vulnerabilities are out of scope",
+      "Generated components are never loaded into the trusted API process or the declared discovery library"
+    ],
+    "timeout_s": 8.0,
+    "cpu_seconds": 3
+  },
+  "classification": "VERIFIED_GENERATED_COMPONENT",
+  "limitations": [
+    "Bounded template synthesis only; NOT open-ended arbitrary code synthesis.",
+    "Process-level sandbox with Python guards, not a container/VM.",
+    "Evidence covers declared contract and test distributions only; no mathematical proof is claimed.",
+    "Registered component is not auto-loaded into discovery; activation requires explicit deployment review."
+  ],
+  "explicit_non_claims": [
+    "No claim that arbitrary natural-language requests can be invented.",
+    "No claim of mathematical proof or world-first novelty.",
+    "No trust elevation or automatic execution inside the MORI API process."
+  ],
+  "wall_ms": 344.73
+}

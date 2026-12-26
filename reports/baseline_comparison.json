@@ -1,0 +1,80 @@
+{
+  "schema": "mori.report.baseline_comparison.v1",
+  "arena_generated_at": "2026-12-26T14:50:41+00:00",
+  "arena_mori_version": "3.0.0",
+  "baseline_path": "benchmark/results/mori2_full/latest.json",
+  "baseline_generated_at": "2026-12-19T11:43:48+00:00",
+  "baseline_schema": "mori.benchmark.v2",
+  "baseline_scope": {
+    "goals": 48,
+    "rows": 288
+  },
+  "total_regressions": 0,
+  "matched_by_method": {
+    "coding_agent": {
+      "matched_goal_trials": 48,
+      "regressions": [],
+      "regression_count": 0,
+      "improvements": [],
+      "improvement_count": 0,
+      "unchanged": 48,
+      "has_regressions": false
+    },
+    "llm_assisted_planning": {
+      "matched_goal_trials": 0,
+      "regressions": [],
+      "regression_count": 0,
+      "improvements": [],
+      "improvement_count": 0,
+      "unchanged": 0,
+      "has_regressions": false
+    },
+    "llm_tool_selection": {
+      "matched_goal_trials": 48,
+      "regressions": [],
+      "regression_count": 0,
+      "improvements": [],
+      "improvement_count": 0,
+      "unchanged": 48,
+      "has_regressions": false
+    },
+    "manual_predefined": {
+      "matched_goal_trials": 48,
+      "regressions": [],
+      "regression_count": 0,
+      "improvements": [],
+      "improvement_count": 0,
+      "unchanged": 48,
+      "has_regressions": false
+    },
+    "mori": {
+      "matched_goal_trials": 48,
+      "regressions": [],
+      "regression_count": 0,
+      "improvements": [],
+      "improvement_count": 0,
+      "unchanged": 48,
+      "has_regressions": false
+    },
+    "surface_graph_search": {
+      "matched_goal_trials": 48,
+      "regressions": [],
+      "regression_count": 0,
+      "improvements": [],
+      "improvement_count": 0,
+      "unchanged": 48,
+      "has_regressions": false
+    },
+    "workflow_orchestration": {
+      "matched_goal_trials": 48,
+      "regressions": [],
+      "regression_count": 0,
+      "improvements": [],
+      "improvement_count": 0,
+      "unchanged": 48,
+      "has_regressions": false
+    }
+  },
+  "regressions_reported_honestly": true,
+  "scope_note": "Comparison covers only overlapping (goal_id, method) rows present in both the arena run and the baseline file."
+}

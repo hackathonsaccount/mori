@@ -1,0 +1,7 @@
+{
+  "objective": "Clamp 2x+1 between -10 and 10",
+  "require_approval": true,
+  "max_experiments": 6,
+  "budget_usd": 0,
+  "note": "Example request showing the approval gate and deterministic mission planning."
+}

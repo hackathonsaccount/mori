@@ -29,3 +29,6 @@ film/assets/qa/
 film/assets/render/
 film/assets/frames/
 film/out/
+
+# local signing keys (never commit private keys)
+data/keys/

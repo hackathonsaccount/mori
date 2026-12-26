@@ -11,7 +11,7 @@ from __future__ import annotations
 import heapq
 import time
 from dataclasses import dataclass, field
-from typing import Any, Iterable, Sequence
+from typing import Any, Iterable, Mapping, Sequence
 
 from .core import Operator, Port, Registry, Type, unify
 
@@ -322,6 +322,9 @@ def discover(
     max_expansions: int = 2400,
     max_candidates: int = 10,
     max_depth: int = 20,
+    operator_priority: Mapping[str, float] | None = None,
+    skip_sequences: Iterable[Sequence[str]] | None = None,
+    diagnostics_extra: Mapping[str, Any] | None = None,
 ) -> SearchResult:
     """Search for candidate plans that bind the goal's required outputs.
 
@@ -372,10 +375,19 @@ def discover(
     stats.surface_operators_available = sum(1 for o in ops if not o.is_latent)
 
     # Operator ordering is deterministic: cheaper, fewer inputs, surface before latent, key.
+    # MORI 3.0 optional ADI priorities prepend a deterministic bias while
+    # leaving default ordering untouched when no priorities are supplied.
+    priority_map = {str(k): float(v) for k, v in (operator_priority or {}).items()}
+    has_priority = bool(priority_map)
+
     def op_sort_key(op: Operator) -> tuple[Any, ...]:
-        return (op.cost_units, len(op.inputs), 1 if op.is_latent else 0, op.key)
+        base = (op.cost_units, len(op.inputs), 1 if op.is_latent else 0, op.key)
+        if has_priority:
+            return (-priority_map.get(op.key, 0.0), *base)
+        return base
 
     ops_sorted = sorted(ops, key=op_sort_key)
+    skip_set = {tuple(str(x) for x in seq) for seq in (skip_sequences or ()) if seq}
     relaxed = [
         (
             tuple(p.type.name for p in op.inputs),
@@ -458,9 +470,17 @@ def discover(
     def note_prune(reason: str) -> None:
         prune_reasons[reason] = prune_reasons.get(reason, 0) + 1
 
+    skipped_historical = 0
+
     def record(plan: Plan, cost: float) -> bool:
+        nonlocal skipped_historical
         plan = prune_plan(plan)
         cost = sum(registry.operator(n.op_key).cost_units for n in plan.nodes)
+        seq = tuple(n.op_key for n in plan.nodes)
+        if skip_set and seq in skip_set:
+            note_prune("adi_historical_rejection")
+            skipped_historical += 1
+            return False
         recipe = recipe_of(plan)
         if recipe in seen_recipes:
             note_prune("duplicate_recipe")
@@ -538,4 +558,12 @@ def discover(
         goal_inputs=inputs,
         goal_outputs=outputs,
     )
+    if has_priority or skip_set or diagnostics_extra:
+        result.diagnostics["adi"] = {
+            "priorities_applied": len(priority_map),
+            "priority_keys": sorted(priority_map)[:24],
+            "skip_sequences_configured": len(skip_set),
+            "skipped_historical_candidates": skipped_historical,
+            "extra": dict(diagnostics_extra or {}),
+        }
     return result

@@ -1,0 +1,641 @@
+{
+  "method": "surface_graph_search",
+  "goal_id": "audit",
+  "goal_title": "Recover duplicate vendor payments from a messy ledger",
+  "goal_short_title": "Duplicate payment recovery",
+  "goal_family": "Audit",
+  "available": true,
+  "verified": true,
+  "visible_only_success": false,
+  "classification": null,
+  "certified": false,
+  "candidates_proposed": 2,
+  "valid_plans": 2,
+  "invalid_plans": 0,
+  "verified_plans": 1,
+  "tests_passed": 11,
+  "tests_total": 11,
+  "pass_rate": 1.0,
+  "suite_counts": {
+    "visible": 3,
+    "holdout": 4,
+    "adversarial": 4
+  },
+  "suites": {
+    "visible": {
+      "passed": 3,
+      "total": 3
+    },
+    "holdout": {
+      "passed": 4,
+      "total": 4
+    },
+    "adversarial": {
+      "passed": 4,
+      "total": 4
+    }
+  },
+  "search_ms": 12.916,
+  "execution_ms": 186.23,
+  "total_ms": 199.15,
+  "states_expanded": 21,
+  "llm_ms": null,
+  "llm_tokens": null,
+  "peak_rss_bytes": 32325632,
+  "uses_latent": false,
+  "failures": [],
+  "notes": "",
+  "details": {
+    "cases": [
+      {
+        "case_id": "visible-1",
+        "suite": "visible",
+        "passed": true,
+        "checks": [
+          {
+            "name": "report_present",
+            "passed": true,
+            "detail": "AuditReport artifact is present"
+          },
+          {
+            "name": "groups_well_formed",
+            "passed": true,
+            "detail": "suspect groups are disjoint sets of at least two known payments"
+          },
+          {
+            "name": "no_missed_groups",
+            "passed": true,
+            "detail": "all 3 policy-qualified duplicate groups were found"
+          },
+          {
+            "name": "no_false_groups",
+            "passed": true,
+            "detail": "no extra, merged or split groups"
+          },
+          {
+            "name": "summary_fields_consistent",
+            "passed": true,
+            "detail": "group count and flagged ids match the reported groups"
+          },
+          {
+            "name": "amounts_consistent",
+            "passed": true,
+            "detail": "recoverable total $11443.88 matches the ledger"
+          },
+          {
+            "name": "exact_policy_recovery",
+            "passed": true,
+            "detail": "exactly the 3 policy-linked groups with correct recoverable total $11443.88"
+          }
+        ],
+        "counterexamples": []
+      },
+      {
+        "case_id": "visible-2",
+        "suite": "visible",
+        "passed": true,
+        "checks": [
+          {
+            "name": "report_present",
+            "passed": true,
+            "detail": "AuditReport artifact is present"
+          },
+          {
+            "name": "groups_well_formed",
+            "passed": true,
+            "detail": "suspect groups are disjoint sets of at least two known payments"
+          },
+          {
+            "name": "no_missed_groups",
+            "passed": true,
+            "detail": "all 4 policy-qualified duplicate groups were found"
+          },
+          {
+            "name": "no_false_groups",
+            "passed": true,
+            "detail": "no extra, merged or split groups"
+          },
+          {
+            "name": "summary_fields_consistent",
+            "passed": true,
+            "detail": "group count and flagged ids match the reported groups"
+          },
+          {
+            "name": "amounts_consistent",
+            "passed": true,
+            "detail": "recoverable total $15306.60 matches the ledger"
+          },
+          {
+            "name": "exact_policy_recovery",
+            "passed": true,
+            "detail": "exactly the 4 policy-linked groups with correct recoverable total $15306.60"
+          }
+        ],
+        "counterexamples": []
+      },
+      {
+        "case_id": "visible-3",
+        "suite": "visible",
+        "passed": true,
+        "checks": [
+          {
+            "name": "report_present",
+            "passed": true,
+            "detail": "AuditReport artifact is present"
+          },
+          {
+            "name": "groups_well_formed",
+            "passed": true,
+            "detail": "suspect groups are disjoint sets of at least two known payments"
+          },
+          {
+            "name": "no_missed_groups",
+            "passed": true,
+            "detail": "all 3 policy-qualified duplicate groups were found"
+          },
+          {
+            "name": "no_false_groups",
+            "passed": true,
+            "detail": "no extra, merged or split groups"
+          },
+          {
+            "name": "summary_fields_consistent",
+            "passed": true,
+            "detail": "group count and flagged ids match the reported groups"
+          },
+          {
+            "name": "amounts_consistent",
+            "passed": true,
+            "detail": "recoverable total $16107.57 matches the ledger"
+          },
+          {
+            "name": "exact_policy_recovery",
+            "passed": true,
+            "detail": "exactly the 3 policy-linked groups with correct recoverable total $16107.57"
+          }
+        ],
+        "counterexamples": []
+      },
+      {
+        "case_id": "holdout-1",
+        "suite": "holdout",
+        "passed": true,
+        "checks": [
+          {
+            "name": "report_present",
+            "passed": true,
+            "detail": "AuditReport artifact is present"
+          },
+          {
+            "name": "groups_well_formed",
+            "passed": true,
+            "detail": "suspect groups are disjoint sets of at least two known payments"
+          },
+          {
+            "name": "no_missed_groups",
+            "passed": true,
+            "detail": "all 5 policy-qualified duplicate groups were found"
+          },
+          {
+            "name": "no_false_groups",
+            "passed": true,
+            "detail": "no extra, merged or split groups"
+          },
+          {
+            "name": "summary_fields_consistent",
+            "passed": true,
+            "detail": "group count and flagged ids match the reported groups"
+          },
+          {
+            "name": "amounts_consistent",
+            "passed": true,
+            "detail": "recoverable total $21226.31 matches the ledger"
+          },
+          {
+            "name": "exact_policy_recovery",
+            "passed": true,
+            "detail": "exactly the 5 policy-linked groups with correct recoverable total $21226.31"
+          }
+        ],
+        "counterexamples": []
+      },
+      {
+        "case_id": "holdout-2",
+        "suite": "holdout",
+        "passed": true,
+        "checks": [
+          {
+            "name": "report_present",
+            "passed": true,
+            "detail": "AuditReport artifact is present"
+          },
+          {
+            "name": "groups_well_formed",
+            "passed": true,
+            "detail": "suspect groups are disjoint sets of at least two known payments"
+          },
+          {
+            "name": "no_missed_groups",
+            "passed": true,
+            "detail": "all 4 policy-qualified duplicate groups were found"
+          },
+          {
+            "name": "no_false_groups",
+            "passed": true,
+            "detail": "no extra, merged or split groups"
+          },
+          {
+            "name": "summary_fields_consistent",
+            "passed": true,
+            "detail": "group count and flagged ids match the reported groups"
+          },
+          {
+            "name": "amounts_consistent",
+            "passed": true,
+            "detail": "recoverable total $15214.31 matches the ledger"
+          },
+          {
+            "name": "exact_policy_recovery",
+            "passed": true,
+            "detail": "exactly the 4 policy-linked groups with correct recoverable total $15214.31"
+          }
+        ],
+        "counterexamples": []
+      },
+      {
+        "case_id": "holdout-3",
+        "suite": "holdout",
+        "passed": true,
+        "checks": [
+          {
+            "name": "report_present",
+            "passed": true,
+            "detail": "AuditReport artifact is present"
+          },
+          {
+            "name": "groups_well_formed",
+            "passed": true,
+            "detail": "suspect groups are disjoint sets of at least two known payments"
+          },
+          {
+            "name": "no_missed_groups",
+            "passed": true,
+            "detail": "all 3 policy-qualified duplicate groups were found"
+          },
+          {
+            "name": "no_false_groups",
+            "passed": true,
+            "detail": "no extra, merged or split groups"
+          },
+          {
+            "name": "summary_fields_consistent",
+            "passed": true,
+            "detail": "group count and flagged ids match the reported groups"
+          },
+          {
+            "name": "amounts_consistent",
+            "passed": true,
+            "detail": "recoverable total $7402.15 matches the ledger"
+          },
+          {
+            "name": "exact_policy_recovery",
+            "passed": true,
+            "detail": "exactly the 3 policy-linked groups with correct recoverable total $7402.15"
+          }
+        ],
+        "counterexamples": []
+      },
+      {
+        "case_id": "holdout-4",
+        "suite": "holdout",
+        "passed": true,
+        "checks": [
+          {
+            "name": "report_present",
+            "passed": true,
+            "detail": "AuditReport artifact is present"
+          },
+          {
+            "name": "groups_well_formed",
+            "passed": true,
+            "detail": "suspect groups are disjoint sets of at least two known payments"
+          },
+          {
+            "name": "no_missed_groups",
+            "passed": true,
+            "detail": "all 5 policy-qualified duplicate groups were found"
+          },
+          {
+            "name": "no_false_groups",
+            "passed": true,
+            "detail": "no extra, merged or split groups"
+          },
+          {
+            "name": "summary_fields_consistent",
+            "passed": true,
+            "detail": "group count and flagged ids match the reported groups"
+          },
+          {
+            "name": "amounts_consistent",
+            "passed": true,
+            "detail": "recoverable total $13200.57 matches the ledger"
+          },
+          {
+            "name": "exact_policy_recovery",
+            "passed": true,
+            "detail": "exactly the 5 policy-linked groups with correct recoverable total $13200.57"
+          }
+        ],
+        "counterexamples": []
+      },
+      {
+        "case_id": "adversarial-1",
+        "suite": "adversarial",
+        "passed": true,
+        "checks": [
+          {
+            "name": "report_present",
+            "passed": true,
+            "detail": "AuditReport artifact is present"
+          },
+          {
+            "name": "groups_well_formed",
+            "passed": true,
+            "detail": "suspect groups are disjoint sets of at least two known payments"
+          },
+          {
+            "name": "no_missed_groups",
+            "passed": true,
+            "detail": "all 4 policy-qualified duplicate groups were found"
+          },
+          {
+            "name": "no_false_groups",
+            "passed": true,
+            "detail": "no extra, merged or split groups"
+          },
+          {
+            "name": "summary_fields_consistent",
+            "passed": true,
+            "detail": "group count and flagged ids match the reported groups"
+          },
+          {
+            "name": "amounts_consistent",
+            "passed": true,
+            "detail": "recoverable total $22655.83 matches the ledger"
+          },
+          {
+            "name": "exact_policy_recovery",
+            "passed": true,
+            "detail": "exactly the 4 policy-linked groups with correct recoverable total $22655.83"
+          }
+        ],
+        "counterexamples": []
+      },
+      {
+        "case_id": "adversarial-2",
+        "suite": "adversarial",
+        "passed": true,
+        "checks": [
+          {
+            "name": "report_present",
+            "passed": true,
+            "detail": "AuditReport artifact is present"
+          },
+          {
+            "name": "groups_well_formed",
+            "passed": true,
+            "detail": "suspect groups are disjoint sets of at least two known payments"
+          },
+          {
+            "name": "no_missed_groups",
+            "passed": true,
+            "detail": "all 4 policy-qualified duplicate groups were found"
+          },
+          {
+            "name": "no_false_groups",
+            "passed": true,
+            "detail": "no extra, merged or split groups"
+          },
+          {
+            "name": "summary_fields_consistent",
+            "passed": true,
+            "detail": "group count and flagged ids match the reported groups"
+          },
+          {
+            "name": "amounts_consistent",
+            "passed": true,
+            "detail": "recoverable total $20686.08 matches the ledger"
+          },
+          {
+            "name": "exact_policy_recovery",
+            "passed": true,
+            "detail": "exactly the 4 policy-linked groups with correct recoverable total $20686.08"
+          }
+        ],
+        "counterexamples": []
+      },
+      {
+        "case_id": "adversarial-3",
+        "suite": "adversarial",
+        "passed": true,
+        "checks": [
+          {
+            "name": "report_present",
+            "passed": true,
+            "detail": "AuditReport artifact is present"
+          },
+          {
+            "name": "groups_well_formed",
+            "passed": true,
+            "detail": "suspect groups are disjoint sets of at least two known payments"
+          },
+          {
+            "name": "no_missed_groups",
+            "passed": true,
+            "detail": "all 5 policy-qualified duplicate groups were found"
+          },
+          {
+            "name": "no_false_groups",
+            "passed": true,
+            "detail": "no extra, merged or split groups"
+          },
+          {
+            "name": "summary_fields_consistent",
+            "passed": true,
+            "detail": "group count and flagged ids match the reported groups"
+          },
+          {
+            "name": "amounts_consistent",
+            "passed": true,
+            "detail": "recoverable total $17766.95 matches the ledger"
+          },
+          {
+            "name": "exact_policy_recovery",
+            "passed": true,
+            "detail": "exactly the 5 policy-linked groups with correct recoverable total $17766.95"
+          }
+        ],
+        "counterexamples": []
+      },
+      {
+        "case_id": "adversarial-4",
+        "suite": "adversarial",
+        "passed": true,
+        "checks": [
+          {
+            "name": "report_present",
+            "passed": true,
+            "detail": "AuditReport artifact is present"
+          },
+          {
+            "name": "groups_well_formed",
+            "passed": true,
+            "detail": "suspect groups are disjoint sets of at least two known payments"
+          },
+          {
+            "name": "no_missed_groups",
+            "passed": true,
+            "detail": "all 6 policy-qualified duplicate groups were found"
+          },
+          {
+            "name": "no_false_groups",
+            "passed": true,
+            "detail": "no extra, merged or split groups"
+          },
+          {
+            "name": "summary_fields_consistent",
+            "passed": true,
+            "detail": "group count and flagged ids match the reported groups"
+          },
+          {
+            "name": "amounts_consistent",
+            "passed": true,
+            "detail": "recoverable total $24559.85 matches the ledger"
+          },
+          {
+            "name": "exact_policy_recovery",
+            "passed": true,
+            "detail": "exactly the 6 policy-linked groups with correct recoverable total $24559.85"
+          }
+        ],
+        "counterexamples": []
+      }
+    ],
+    "sequence": [
+      "csv_parse",
+      "ledger_normalizer",
+      "audit_policy_loader",
+      "payment_pair_generator",
+      "payment_pair_scorer",
+      "duplicate_policy_classifier",
+      "union_find_components",
+      "compose_audit_report"
+    ],
+    "node_count": 8,
+    "latent_ops": [],
+    "sandbox_ok": true,
+    "search": {
+      "states_generated": 32,
+      "states_expanded": 21,
+      "states_pruned": 13,
+      "operators_available": 11,
+      "candidates_found": 2
+    },
+    "proposed": [
+      {
+        "sequence": [
+          "csv_parse",
+          "ledger_normalizer",
+          "exact_duplicate_checker",
+          "union_find_components",
+          "compose_audit_report"
+        ],
+        "node_count": 5,
+        "latent_ops": [],
+        "cost_units": 4.6
+      },
+      {
+        "sequence": [
+          "csv_parse",
+          "ledger_normalizer",
+          "audit_policy_loader",
+          "payment_pair_generator",
+          "payment_pair_scorer",
+          "duplicate_policy_classifier",
+          "union_find_components",
+          "compose_audit_report"
+        ],
+        "node_count": 8,
+        "latent_ops": [],
+        "cost_units": 7.1
+      }
+    ],
+    "all_candidates": [
+      {
+        "label": "candidate-1",
+        "digest": "e495d0ece481ee1bb0cf62d3c104c6eafd9f5406991928204ac454ef6f93ce04",
+        "verified": false,
+        "passed": 0,
+        "total": 11,
+        "sequence": [
+          "csv_parse",
+          "ledger_normalizer",
+          "exact_duplicate_checker",
+          "union_find_components",
+          "compose_audit_report"
+        ],
+        "uses_latent": false,
+        "latent_ops": [],
+        "first_failure": {
+          "case_id": "visible-1",
+          "suite": "visible",
+          "execution_ok": true,
+          "failed_checks": [
+            "no_missed_groups",
+            "exact_policy_recovery"
+          ],
+          "counterexamples": [
+            "Missed duplicate group {PMT-1001, PMT-1003} ($2887.97 recoverable, retaining PMT-1001): PMT-1001 'Northwind Logistics, Inc.' 2026-03-06 $2879.04 invoice='TBD'; PMT-1003 'Norhwind Logistics LLC' 2026-03-07 $2887.97 invoice=None. Policy evidence: pair satisfies the policy.",
+            "Missed duplicate group {PMT-1011, PMT-1013, PMT-1016} ($7112.05 recoverable, retaining PMT-1011): PMT-1011 'Acme Supply, Inc.' 2026-03-09 $3578.48 invoice=None; PMT-1013 'Acme Suply' 2026-03-11 $3563.51 invoice='N/A'; PMT-1016 'Acme Supply LLC' 2026-03-13 $3548.54 invoice=None. Policy evidence: pair satisfies the policy."
+          ],
+          "metrics": {
+            "n_payments": 28,
+            "n_true_groups": 3,
+            "n_predicted_groups": 1,
+            "missed_groups": 2,
+            "extra_groups": 0,
+            "true_recoverable": 11443.88,
+            "reported_recoverable": 1443.86,
+            "recomputed_recoverable": 1443.86,
+            "flag_precision": 1.0,
+            "flag_recall": 0.3333,
+            "grouping_exact": false
+          }
+        }
+      },
+      {
+        "label": "candidate-2",
+        "digest": "23bb03fab959b6dd78f673c78501aba819ce7edfc7a068c699b92e6914cb9aa3",
+        "verified": true,
+        "passed": 11,
+        "total": 11,
+        "sequence": [
+          "csv_parse",
+          "ledger_normalizer",
+          "audit_policy_loader",
+          "payment_pair_generator",
+          "payment_pair_scorer",
+          "duplicate_policy_classifier",
+          "union_find_components",
+          "compose_audit_report"
+        ],
+        "uses_latent": false,
+        "latent_ops": [],
+        "first_failure": null
+      }
+    ]
+  },
+  "trial": 1,
+  "wall_ms_arena": 203.8,
+  "estimated_cost_usd": 0.0
+}

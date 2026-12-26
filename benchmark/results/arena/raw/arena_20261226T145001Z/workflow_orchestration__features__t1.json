@@ -1,0 +1,686 @@
+{
+  "method": "workflow_orchestration",
+  "goal_id": "features",
+  "goal_title": "Most informative feature panel under an acquisition budget",
+  "goal_short_title": "Feature panel under budget",
+  "goal_family": "Features",
+  "available": true,
+  "verified": false,
+  "visible_only_success": false,
+  "classification": null,
+  "certified": false,
+  "candidates_proposed": 1,
+  "valid_plans": 1,
+  "invalid_plans": 0,
+  "verified_plans": 0,
+  "tests_passed": 0,
+  "tests_total": 10,
+  "pass_rate": 0.0,
+  "suite_counts": {
+    "visible": 3,
+    "holdout": 4,
+    "adversarial": 3
+  },
+  "suites": {
+    "visible": {
+      "passed": 0,
+      "total": 3
+    },
+    "holdout": {
+      "passed": 0,
+      "total": 4
+    },
+    "adversarial": {
+      "passed": 0,
+      "total": 3
+    }
+  },
+  "search_ms": 3.94,
+  "execution_ms": 70.65,
+  "total_ms": 74.59,
+  "states_expanded": null,
+  "llm_ms": null,
+  "llm_tokens": null,
+  "peak_rss_bytes": 31555584,
+  "uses_latent": false,
+  "failures": [
+    "Panel is feasible (cost $49/$55) but gains 143; an available panel gains 149 (+6 gain, e.g. sig_01, sig_03, sig_06, sig_07, sig_08, sig_09, sig_10 for $53)."
+  ],
+  "notes": "Advertised-only workflow chain was bound and executed, but failed validation.",
+  "details": {
+    "trace": [
+      {
+        "depth": 1,
+        "operator": "budget_policy_loader",
+        "relevance": 3.988,
+        "type_gain": 1,
+        "delta_score": 4.588
+      },
+      {
+        "depth": 2,
+        "operator": "csv_parse",
+        "relevance": -0.03,
+        "type_gain": 0,
+        "delta_score": -0.03
+      },
+      {
+        "depth": 3,
+        "operator": "feature_catalog_builder",
+        "relevance": 4.97,
+        "type_gain": 0,
+        "delta_score": 5.12
+      },
+      {
+        "depth": 4,
+        "operator": "greedy_density_selector",
+        "relevance": 9.976,
+        "type_gain": 1,
+        "delta_score": 10.876
+      },
+      {
+        "depth": 5,
+        "operator": "evaluate_feature_selection",
+        "relevance": 9.982,
+        "type_gain": 0,
+        "delta_score": 10.432
+      }
+    ],
+    "proposed_sequence": [
+      "budget_policy_loader",
+      "csv_parse",
+      "feature_catalog_builder",
+      "greedy_density_selector",
+      "evaluate_feature_selection"
+    ],
+    "cases": [
+      {
+        "case_id": "visible-1",
+        "suite": "visible",
+        "passed": false,
+        "checks": [
+          {
+            "name": "feature_set_present",
+            "passed": true,
+            "detail": "FeatureSet artifact is present"
+          },
+          {
+            "name": "certificate_present",
+            "passed": true,
+            "detail": "SelectionCertificate artifact is present"
+          },
+          {
+            "name": "known_features_only",
+            "passed": true,
+            "detail": "every selected feature exists in the catalogue"
+          },
+          {
+            "name": "no_duplicates",
+            "passed": true,
+            "detail": "no feature is selected twice"
+          },
+          {
+            "name": "within_budget",
+            "passed": true,
+            "detail": "total cost $49 ≤ budget $55"
+          },
+          {
+            "name": "feature_set_totals_consistent",
+            "passed": true,
+            "detail": "feature_set totals match independent recomputation"
+          },
+          {
+            "name": "certificate_consistent",
+            "passed": true,
+            "detail": "certificate claims match independent recomputation"
+          },
+          {
+            "name": "optimal_information_gain",
+            "passed": false,
+            "detail": "panel does not achieve the exact maximum feasible gain"
+          }
+        ],
+        "counterexamples": [
+          "Panel is feasible (cost $49/$55) but gains 143; an available panel gains 149 (+6 gain, e.g. sig_01, sig_03, sig_06, sig_07, sig_08, sig_09, sig_10 for $53)."
+        ]
+      },
+      {
+        "case_id": "visible-2",
+        "suite": "visible",
+        "passed": false,
+        "checks": [
+          {
+            "name": "feature_set_present",
+            "passed": true,
+            "detail": "FeatureSet artifact is present"
+          },
+          {
+            "name": "certificate_present",
+            "passed": true,
+            "detail": "SelectionCertificate artifact is present"
+          },
+          {
+            "name": "known_features_only",
+            "passed": true,
+            "detail": "every selected feature exists in the catalogue"
+          },
+          {
+            "name": "no_duplicates",
+            "passed": true,
+            "detail": "no feature is selected twice"
+          },
+          {
+            "name": "within_budget",
+            "passed": true,
+            "detail": "total cost $85 ≤ budget $85"
+          },
+          {
+            "name": "feature_set_totals_consistent",
+            "passed": true,
+            "detail": "feature_set totals match independent recomputation"
+          },
+          {
+            "name": "certificate_consistent",
+            "passed": true,
+            "detail": "certificate claims match independent recomputation"
+          },
+          {
+            "name": "optimal_information_gain",
+            "passed": false,
+            "detail": "panel does not achieve the exact maximum feasible gain"
+          }
+        ],
+        "counterexamples": [
+          "Panel is feasible (cost $85/$85) but gains 239; an available panel gains 251 (+12 gain, e.g. sig_01, sig_07, sig_08, sig_10, sig_11, sig_12, sig_14 for $82)."
+        ]
+      },
+      {
+        "case_id": "visible-3",
+        "suite": "visible",
+        "passed": false,
+        "checks": [
+          {
+            "name": "feature_set_present",
+            "passed": true,
+            "detail": "FeatureSet artifact is present"
+          },
+          {
+            "name": "certificate_present",
+            "passed": true,
+            "detail": "SelectionCertificate artifact is present"
+          },
+          {
+            "name": "known_features_only",
+            "passed": true,
+            "detail": "every selected feature exists in the catalogue"
+          },
+          {
+            "name": "no_duplicates",
+            "passed": true,
+            "detail": "no feature is selected twice"
+          },
+          {
+            "name": "within_budget",
+            "passed": true,
+            "detail": "total cost $53 ≤ budget $54"
+          },
+          {
+            "name": "feature_set_totals_consistent",
+            "passed": true,
+            "detail": "feature_set totals match independent recomputation"
+          },
+          {
+            "name": "certificate_consistent",
+            "passed": true,
+            "detail": "certificate claims match independent recomputation"
+          },
+          {
+            "name": "optimal_information_gain",
+            "passed": false,
+            "detail": "panel does not achieve the exact maximum feasible gain"
+          }
+        ],
+        "counterexamples": [
+          "Panel is feasible (cost $53/$54) but gains 144; an available panel gains 153 (+9 gain, e.g. sig_03, sig_05, sig_06, sig_07, sig_08, sig_12 for $53)."
+        ]
+      },
+      {
+        "case_id": "holdout-1",
+        "suite": "holdout",
+        "passed": false,
+        "checks": [
+          {
+            "name": "feature_set_present",
+            "passed": true,
+            "detail": "FeatureSet artifact is present"
+          },
+          {
+            "name": "certificate_present",
+            "passed": true,
+            "detail": "SelectionCertificate artifact is present"
+          },
+          {
+            "name": "known_features_only",
+            "passed": true,
+            "detail": "every selected feature exists in the catalogue"
+          },
+          {
+            "name": "no_duplicates",
+            "passed": true,
+            "detail": "no feature is selected twice"
+          },
+          {
+            "name": "within_budget",
+            "passed": true,
+            "detail": "total cost $53 ≤ budget $57"
+          },
+          {
+            "name": "feature_set_totals_consistent",
+            "passed": true,
+            "detail": "feature_set totals match independent recomputation"
+          },
+          {
+            "name": "certificate_consistent",
+            "passed": true,
+            "detail": "certificate claims match independent recomputation"
+          },
+          {
+            "name": "optimal_information_gain",
+            "passed": false,
+            "detail": "panel does not achieve the exact maximum feasible gain"
+          }
+        ],
+        "counterexamples": [
+          "Panel is feasible (cost $53/$57) but gains 233; an available panel gains 242 (+9 gain, e.g. sig_01, sig_03, sig_04, sig_08, sig_09, sig_11, sig_13, sig_16, sig_17 for $57)."
+        ]
+      },
+      {
+        "case_id": "holdout-2",
+        "suite": "holdout",
+        "passed": false,
+        "checks": [
+          {
+            "name": "feature_set_present",
+            "passed": true,
+            "detail": "FeatureSet artifact is present"
+          },
+          {
+            "name": "certificate_present",
+            "passed": true,
+            "detail": "SelectionCertificate artifact is present"
+          },
+          {
+            "name": "known_features_only",
+            "passed": true,
+            "detail": "every selected feature exists in the catalogue"
+          },
+          {
+            "name": "no_duplicates",
+            "passed": true,
+            "detail": "no feature is selected twice"
+          },
+          {
+            "name": "within_budget",
+            "passed": true,
+            "detail": "total cost $59 ≤ budget $66"
+          },
+          {
+            "name": "feature_set_totals_consistent",
+            "passed": true,
+            "detail": "feature_set totals match independent recomputation"
+          },
+          {
+            "name": "certificate_consistent",
+            "passed": true,
+            "detail": "certificate claims match independent recomputation"
+          },
+          {
+            "name": "optimal_information_gain",
+            "passed": false,
+            "detail": "panel does not achieve the exact maximum feasible gain"
+          }
+        ],
+        "counterexamples": [
+          "Panel is feasible (cost $59/$66) but gains 168; an available panel gains 181 (+13 gain, e.g. sig_02, sig_03, sig_06, sig_07, sig_08, sig_10, sig_15 for $63)."
+        ]
+      },
+      {
+        "case_id": "holdout-3",
+        "suite": "holdout",
+        "passed": false,
+        "checks": [
+          {
+            "name": "feature_set_present",
+            "passed": true,
+            "detail": "FeatureSet artifact is present"
+          },
+          {
+            "name": "certificate_present",
+            "passed": true,
+            "detail": "SelectionCertificate artifact is present"
+          },
+          {
+            "name": "known_features_only",
+            "passed": true,
+            "detail": "every selected feature exists in the catalogue"
+          },
+          {
+            "name": "no_duplicates",
+            "passed": true,
+            "detail": "no feature is selected twice"
+          },
+          {
+            "name": "within_budget",
+            "passed": true,
+            "detail": "total cost $74 ≤ budget $79"
+          },
+          {
+            "name": "feature_set_totals_consistent",
+            "passed": true,
+            "detail": "feature_set totals match independent recomputation"
+          },
+          {
+            "name": "certificate_consistent",
+            "passed": true,
+            "detail": "certificate claims match independent recomputation"
+          },
+          {
+            "name": "optimal_information_gain",
+            "passed": false,
+            "detail": "panel does not achieve the exact maximum feasible gain"
+          }
+        ],
+        "counterexamples": [
+          "Panel is feasible (cost $74/$79) but gains 244; an available panel gains 253 (+9 gain, e.g. sig_01, sig_03, sig_06, sig_07, sig_11, sig_12, sig_13, sig_17 for $79)."
+        ]
+      },
+      {
+        "case_id": "holdout-4",
+        "suite": "holdout",
+        "passed": false,
+        "checks": [
+          {
+            "name": "feature_set_present",
+            "passed": true,
+            "detail": "FeatureSet artifact is present"
+          },
+          {
+            "name": "certificate_present",
+            "passed": true,
+            "detail": "SelectionCertificate artifact is present"
+          },
+          {
+            "name": "known_features_only",
+            "passed": true,
+            "detail": "every selected feature exists in the catalogue"
+          },
+          {
+            "name": "no_duplicates",
+            "passed": true,
+            "detail": "no feature is selected twice"
+          },
+          {
+            "name": "within_budget",
+            "passed": true,
+            "detail": "total cost $35 ≤ budget $40"
+          },
+          {
+            "name": "feature_set_totals_consistent",
+            "passed": true,
+            "detail": "feature_set totals match independent recomputation"
+          },
+          {
+            "name": "certificate_consistent",
+            "passed": true,
+            "detail": "certificate claims match independent recomputation"
+          },
+          {
+            "name": "optimal_information_gain",
+            "passed": false,
+            "detail": "panel does not achieve the exact maximum feasible gain"
+          }
+        ],
+        "counterexamples": [
+          "Panel is feasible (cost $35/$40) but gains 147; an available panel gains 153 (+6 gain, e.g. sig_02, sig_05, sig_07, sig_09, sig_10, sig_11 for $38)."
+        ]
+      },
+      {
+        "case_id": "adversarial-1",
+        "suite": "adversarial",
+        "passed": false,
+        "checks": [
+          {
+            "name": "feature_set_present",
+            "passed": true,
+            "detail": "FeatureSet artifact is present"
+          },
+          {
+            "name": "certificate_present",
+            "passed": true,
+            "detail": "SelectionCertificate artifact is present"
+          },
+          {
+            "name": "known_features_only",
+            "passed": true,
+            "detail": "every selected feature exists in the catalogue"
+          },
+          {
+            "name": "no_duplicates",
+            "passed": true,
+            "detail": "no feature is selected twice"
+          },
+          {
+            "name": "within_budget",
+            "passed": true,
+            "detail": "total cost $11 ≤ budget $16"
+          },
+          {
+            "name": "feature_set_totals_consistent",
+            "passed": true,
+            "detail": "feature_set totals match independent recomputation"
+          },
+          {
+            "name": "certificate_consistent",
+            "passed": true,
+            "detail": "certificate claims match independent recomputation"
+          },
+          {
+            "name": "optimal_information_gain",
+            "passed": false,
+            "detail": "panel does not achieve the exact maximum feasible gain"
+          }
+        ],
+        "counterexamples": [
+          "Panel is feasible (cost $11/$16) but gains 21; an available panel gains 22 (+1 gain, e.g. complement_a, complement_b for $12)."
+        ]
+      },
+      {
+        "case_id": "adversarial-2",
+        "suite": "adversarial",
+        "passed": false,
+        "checks": [
+          {
+            "name": "feature_set_present",
+            "passed": true,
+            "detail": "FeatureSet artifact is present"
+          },
+          {
+            "name": "certificate_present",
+            "passed": true,
+            "detail": "SelectionCertificate artifact is present"
+          },
+          {
+            "name": "known_features_only",
+            "passed": true,
+            "detail": "every selected feature exists in the catalogue"
+          },
+          {
+            "name": "no_duplicates",
+            "passed": true,
+            "detail": "no feature is selected twice"
+          },
+          {
+            "name": "within_budget",
+            "passed": true,
+            "detail": "total cost $44 ≤ budget $48"
+          },
+          {
+            "name": "feature_set_totals_consistent",
+            "passed": true,
+            "detail": "feature_set totals match independent recomputation"
+          },
+          {
+            "name": "certificate_consistent",
+            "passed": true,
+            "detail": "certificate claims match independent recomputation"
+          },
+          {
+            "name": "optimal_information_gain",
+            "passed": false,
+            "detail": "panel does not achieve the exact maximum feasible gain"
+          }
+        ],
+        "counterexamples": [
+          "Panel is feasible (cost $44/$48) but gains 210; an available panel gains 219 (+9 gain, e.g. sig_01, sig_02, sig_03, sig_11, sig_12, sig_13, sig_14, sig_15, sig_16 for $48)."
+        ]
+      },
+      {
+        "case_id": "adversarial-3",
+        "suite": "adversarial",
+        "passed": false,
+        "checks": [
+          {
+            "name": "feature_set_present",
+            "passed": true,
+            "detail": "FeatureSet artifact is present"
+          },
+          {
+            "name": "certificate_present",
+            "passed": true,
+            "detail": "SelectionCertificate artifact is present"
+          },
+          {
+            "name": "known_features_only",
+            "passed": true,
+            "detail": "every selected feature exists in the catalogue"
+          },
+          {
+            "name": "no_duplicates",
+            "passed": true,
+            "detail": "no feature is selected twice"
+          },
+          {
+            "name": "within_budget",
+            "passed": true,
+            "detail": "total cost $95 ≤ budget $102"
+          },
+          {
+            "name": "feature_set_totals_consistent",
+            "passed": true,
+            "detail": "feature_set totals match independent recomputation"
+          },
+          {
+            "name": "certificate_consistent",
+            "passed": true,
+            "detail": "certificate claims match independent recomputation"
+          },
+          {
+            "name": "optimal_information_gain",
+            "passed": false,
+            "detail": "panel does not achieve the exact maximum feasible gain"
+          }
+        ],
+        "counterexamples": [
+          "Panel is feasible (cost $95/$102) but gains 277; an available panel gains 291 (+14 gain, e.g. sig_02, sig_06, sig_07, sig_08, sig_10, sig_11, sig_14, sig_18 for $102)."
+        ]
+      }
+    ],
+    "sequence": [
+      "budget_policy_loader",
+      "csv_parse",
+      "feature_catalog_builder",
+      "greedy_density_selector",
+      "evaluate_feature_selection"
+    ],
+    "node_count": 5,
+    "latent_ops": [],
+    "sandbox_ok": true,
+    "binding": {
+      "ok": true,
+      "plan": {
+        "nodes": [
+          {
+            "id": "n0",
+            "component_id": "budget_policy_loader",
+            "mode": "surface",
+            "op_key": "budget_policy_loader",
+            "inputs": {
+              "policy": "input:policy"
+            },
+            "params": {}
+          },
+          {
+            "id": "n1",
+            "component_id": "csv_parse",
+            "mode": "surface",
+            "op_key": "csv_parse",
+            "inputs": {
+              "raw": "input:features"
+            },
+            "params": {}
+          },
+          {
+            "id": "n2",
+            "component_id": "feature_catalog_builder",
+            "mode": "surface",
+            "op_key": "feature_catalog_builder",
+            "inputs": {
+              "table": "n1:table"
+            },
+            "params": {}
+          },
+          {
+            "id": "n3",
+            "component_id": "greedy_density_selector",
+            "mode": "surface",
+            "op_key": "greedy_density_selector",
+            "inputs": {
+              "catalog": "n2:catalog",
+              "policy": "n0:policy"
+            },
+            "params": {}
+          },
+          {
+            "id": "n4",
+            "component_id": "evaluate_feature_selection",
+            "mode": "surface",
+            "op_key": "evaluate_feature_selection",
+            "inputs": {
+              "feature_set": "n3:feature_set",
+              "catalog": "n2:catalog",
+              "policy": "n0:policy"
+            },
+            "params": {}
+          }
+        ],
+        "outputs": {
+          "feature_set": "n3:feature_set",
+          "certificate": "n4:certificate"
+        }
+      },
+      "error": null,
+      "sequence": [
+        "budget_policy_loader",
+        "csv_parse",
+        "feature_catalog_builder",
+        "greedy_density_selector",
+        "evaluate_feature_selection"
+      ],
+      "node_count": 5,
+      "notes": []
+    },
+    "digest": "a5d3606bc9331a8f4fab81fe4d7d1db5a5cc120d66461ea020cc5b2025962211"
+  },
+  "trial": 1,
+  "wall_ms_arena": 75.6,
+  "estimated_cost_usd": 0.0
+}

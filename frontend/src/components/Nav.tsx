@@ -1,4 +1,22 @@
-import { BarChart3, Blocks, BookOpen, CircleHelp, Compass, LibraryBig, Lightbulb, Network, ShieldCheck, Target, Waypoints } from 'lucide-react';
+import {
+  Activity,
+  BadgeCheck,
+  BarChart3,
+  Blocks,
+  BookOpen,
+  Boxes,
+  CircleHelp,
+  Compass,
+  FlaskConical,
+  LibraryBig,
+  Lightbulb,
+  Network,
+  ShieldCheck,
+  Sparkles,
+  Target,
+  Waypoints,
+  Wrench,
+} from 'lucide-react';
 import type { Health } from '../types';
 import { cx } from '../lib';
 import { useUi } from '../ui';
@@ -14,7 +32,15 @@ export type ViewId =
   | 'open-studio'
   | 'map'
   | 'benchmark'
-  | 'method';
+  | 'method'
+  | 'discovery-studio'
+  | 'invention'
+  | 'arena'
+  | 'missions'
+  | 'ecosystem'
+  | 'certificates'
+  | 'robustness'
+  | 'network';
 
 const TABS: { id: ViewId; label: string; short: string; icon: typeof Compass }[] = [
   { id: 'discover', label: 'Discover', short: 'Discover', icon: Compass },
@@ -27,6 +53,17 @@ const TABS: { id: ViewId; label: string; short: string; icon: typeof Compass }[]
   { id: 'map', label: 'Capability Map', short: 'Map', icon: Network },
   { id: 'benchmark', label: 'Benchmark', short: 'Benchmark', icon: BarChart3 },
   { id: 'method', label: 'Method', short: 'Method', icon: BookOpen },
+];
+
+const V3_TABS: { id: ViewId; label: string; short: string; icon: typeof Sparkles }[] = [
+  { id: 'discovery-studio', label: 'Discovery Studio', short: 'Studio', icon: Sparkles },
+  { id: 'invention', label: 'Autonomous Invention', short: 'Invention', icon: Wrench },
+  { id: 'arena', label: 'Benchmark Arena', short: 'Arena', icon: BarChart3 },
+  { id: 'missions', label: 'Research Missions', short: 'Missions', icon: FlaskConical },
+  { id: 'ecosystem', label: 'Component Ecosystem', short: 'Ecosystem', icon: Boxes },
+  { id: 'certificates', label: 'Certificate Explorer', short: 'Certs', icon: BadgeCheck },
+  { id: 'robustness', label: 'Robustness Laboratory', short: 'Robustness', icon: Activity },
+  { id: 'network', label: 'Discovery Network', short: 'Network', icon: Network },
 ];
 
 export default function Nav({
@@ -42,6 +79,7 @@ export default function Nav({
   const activeTab = view === 'run' ? 'discover' : view;
 
   return (
+    <>
     <header className="topbar">
       <div className="topbar__inner">
         <button type="button" className="brand" onClick={() => onNavigate('discover')} aria-label="MORI home">
@@ -115,5 +153,30 @@ export default function Nav({
         </div>
       </div>
     </header>
+    <nav className="v3bar" aria-label="MORI 3 workspaces">
+      <div className="v3bar__inner">
+        <span className="v3bar__label">MORI 3.0</span>
+        <div className="v3bar__tabs">
+          {V3_TABS.map((tab) => {
+            const Icon = tab.icon;
+            const active = view === tab.id;
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                className={cx('v3bar__tab', active && 'v3bar__tab--active')}
+                onClick={() => onNavigate(tab.id)}
+                aria-current={active ? 'page' : undefined}
+                title={tab.label}
+              >
+                <Icon size={13} strokeWidth={1.9} aria-hidden />
+                {tab.label}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+    </nav>
+    </>
   );
 }

@@ -1,0 +1,1736 @@
+{
+  "schema": "mori.adi.ablation.v1",
+  "created_at": "2026-12-26T13:08:21.833+00:00",
+  "goal_ids": [
+    "energy",
+    "features",
+    "sensors",
+    "audit",
+    "csv_parse",
+    "csv_dedupe",
+    "csv_sort",
+    "text_normalize",
+    "levenshtein_similarity",
+    "top_k_select",
+    "linear_regression",
+    "ridge_regression",
+    "bootstrap_ci",
+    "pearson_correlation",
+    "spearman_correlation",
+    "histogram",
+    "fft_peaks",
+    "moving_average",
+    "zscore_standardize",
+    "pca_project",
+    "kmeans_cluster",
+    "cargo_knapsack",
+    "cargo_latent_selection",
+    "viterbi_hmm",
+    "viterbi_latent",
+    "interval_scheduler",
+    "energy_extended",
+    "budget_policy_parse",
+    "feature_catalog_build",
+    "selection_problem_build",
+    "selection_realize",
+    "evaluate_feature_selection",
+    "sensor_log_parse",
+    "sensor_resample_align",
+    "sensor_detrend_zscore",
+    "sensor_lag_scan",
+    "sensor_coupling_evidence",
+    "dijkstra_city",
+    "dijkstra_station",
+    "dijkstra_task",
+    "union_find_account",
+    "union_find_alias",
+    "audit_policy_parse",
+    "ledger_normalize",
+    "payment_pair_generate",
+    "payment_pair_score",
+    "duplicate_policy_classifier",
+    "compose_audit_report"
+  ],
+  "configuration": {
+    "excluded_components": [],
+    "include_latent": true,
+    "max_candidates": 4
+  },
+  "evaluate": true,
+  "summary": {
+    "goals": 48,
+    "baseline_candidates": 57,
+    "guided_candidates": 49,
+    "duplicates_skipped": 28,
+    "baseline_wall_ms": 237.4,
+    "guided_wall_ms": 197.56,
+    "goals_with_verified_baseline": 48,
+    "goals_with_verified_guided": 48,
+    "candidate_verification_preserved": 48,
+    "regressions": []
+  },
+  "rows": [
+    {
+      "goal_id": "energy",
+      "baseline_candidates": 2,
+      "guided_candidates": 1,
+      "baseline_signatures": [
+        "csv_parse→load_profile_normalizer→battery_spec_loader→site_policy_loader→csv_parse→tariff_normalizer→greedy_threshold_controller→battery_control_model→simulate_battery→certify_battery_schedule",
+        "csv_parse→load_profile_normalizer→battery_spec_loader→site_policy_loader→csv_parse→tariff_normalizer→battery_control_model→compile_objective_lattice→viterbi_decode#layered_argmin_path→realize_battery_schedule→simulate_battery→certify_battery_schedule"
+      ],
+      "guided_signatures": [
+        "csv_parse→load_profile_normalizer→battery_spec_loader→site_policy_loader→csv_parse→tariff_normalizer→battery_control_model→compile_objective_lattice→viterbi_decode#layered_argmin_path→realize_battery_schedule→simulate_battery→certify_battery_schedule"
+      ],
+      "duplicates_skipped": 3,
+      "baseline_wall_ms": 52.848,
+      "guided_wall_ms": 30.537,
+      "advice_reasons": [
+        "Retrieved 7 similar historical architecture record(s) from 48 stored architecture record(s).",
+        "Operator viterbi_decode#layered_argmin_path: weighted prior +0.329 (success weight 1.93, failure weight 0.00) — boost search ordering only.",
+        "Operator compile_objective_lattice: weighted prior +0.306 (success weight 1.58, failure weight 0.00) — boost search ordering only.",
+        "Operator realize_battery_schedule: weighted prior +0.306 (success weight 1.58, failure weight 0.00) — boost search ordering only.",
+        "Operator greedy_threshold_controller: weighted prior -0.214 (success weight 0.00, failure weight 1.58) — penalise search ordering only.",
+        "Operator interval_scheduler: weighted prior +0.130 (success weight 0.35, failure weight 0.00) — boost search ordering only.",
+        "Operator knapsack_cargo_planner: weighted prior +0.130 (success weight 0.35, failure weight 0.00) — boost search ordering only.",
+        "Operator knapsack_cargo_planner#additive_budget_selection: weighted prior +0.130 (success weight 0.35, failure weight 0.00) — boost search ordering only.",
+        "Operator viterbi_decode: weighted prior +0.130 (success weight 0.35, failure weight 0.00) — boost search ordering only.",
+        "Operator csv_parse: weighted prior +0.114 (success weight 3.15, failure weight 3.15) — boost search ordering only.",
+        "Operator battery_control_model: weighted prior +0.092 (success weight 1.58, failure weight 1.58) — boost search ordering only.",
+        "Operator battery_spec_loader: weighted prior +0.092 (success weight 1.58, failure weight 1.58) — boost search ordering only.",
+        "Operator certify_battery_schedule: weighted prior +0.092 (success weight 1.58, failure weight 1.58) — boost search ordering only.",
+        "1 previously rejected candidate sequence(s) for this exact goal/config are skipped in guided planning to avoid duplicate evaluation; candidates are not presumed correct."
+      ],
+      "evaluated": true,
+      "baseline_verified": 1,
+      "baseline_best_passed": 11,
+      "baseline_total_cases": 11,
+      "guided_verified": 1,
+      "guided_best_passed": 11,
+      "guided_total_cases": 11,
+      "candidate_verification_preserved": true,
+      "evaluations_baseline": 2,
+      "evaluations_guided": 1
+    },
+    {
+      "goal_id": "features",
+      "baseline_candidates": 2,
+      "guided_candidates": 1,
+      "baseline_signatures": [
+        "csv_parse→feature_catalog_builder→budget_policy_loader→greedy_density_selector→evaluate_feature_selection",
+        "csv_parse→feature_catalog_builder→budget_policy_loader→selection_problem_builder→knapsack_cargo_planner#additive_budget_selection→realize_feature_selection→evaluate_feature_selection"
+      ],
+      "guided_signatures": [
+        "csv_parse→feature_catalog_builder→budget_policy_loader→selection_problem_builder→knapsack_cargo_planner#additive_budget_selection→realize_feature_selection→evaluate_feature_selection"
+      ],
+      "duplicates_skipped": 3,
+      "baseline_wall_ms": 10.835,
+      "guided_wall_ms": 11.056,
+      "advice_reasons": [
+        "Retrieved 6 similar historical architecture record(s) from 48 stored architecture record(s).",
+        "Operator knapsack_cargo_planner#additive_budget_selection: weighted prior +0.288 (success weight 1.36, failure weight 0.00) — boost search ordering only.",
+        "Operator realize_feature_selection: weighted prior +0.288 (success weight 1.36, failure weight 0.00) — boost search ordering only.",
+        "Operator selection_problem_builder: weighted prior +0.288 (success weight 1.36, failure weight 0.00) — boost search ordering only.",
+        "Operator greedy_density_selector: weighted prior -0.175 (success weight 0.00, failure weight 1.00) — penalise search ordering only.",
+        "Operator budget_policy_loader: weighted prior +0.142 (success weight 1.73, failure weight 1.00) — boost search ordering only.",
+        "Operator feature_catalog_builder: weighted prior +0.141 (success weight 1.71, failure weight 1.00) — boost search ordering only.",
+        "Operator evaluate_feature_selection: weighted prior +0.114 (success weight 1.36, failure weight 1.00) — boost search ordering only.",
+        "Operator csv_parse: weighted prior +0.075 (success weight 1.00, failure weight 1.00) — boost search ordering only.",
+        "1 previously rejected candidate sequence(s) for this exact goal/config are skipped in guided planning to avoid duplicate evaluation; candidates are not presumed correct."
+      ],
+      "evaluated": true,
+      "baseline_verified": 1,
+      "baseline_best_passed": 10,
+      "baseline_total_cases": 10,
+      "guided_verified": 1,
+      "guided_best_passed": 10,
+      "guided_total_cases": 10,
+      "candidate_verification_preserved": true,
+      "evaluations_baseline": 2,
+      "evaluations_guided": 1
+    },
+    {
+      "goal_id": "sensors",
+      "baseline_candidates": 2,
+      "guided_candidates": 1,
+      "baseline_signatures": [
+        "sensor_log_parser→sensor_resampler→sensor_linear_detrend→sensor_zscore→cross_correlate_sensors→threshold_coupling_report",
+        "sensor_log_parser→sensor_resampler→sensor_linear_detrend→sensor_zscore→cross_correlate_sensors→circular_shift_coupling_test→compose_coupling_report"
+      ],
+      "guided_signatures": [
+        "sensor_log_parser→sensor_resampler→sensor_linear_detrend→sensor_zscore→cross_correlate_sensors→circular_shift_coupling_test→compose_coupling_report"
+      ],
+      "duplicates_skipped": 2,
+      "baseline_wall_ms": 12.343,
+      "guided_wall_ms": 7.357,
+      "advice_reasons": [
+        "Retrieved 6 similar historical architecture record(s) from 48 stored architecture record(s).",
+        "Operator compose_coupling_report: weighted prior +0.305 (success weight 1.56, failure weight 0.00) — boost search ordering only.",
+        "Operator threshold_coupling_report: weighted prior -0.213 (success weight 0.00, failure weight 1.56) — penalise search ordering only.",
+        "Operator sensor_log_parser: weighted prior +0.183 (success weight 3.81, failure weight 1.56) — boost search ordering only.",
+        "Operator circular_shift_coupling_test: weighted prior +0.179 (success weight 1.56, failure weight 0.56) — boost search ordering only.",
+        "Operator sensor_resampler: weighted prior +0.169 (success weight 3.25, failure weight 1.56) — boost search ordering only.",
+        "Operator sensor_linear_detrend: weighted prior +0.151 (success weight 2.69, failure weight 1.56) — boost search ordering only.",
+        "Operator sensor_zscore: weighted prior +0.151 (success weight 2.69, failure weight 1.56) — boost search ordering only.",
+        "Operator cross_correlate_sensors: weighted prior +0.127 (success weight 2.12, failure weight 1.56) — boost search ordering only.",
+        "1 previously rejected candidate sequence(s) for this exact goal/config are skipped in guided planning to avoid duplicate evaluation; candidates are not presumed correct."
+      ],
+      "evaluated": true,
+      "baseline_verified": 1,
+      "baseline_best_passed": 11,
+      "baseline_total_cases": 11,
+      "guided_verified": 1,
+      "guided_best_passed": 11,
+      "guided_total_cases": 11,
+      "candidate_verification_preserved": true,
+      "evaluations_baseline": 2,
+      "evaluations_guided": 1
+    },
+    {
+      "goal_id": "audit",
+      "baseline_candidates": 2,
+      "guided_candidates": 1,
+      "baseline_signatures": [
+        "csv_parse→ledger_normalizer→exact_duplicate_checker→union_find_components→compose_audit_report",
+        "csv_parse→ledger_normalizer→audit_policy_loader→payment_pair_generator→payment_pair_scorer→duplicate_policy_classifier→union_find_components→compose_audit_report"
+      ],
+      "guided_signatures": [
+        "csv_parse→ledger_normalizer→audit_policy_loader→payment_pair_generator→payment_pair_scorer→duplicate_policy_classifier→union_find_components→compose_audit_report"
+      ],
+      "duplicates_skipped": 5,
+      "baseline_wall_ms": 16.373,
+      "guided_wall_ms": 16.127,
+      "advice_reasons": [
+        "Retrieved 7 similar historical architecture record(s) from 48 stored architecture record(s).",
+        "Operator payment_pair_generator: weighted prior +0.382 (success weight 3.24, failure weight 0.00) — boost search ordering only.",
+        "Operator audit_policy_loader: weighted prior +0.381 (success weight 3.21, failure weight 0.00) — boost search ordering only.",
+        "Operator payment_pair_scorer: weighted prior +0.363 (success weight 2.66, failure weight 0.00) — boost search ordering only.",
+        "Operator duplicate_policy_classifier: weighted prior +0.339 (success weight 2.11, failure weight 0.00) — boost search ordering only.",
+        "Operator exact_duplicate_checker: weighted prior -0.238 (success weight 0.00, failure weight 2.11) — penalise search ordering only.",
+        "Operator csv_parse: weighted prior +0.159 (success weight 3.83, failure weight 2.11) — boost search ordering only.",
+        "Operator ledger_normalizer: weighted prior +0.159 (success weight 3.83, failure weight 2.11) — boost search ordering only.",
+        "Operator compose_audit_report: weighted prior +0.091 (success weight 1.55, failure weight 1.55) — boost search ordering only.",
+        "Operator union_find_components: weighted prior +0.091 (success weight 1.55, failure weight 1.55) — boost search ordering only.",
+        "1 previously rejected candidate sequence(s) for this exact goal/config are skipped in guided planning to avoid duplicate evaluation; candidates are not presumed correct."
+      ],
+      "evaluated": true,
+      "baseline_verified": 1,
+      "baseline_best_passed": 11,
+      "baseline_total_cases": 11,
+      "guided_verified": 1,
+      "guided_best_passed": 11,
+      "guided_total_cases": 11,
+      "candidate_verification_preserved": true,
+      "evaluations_baseline": 2,
+      "evaluations_guided": 1
+    },
+    {
+      "goal_id": "csv_parse",
+      "baseline_candidates": 1,
+      "guided_candidates": 1,
+      "baseline_signatures": [
+        "csv_parse"
+      ],
+      "guided_signatures": [
+        "csv_parse"
+      ],
+      "duplicates_skipped": 0,
+      "baseline_wall_ms": 1.465,
+      "guided_wall_ms": 1.127,
+      "advice_reasons": [
+        "Retrieved 6 similar historical architecture record(s) from 48 stored architecture record(s).",
+        "Operator csv_parse: weighted prior +0.339 (success weight 2.11, failure weight 0.00) — boost search ordering only.",
+        "Operator table_sort: weighted prior +0.180 (success weight 0.56, failure weight 0.00) — boost search ordering only.",
+        "Operator levenshtein_similarity: weighted prior +0.177 (success weight 0.55, failure weight 0.00) — boost search ordering only.",
+        "Operator table_dedupe: weighted prior +0.177 (success weight 0.55, failure weight 0.00) — boost search ordering only.",
+        "Operator text_normalize: weighted prior +0.177 (success weight 0.55, failure weight 0.00) — boost search ordering only.",
+        "Operator top_k_select: weighted prior +0.177 (success weight 0.55, failure weight 0.00) — boost search ordering only."
+      ],
+      "evaluated": true,
+      "baseline_verified": 1,
+      "baseline_best_passed": 11,
+      "baseline_total_cases": 11,
+      "guided_verified": 1,
+      "guided_best_passed": 11,
+      "guided_total_cases": 11,
+      "candidate_verification_preserved": true,
+      "evaluations_baseline": 1,
+      "evaluations_guided": 1
+    },
+    {
+      "goal_id": "csv_dedupe",
+      "baseline_candidates": 1,
+      "guided_candidates": 1,
+      "baseline_signatures": [
+        "csv_parse→table_dedupe"
+      ],
+      "guided_signatures": [
+        "csv_parse→table_dedupe"
+      ],
+      "duplicates_skipped": 0,
+      "baseline_wall_ms": 1.728,
+      "guided_wall_ms": 1.699,
+      "advice_reasons": [
+        "Retrieved 6 similar historical architecture record(s) from 48 stored architecture record(s).",
+        "Operator csv_parse: weighted prior +0.340 (success weight 2.13, failure weight 0.00) — boost search ordering only.",
+        "Operator table_dedupe: weighted prior +0.250 (success weight 1.00, failure weight 0.00) — boost search ordering only.",
+        "Operator table_sort: weighted prior +0.181 (success weight 0.57, failure weight 0.00) — boost search ordering only.",
+        "Operator levenshtein_similarity: weighted prior +0.177 (success weight 0.55, failure weight 0.00) — boost search ordering only.",
+        "Operator text_normalize: weighted prior +0.177 (success weight 0.55, failure weight 0.00) — boost search ordering only.",
+        "Operator top_k_select: weighted prior +0.177 (success weight 0.55, failure weight 0.00) — boost search ordering only."
+      ],
+      "evaluated": true,
+      "baseline_verified": 1,
+      "baseline_best_passed": 11,
+      "baseline_total_cases": 11,
+      "guided_verified": 1,
+      "guided_best_passed": 11,
+      "guided_total_cases": 11,
+      "candidate_verification_preserved": true,
+      "evaluations_baseline": 1,
+      "evaluations_guided": 1
+    },
+    {
+      "goal_id": "csv_sort",
+      "baseline_candidates": 1,
+      "guided_candidates": 1,
+      "baseline_signatures": [
+        "csv_parse→table_sort"
+      ],
+      "guided_signatures": [
+        "csv_parse→table_sort"
+      ],
+      "duplicates_skipped": 0,
+      "baseline_wall_ms": 1.532,
+      "guided_wall_ms": 1.32,
+      "advice_reasons": [
+        "Retrieved 6 similar historical architecture record(s) from 48 stored architecture record(s).",
+        "Operator csv_parse: weighted prior +0.341 (success weight 2.15, failure weight 0.00) — boost search ordering only.",
+        "Operator table_sort: weighted prior +0.250 (success weight 1.00, failure weight 0.00) — boost search ordering only.",
+        "Operator table_dedupe: weighted prior +0.181 (success weight 0.57, failure weight 0.00) — boost search ordering only.",
+        "Operator levenshtein_similarity: weighted prior +0.177 (success weight 0.55, failure weight 0.00) — boost search ordering only.",
+        "Operator text_normalize: weighted prior +0.177 (success weight 0.55, failure weight 0.00) — boost search ordering only.",
+        "Operator top_k_select: weighted prior +0.177 (success weight 0.55, failure weight 0.00) — boost search ordering only."
+      ],
+      "evaluated": true,
+      "baseline_verified": 1,
+      "baseline_best_passed": 10,
+      "baseline_total_cases": 10,
+      "guided_verified": 1,
+      "guided_best_passed": 10,
+      "guided_total_cases": 10,
+      "candidate_verification_preserved": true,
+      "evaluations_baseline": 1,
+      "evaluations_guided": 1
+    },
+    {
+      "goal_id": "text_normalize",
+      "baseline_candidates": 1,
+      "guided_candidates": 1,
+      "baseline_signatures": [
+        "text_normalize"
+      ],
+      "guided_signatures": [
+        "text_normalize"
+      ],
+      "duplicates_skipped": 0,
+      "baseline_wall_ms": 0.981,
+      "guided_wall_ms": 0.895,
+      "advice_reasons": [
+        "Retrieved 6 similar historical architecture record(s) from 48 stored architecture record(s).",
+        "Operator csv_parse: weighted prior +0.311 (success weight 1.65, failure weight 0.00) — boost search ordering only.",
+        "Operator text_normalize: weighted prior +0.250 (success weight 1.00, failure weight 0.00) — boost search ordering only.",
+        "Operator levenshtein_similarity: weighted prior +0.177 (success weight 0.55, failure weight 0.00) — boost search ordering only.",
+        "Operator table_dedupe: weighted prior +0.177 (success weight 0.55, failure weight 0.00) — boost search ordering only.",
+        "Operator table_sort: weighted prior +0.177 (success weight 0.55, failure weight 0.00) — boost search ordering only.",
+        "Operator top_k_select: weighted prior +0.177 (success weight 0.55, failure weight 0.00) — boost search ordering only."
+      ],
+      "evaluated": true,
+      "baseline_verified": 1,
+      "baseline_best_passed": 10,
+      "baseline_total_cases": 10,
+      "guided_verified": 1,
+      "guided_best_passed": 10,
+      "guided_total_cases": 10,
+      "candidate_verification_preserved": true,
+      "evaluations_baseline": 1,
+      "evaluations_guided": 1
+    },
+    {
+      "goal_id": "levenshtein_similarity",
+      "baseline_candidates": 1,
+      "guided_candidates": 1,
+      "baseline_signatures": [
+        "levenshtein_similarity"
+      ],
+      "guided_signatures": [
+        "levenshtein_similarity"
+      ],
+      "duplicates_skipped": 0,
+      "baseline_wall_ms": 1.129,
+      "guided_wall_ms": 1.155,
+      "advice_reasons": [
+        "Retrieved 6 similar historical architecture record(s) from 48 stored architecture record(s).",
+        "Operator csv_parse: weighted prior +0.311 (success weight 1.65, failure weight 0.00) — boost search ordering only.",
+        "Operator levenshtein_similarity: weighted prior +0.250 (success weight 1.00, failure weight 0.00) — boost search ordering only.",
+        "Operator table_dedupe: weighted prior +0.177 (success weight 0.55, failure weight 0.00) — boost search ordering only.",
+        "Operator table_sort: weighted prior +0.177 (success weight 0.55, failure weight 0.00) — boost search ordering only.",
+        "Operator text_normalize: weighted prior +0.177 (success weight 0.55, failure weight 0.00) — boost search ordering only.",
+        "Operator top_k_select: weighted prior +0.177 (success weight 0.55, failure weight 0.00) — boost search ordering only."
+      ],
+      "evaluated": true,
+      "baseline_verified": 1,
+      "baseline_best_passed": 10,
+      "baseline_total_cases": 10,
+      "guided_verified": 1,
+      "guided_best_passed": 10,
+      "guided_total_cases": 10,
+      "candidate_verification_preserved": true,
+      "evaluations_baseline": 1,
+      "evaluations_guided": 1
+    },
+    {
+      "goal_id": "top_k_select",
+      "baseline_candidates": 1,
+      "guided_candidates": 1,
+      "baseline_signatures": [
+        "top_k_select"
+      ],
+      "guided_signatures": [
+        "top_k_select"
+      ],
+      "duplicates_skipped": 0,
+      "baseline_wall_ms": 1.116,
+      "guided_wall_ms": 0.696,
+      "advice_reasons": [
+        "Retrieved 6 similar historical architecture record(s) from 48 stored architecture record(s).",
+        "Operator csv_parse: weighted prior +0.311 (success weight 1.65, failure weight 0.00) — boost search ordering only.",
+        "Operator top_k_select: weighted prior +0.250 (success weight 1.00, failure weight 0.00) — boost search ordering only.",
+        "Operator levenshtein_similarity: weighted prior +0.177 (success weight 0.55, failure weight 0.00) — boost search ordering only.",
+        "Operator table_dedupe: weighted prior +0.177 (success weight 0.55, failure weight 0.00) — boost search ordering only.",
+        "Operator table_sort: weighted prior +0.177 (success weight 0.55, failure weight 0.00) — boost search ordering only.",
+        "Operator text_normalize: weighted prior +0.177 (success weight 0.55, failure weight 0.00) — boost search ordering only."
+      ],
+      "evaluated": true,
+      "baseline_verified": 1,
+      "baseline_best_passed": 10,
+      "baseline_total_cases": 10,
+      "guided_verified": 1,
+      "guided_best_passed": 10,
+      "guided_total_cases": 10,
+      "candidate_verification_preserved": true,
+      "evaluations_baseline": 1,
+      "evaluations_guided": 1
+    },
+    {
+      "goal_id": "linear_regression",
+      "baseline_candidates": 2,
+      "guided_candidates": 1,
+      "baseline_signatures": [
+        "linear_regression",
+        "ridge_regression"
+      ],
+      "guided_signatures": [
+        "linear_regression"
+      ],
+      "duplicates_skipped": 1,
+      "baseline_wall_ms": 1.671,
+      "guided_wall_ms": 1.387,
+      "advice_reasons": [
+        "Retrieved 6 similar historical architecture record(s) from 48 stored architecture record(s).",
+        "Operator linear_regression: weighted prior +0.250 (success weight 1.00, failure weight 0.00) — boost search ordering only.",
+        "Operator bootstrap_ci: weighted prior +0.177 (success weight 0.55, failure weight 0.00) — boost search ordering only.",
+        "Operator histogram: weighted prior +0.177 (success weight 0.55, failure weight 0.00) — boost search ordering only.",
+        "Operator pearson_correlation: weighted prior +0.177 (success weight 0.55, failure weight 0.00) — boost search ordering only.",
+        "Operator spearman_correlation: weighted prior +0.177 (success weight 0.55, failure weight 0.00) — boost search ordering only.",
+        "1 previously rejected candidate sequence(s) for this exact goal/config are skipped in guided planning to avoid duplicate evaluation; candidates are not presumed correct."
+      ],
+      "evaluated": true,
+      "baseline_verified": 1,
+      "baseline_best_passed": 11,
+      "baseline_total_cases": 11,
+      "guided_verified": 1,
+      "guided_best_passed": 11,
+      "guided_total_cases": 11,
+      "candidate_verification_preserved": true,
+      "evaluations_baseline": 2,
+      "evaluations_guided": 1
+    },
+    {
+      "goal_id": "ridge_regression",
+      "baseline_candidates": 1,
+      "guided_candidates": 1,
+      "baseline_signatures": [
+        "ridge_regression"
+      ],
+      "guided_signatures": [
+        "ridge_regression"
+      ],
+      "duplicates_skipped": 0,
+      "baseline_wall_ms": 1.655,
+      "guided_wall_ms": 2.219,
+      "advice_reasons": [
+        "Retrieved 6 similar historical architecture record(s) from 48 stored architecture record(s).",
+        "Operator linear_regression: weighted prior +0.180 (success weight 0.56, failure weight 0.00) — boost search ordering only.",
+        "Operator bootstrap_ci: weighted prior +0.177 (success weight 0.55, failure weight 0.00) — boost search ordering only.",
+        "Operator histogram: weighted prior +0.177 (success weight 0.55, failure weight 0.00) — boost search ordering only.",
+        "Operator pearson_correlation: weighted prior +0.177 (success weight 0.55, failure weight 0.00) — boost search ordering only.",
+        "Operator spearman_correlation: weighted prior +0.177 (success weight 0.55, failure weight 0.00) — boost search ordering only.",
+        "Operator ridge_regression: weighted prior +0.124 (success weight 1.00, failure weight 0.56) — boost search ordering only."
+      ],
+      "evaluated": true,
+      "baseline_verified": 1,
+      "baseline_best_passed": 11,
+      "baseline_total_cases": 11,
+      "guided_verified": 1,
+      "guided_best_passed": 11,
+      "guided_total_cases": 11,
+      "candidate_verification_preserved": true,
+      "evaluations_baseline": 1,
+      "evaluations_guided": 1
+    },
+    {
+      "goal_id": "bootstrap_ci",
+      "baseline_candidates": 1,
+      "guided_candidates": 1,
+      "baseline_signatures": [
+        "bootstrap_ci"
+      ],
+      "guided_signatures": [
+        "bootstrap_ci"
+      ],
+      "duplicates_skipped": 0,
+      "baseline_wall_ms": 0.906,
+      "guided_wall_ms": 0.715,
+      "advice_reasons": [
+        "Retrieved 6 similar historical architecture record(s) from 48 stored architecture record(s).",
+        "Operator bootstrap_ci: weighted prior +0.250 (success weight 1.00, failure weight 0.00) — boost search ordering only.",
+        "Operator histogram: weighted prior +0.177 (success weight 0.55, failure weight 0.00) — boost search ordering only.",
+        "Operator linear_regression: weighted prior +0.177 (success weight 0.55, failure weight 0.00) — boost search ordering only.",
+        "Operator pearson_correlation: weighted prior +0.177 (success weight 0.55, failure weight 0.00) — boost search ordering only.",
+        "Operator spearman_correlation: weighted prior +0.177 (success weight 0.55, failure weight 0.00) — boost search ordering only.",
+        "Operator ridge_regression: weighted prior +0.053 (success weight 0.55, failure weight 0.55) — boost search ordering only."
+      ],
+      "evaluated": true,
+      "baseline_verified": 1,
+      "baseline_best_passed": 10,
+      "baseline_total_cases": 10,
+      "guided_verified": 1,
+      "guided_best_passed": 10,
+      "guided_total_cases": 10,
+      "candidate_verification_preserved": true,
+      "evaluations_baseline": 1,
+      "evaluations_guided": 1
+    },
+    {
+      "goal_id": "pearson_correlation",
+      "baseline_candidates": 1,
+      "guided_candidates": 1,
+      "baseline_signatures": [
+        "pearson_correlation"
+      ],
+      "guided_signatures": [
+        "pearson_correlation"
+      ],
+      "duplicates_skipped": 0,
+      "baseline_wall_ms": 1.625,
+      "guided_wall_ms": 1.711,
+      "advice_reasons": [
+        "Retrieved 6 similar historical architecture record(s) from 48 stored architecture record(s).",
+        "Operator pearson_correlation: weighted prior +0.250 (success weight 1.00, failure weight 0.00) — boost search ordering only.",
+        "Operator bootstrap_ci: weighted prior +0.177 (success weight 0.55, failure weight 0.00) — boost search ordering only.",
+        "Operator histogram: weighted prior +0.177 (success weight 0.55, failure weight 0.00) — boost search ordering only.",
+        "Operator linear_regression: weighted prior +0.177 (success weight 0.55, failure weight 0.00) — boost search ordering only.",
+        "Operator spearman_correlation: weighted prior +0.177 (success weight 0.55, failure weight 0.00) — boost search ordering only.",
+        "Operator ridge_regression: weighted prior +0.053 (success weight 0.55, failure weight 0.55) — boost search ordering only."
+      ],
+      "evaluated": true,
+      "baseline_verified": 1,
+      "baseline_best_passed": 10,
+      "baseline_total_cases": 10,
+      "guided_verified": 1,
+      "guided_best_passed": 10,
+      "guided_total_cases": 10,
+      "candidate_verification_preserved": true,
+      "evaluations_baseline": 1,
+      "evaluations_guided": 1
+    },
+    {
+      "goal_id": "spearman_correlation",
+      "baseline_candidates": 1,
+      "guided_candidates": 1,
+      "baseline_signatures": [
+        "spearman_correlation"
+      ],
+      "guided_signatures": [
+        "spearman_correlation"
+      ],
+      "duplicates_skipped": 0,
+      "baseline_wall_ms": 3.953,
+      "guided_wall_ms": 2.3,
+      "advice_reasons": [
+        "Retrieved 6 similar historical architecture record(s) from 48 stored architecture record(s).",
+        "Operator spearman_correlation: weighted prior +0.250 (success weight 1.00, failure weight 0.00) — boost search ordering only.",
+        "Operator bootstrap_ci: weighted prior +0.177 (success weight 0.55, failure weight 0.00) — boost search ordering only.",
+        "Operator histogram: weighted prior +0.177 (success weight 0.55, failure weight 0.00) — boost search ordering only.",
+        "Operator linear_regression: weighted prior +0.177 (success weight 0.55, failure weight 0.00) — boost search ordering only.",
+        "Operator pearson_correlation: weighted prior +0.177 (success weight 0.55, failure weight 0.00) — boost search ordering only.",
+        "Operator ridge_regression: weighted prior +0.053 (success weight 0.55, failure weight 0.55) — boost search ordering only."
+      ],
+      "evaluated": true,
+      "baseline_verified": 1,
+      "baseline_best_passed": 10,
+      "baseline_total_cases": 10,
+      "guided_verified": 1,
+      "guided_best_passed": 10,
+      "guided_total_cases": 10,
+      "candidate_verification_preserved": true,
+      "evaluations_baseline": 1,
+      "evaluations_guided": 1
+    },
+    {
+      "goal_id": "histogram",
+      "baseline_candidates": 1,
+      "guided_candidates": 1,
+      "baseline_signatures": [
+        "histogram"
+      ],
+      "guided_signatures": [
+        "histogram"
+      ],
+      "duplicates_skipped": 0,
+      "baseline_wall_ms": 1.196,
+      "guided_wall_ms": 0.722,
+      "advice_reasons": [
+        "Retrieved 6 similar historical architecture record(s) from 48 stored architecture record(s).",
+        "Operator histogram: weighted prior +0.250 (success weight 1.00, failure weight 0.00) — boost search ordering only.",
+        "Operator bootstrap_ci: weighted prior +0.177 (success weight 0.55, failure weight 0.00) — boost search ordering only.",
+        "Operator linear_regression: weighted prior +0.177 (success weight 0.55, failure weight 0.00) — boost search ordering only.",
+        "Operator pearson_correlation: weighted prior +0.177 (success weight 0.55, failure weight 0.00) — boost search ordering only.",
+        "Operator spearman_correlation: weighted prior +0.177 (success weight 0.55, failure weight 0.00) — boost search ordering only.",
+        "Operator ridge_regression: weighted prior +0.053 (success weight 0.55, failure weight 0.55) — boost search ordering only."
+      ],
+      "evaluated": true,
+      "baseline_verified": 1,
+      "baseline_best_passed": 10,
+      "baseline_total_cases": 10,
+      "guided_verified": 1,
+      "guided_best_passed": 10,
+      "guided_total_cases": 10,
+      "candidate_verification_preserved": true,
+      "evaluations_baseline": 1,
+      "evaluations_guided": 1
+    },
+    {
+      "goal_id": "fft_peaks",
+      "baseline_candidates": 1,
+      "guided_candidates": 1,
+      "baseline_signatures": [
+        "fft_peaks"
+      ],
+      "guided_signatures": [
+        "fft_peaks"
+      ],
+      "duplicates_skipped": 0,
+      "baseline_wall_ms": 0.965,
+      "guided_wall_ms": 0.944,
+      "advice_reasons": [
+        "Retrieved 5 similar historical architecture record(s) from 48 stored architecture record(s).",
+        "Operator fft_peaks: weighted prior +0.250 (success weight 1.00, failure weight 0.00) — boost search ordering only.",
+        "Operator kmeans_cluster: weighted prior +0.177 (success weight 0.55, failure weight 0.00) — boost search ordering only.",
+        "Operator moving_average: weighted prior +0.177 (success weight 0.55, failure weight 0.00) — boost search ordering only.",
+        "Operator pca_project: weighted prior +0.177 (success weight 0.55, failure weight 0.00) — boost search ordering only.",
+        "Operator zscore_standardize: weighted prior +0.177 (success weight 0.55, failure weight 0.00) — boost search ordering only."
+      ],
+      "evaluated": true,
+      "baseline_verified": 1,
+      "baseline_best_passed": 11,
+      "baseline_total_cases": 11,
+      "guided_verified": 1,
+      "guided_best_passed": 11,
+      "guided_total_cases": 11,
+      "candidate_verification_preserved": true,
+      "evaluations_baseline": 1,
+      "evaluations_guided": 1
+    },
+    {
+      "goal_id": "moving_average",
+      "baseline_candidates": 1,
+      "guided_candidates": 1,
+      "baseline_signatures": [
+        "moving_average"
+      ],
+      "guided_signatures": [
+        "moving_average"
+      ],
+      "duplicates_skipped": 0,
+      "baseline_wall_ms": 0.955,
+      "guided_wall_ms": 0.771,
+      "advice_reasons": [
+        "Retrieved 5 similar historical architecture record(s) from 48 stored architecture record(s).",
+        "Operator moving_average: weighted prior +0.250 (success weight 1.00, failure weight 0.00) — boost search ordering only.",
+        "Operator fft_peaks: weighted prior +0.177 (success weight 0.55, failure weight 0.00) — boost search ordering only.",
+        "Operator kmeans_cluster: weighted prior +0.177 (success weight 0.55, failure weight 0.00) — boost search ordering only.",
+        "Operator pca_project: weighted prior +0.177 (success weight 0.55, failure weight 0.00) — boost search ordering only.",
+        "Operator zscore_standardize: weighted prior +0.177 (success weight 0.55, failure weight 0.00) — boost search ordering only."
+      ],
+      "evaluated": true,
+      "baseline_verified": 1,
+      "baseline_best_passed": 11,
+      "baseline_total_cases": 11,
+      "guided_verified": 1,
+      "guided_best_passed": 11,
+      "guided_total_cases": 11,
+      "candidate_verification_preserved": true,
+      "evaluations_baseline": 1,
+      "evaluations_guided": 1
+    },
+    {
+      "goal_id": "zscore_standardize",
+      "baseline_candidates": 1,
+      "guided_candidates": 1,
+      "baseline_signatures": [
+        "zscore_standardize"
+      ],
+      "guided_signatures": [
+        "zscore_standardize"
+      ],
+      "duplicates_skipped": 0,
+      "baseline_wall_ms": 1.164,
+      "guided_wall_ms": 1.108,
+      "advice_reasons": [
+        "Retrieved 5 similar historical architecture record(s) from 48 stored architecture record(s).",
+        "Operator zscore_standardize: weighted prior +0.250 (success weight 1.00, failure weight 0.00) — boost search ordering only.",
+        "Operator fft_peaks: weighted prior +0.177 (success weight 0.55, failure weight 0.00) — boost search ordering only.",
+        "Operator kmeans_cluster: weighted prior +0.177 (success weight 0.55, failure weight 0.00) — boost search ordering only.",
+        "Operator moving_average: weighted prior +0.177 (success weight 0.55, failure weight 0.00) — boost search ordering only.",
+        "Operator pca_project: weighted prior +0.177 (success weight 0.55, failure weight 0.00) — boost search ordering only."
+      ],
+      "evaluated": true,
+      "baseline_verified": 1,
+      "baseline_best_passed": 10,
+      "baseline_total_cases": 10,
+      "guided_verified": 1,
+      "guided_best_passed": 10,
+      "guided_total_cases": 10,
+      "candidate_verification_preserved": true,
+      "evaluations_baseline": 1,
+      "evaluations_guided": 1
+    },
+    {
+      "goal_id": "pca_project",
+      "baseline_candidates": 1,
+      "guided_candidates": 1,
+      "baseline_signatures": [
+        "pca_project"
+      ],
+      "guided_signatures": [
+        "pca_project"
+      ],
+      "duplicates_skipped": 0,
+      "baseline_wall_ms": 1.725,
+      "guided_wall_ms": 1.243,
+      "advice_reasons": [
+        "Retrieved 5 similar historical architecture record(s) from 48 stored architecture record(s).",
+        "Operator pca_project: weighted prior +0.250 (success weight 1.00, failure weight 0.00) — boost search ordering only.",
+        "Operator fft_peaks: weighted prior +0.177 (success weight 0.55, failure weight 0.00) — boost search ordering only.",
+        "Operator kmeans_cluster: weighted prior +0.177 (success weight 0.55, failure weight 0.00) — boost search ordering only.",
+        "Operator moving_average: weighted prior +0.177 (success weight 0.55, failure weight 0.00) — boost search ordering only.",
+        "Operator zscore_standardize: weighted prior +0.177 (success weight 0.55, failure weight 0.00) — boost search ordering only."
+      ],
+      "evaluated": true,
+      "baseline_verified": 1,
+      "baseline_best_passed": 10,
+      "baseline_total_cases": 10,
+      "guided_verified": 1,
+      "guided_best_passed": 10,
+      "guided_total_cases": 10,
+      "candidate_verification_preserved": true,
+      "evaluations_baseline": 1,
+      "evaluations_guided": 1
+    },
+    {
+      "goal_id": "kmeans_cluster",
+      "baseline_candidates": 1,
+      "guided_candidates": 1,
+      "baseline_signatures": [
+        "kmeans_cluster"
+      ],
+      "guided_signatures": [
+        "kmeans_cluster"
+      ],
+      "duplicates_skipped": 0,
+      "baseline_wall_ms": 4.703,
+      "guided_wall_ms": 2.299,
+      "advice_reasons": [
+        "Retrieved 5 similar historical architecture record(s) from 48 stored architecture record(s).",
+        "Operator kmeans_cluster: weighted prior +0.250 (success weight 1.00, failure weight 0.00) — boost search ordering only.",
+        "Operator fft_peaks: weighted prior +0.177 (success weight 0.55, failure weight 0.00) — boost search ordering only.",
+        "Operator moving_average: weighted prior +0.177 (success weight 0.55, failure weight 0.00) — boost search ordering only.",
+        "Operator pca_project: weighted prior +0.177 (success weight 0.55, failure weight 0.00) — boost search ordering only.",
+        "Operator zscore_standardize: weighted prior +0.177 (success weight 0.55, failure weight 0.00) — boost search ordering only."
+      ],
+      "evaluated": true,
+      "baseline_verified": 1,
+      "baseline_best_passed": 10,
+      "baseline_total_cases": 10,
+      "guided_verified": 1,
+      "guided_best_passed": 10,
+      "guided_total_cases": 10,
+      "candidate_verification_preserved": true,
+      "evaluations_baseline": 1,
+      "evaluations_guided": 1
+    },
+    {
+      "goal_id": "cargo_knapsack",
+      "baseline_candidates": 1,
+      "guided_candidates": 1,
+      "baseline_signatures": [
+        "knapsack_cargo_planner"
+      ],
+      "guided_signatures": [
+        "knapsack_cargo_planner"
+      ],
+      "duplicates_skipped": 0,
+      "baseline_wall_ms": 3.58,
+      "guided_wall_ms": 0.868,
+      "advice_reasons": [
+        "Retrieved 7 similar historical architecture record(s) from 48 stored architecture record(s).",
+        "Operator viterbi_decode#layered_argmin_path: weighted prior +0.278 (success weight 1.25, failure weight 0.00) — boost search ordering only.",
+        "Operator knapsack_cargo_planner: weighted prior +0.250 (success weight 1.00, failure weight 0.00) — boost search ordering only.",
+        "Operator compile_objective_lattice: weighted prior +0.206 (success weight 0.70, failure weight 0.00) — boost search ordering only.",
+        "Operator realize_battery_schedule: weighted prior +0.206 (success weight 0.70, failure weight 0.00) — boost search ordering only.",
+        "Operator interval_scheduler: weighted prior +0.177 (success weight 0.55, failure weight 0.00) — boost search ordering only.",
+        "Operator knapsack_cargo_planner#additive_budget_selection: weighted prior +0.177 (success weight 0.55, failure weight 0.00) — boost search ordering only.",
+        "Operator viterbi_decode: weighted prior +0.177 (success weight 0.55, failure weight 0.00) — boost search ordering only.",
+        "Operator greedy_threshold_controller: weighted prior -0.144 (success weight 0.00, failure weight 0.70) — penalise search ordering only.",
+        "Operator csv_parse: weighted prior +0.087 (success weight 1.40, failure weight 1.40) — boost search ordering only.",
+        "Operator battery_control_model: weighted prior +0.062 (success weight 0.70, failure weight 0.70) — boost search ordering only.",
+        "Operator battery_spec_loader: weighted prior +0.062 (success weight 0.70, failure weight 0.70) — boost search ordering only.",
+        "Operator certify_battery_schedule: weighted prior +0.062 (success weight 0.70, failure weight 0.70) — boost search ordering only."
+      ],
+      "evaluated": true,
+      "baseline_verified": 1,
+      "baseline_best_passed": 11,
+      "baseline_total_cases": 11,
+      "guided_verified": 1,
+      "guided_best_passed": 11,
+      "guided_total_cases": 11,
+      "candidate_verification_preserved": true,
+      "evaluations_baseline": 1,
+      "evaluations_guided": 1
+    },
+    {
+      "goal_id": "cargo_latent_selection",
+      "baseline_candidates": 1,
+      "guided_candidates": 1,
+      "baseline_signatures": [
+        "knapsack_cargo_planner#additive_budget_selection"
+      ],
+      "guided_signatures": [
+        "knapsack_cargo_planner#additive_budget_selection"
+      ],
+      "duplicates_skipped": 0,
+      "baseline_wall_ms": 1.183,
+      "guided_wall_ms": 1.118,
+      "advice_reasons": [
+        "Retrieved 7 similar historical architecture record(s) from 48 stored architecture record(s).",
+        "Operator viterbi_decode#layered_argmin_path: weighted prior +0.278 (success weight 1.25, failure weight 0.00) — boost search ordering only.",
+        "Operator knapsack_cargo_planner#additive_budget_selection: weighted prior +0.250 (success weight 1.00, failure weight 0.00) — boost search ordering only.",
+        "Operator compile_objective_lattice: weighted prior +0.206 (success weight 0.70, failure weight 0.00) — boost search ordering only.",
+        "Operator realize_battery_schedule: weighted prior +0.206 (success weight 0.70, failure weight 0.00) — boost search ordering only.",
+        "Operator interval_scheduler: weighted prior +0.177 (success weight 0.55, failure weight 0.00) — boost search ordering only.",
+        "Operator knapsack_cargo_planner: weighted prior +0.177 (success weight 0.55, failure weight 0.00) — boost search ordering only.",
+        "Operator viterbi_decode: weighted prior +0.177 (success weight 0.55, failure weight 0.00) — boost search ordering only.",
+        "Operator greedy_threshold_controller: weighted prior -0.144 (success weight 0.00, failure weight 0.70) — penalise search ordering only.",
+        "Operator csv_parse: weighted prior +0.087 (success weight 1.40, failure weight 1.40) — boost search ordering only.",
+        "Operator battery_control_model: weighted prior +0.062 (success weight 0.70, failure weight 0.70) — boost search ordering only.",
+        "Operator battery_spec_loader: weighted prior +0.062 (success weight 0.70, failure weight 0.70) — boost search ordering only.",
+        "Operator certify_battery_schedule: weighted prior +0.062 (success weight 0.70, failure weight 0.70) — boost search ordering only."
+      ],
+      "evaluated": true,
+      "baseline_verified": 1,
+      "baseline_best_passed": 11,
+      "baseline_total_cases": 11,
+      "guided_verified": 1,
+      "guided_best_passed": 11,
+      "guided_total_cases": 11,
+      "candidate_verification_preserved": true,
+      "evaluations_baseline": 1,
+      "evaluations_guided": 1
+    },
+    {
+      "goal_id": "viterbi_hmm",
+      "baseline_candidates": 1,
+      "guided_candidates": 1,
+      "baseline_signatures": [
+        "viterbi_decode"
+      ],
+      "guided_signatures": [
+        "viterbi_decode"
+      ],
+      "duplicates_skipped": 0,
+      "baseline_wall_ms": 1.274,
+      "guided_wall_ms": 1.501,
+      "advice_reasons": [
+        "Retrieved 7 similar historical architecture record(s) from 48 stored architecture record(s).",
+        "Operator viterbi_decode#layered_argmin_path: weighted prior +0.278 (success weight 1.25, failure weight 0.00) — boost search ordering only.",
+        "Operator viterbi_decode: weighted prior +0.250 (success weight 1.00, failure weight 0.00) — boost search ordering only.",
+        "Operator compile_objective_lattice: weighted prior +0.206 (success weight 0.70, failure weight 0.00) — boost search ordering only.",
+        "Operator realize_battery_schedule: weighted prior +0.206 (success weight 0.70, failure weight 0.00) — boost search ordering only.",
+        "Operator interval_scheduler: weighted prior +0.177 (success weight 0.55, failure weight 0.00) — boost search ordering only.",
+        "Operator knapsack_cargo_planner: weighted prior +0.177 (success weight 0.55, failure weight 0.00) — boost search ordering only.",
+        "Operator knapsack_cargo_planner#additive_budget_selection: weighted prior +0.177 (success weight 0.55, failure weight 0.00) — boost search ordering only.",
+        "Operator greedy_threshold_controller: weighted prior -0.144 (success weight 0.00, failure weight 0.70) — penalise search ordering only.",
+        "Operator csv_parse: weighted prior +0.087 (success weight 1.40, failure weight 1.40) — boost search ordering only.",
+        "Operator battery_control_model: weighted prior +0.062 (success weight 0.70, failure weight 0.70) — boost search ordering only.",
+        "Operator battery_spec_loader: weighted prior +0.062 (success weight 0.70, failure weight 0.70) — boost search ordering only.",
+        "Operator certify_battery_schedule: weighted prior +0.062 (success weight 0.70, failure weight 0.70) — boost search ordering only."
+      ],
+      "evaluated": true,
+      "baseline_verified": 1,
+      "baseline_best_passed": 10,
+      "baseline_total_cases": 10,
+      "guided_verified": 1,
+      "guided_best_passed": 10,
+      "guided_total_cases": 10,
+      "candidate_verification_preserved": true,
+      "evaluations_baseline": 1,
+      "evaluations_guided": 1
+    },
+    {
+      "goal_id": "viterbi_latent",
+      "baseline_candidates": 1,
+      "guided_candidates": 1,
+      "baseline_signatures": [
+        "viterbi_decode#layered_argmin_path"
+      ],
+      "guided_signatures": [
+        "viterbi_decode#layered_argmin_path"
+      ],
+      "duplicates_skipped": 0,
+      "baseline_wall_ms": 1.196,
+      "guided_wall_ms": 1.241,
+      "advice_reasons": [
+        "Retrieved 7 similar historical architecture record(s) from 48 stored architecture record(s).",
+        "Operator viterbi_decode#layered_argmin_path: weighted prior +0.315 (success weight 1.70, failure weight 0.00) — boost search ordering only.",
+        "Operator compile_objective_lattice: weighted prior +0.206 (success weight 0.70, failure weight 0.00) — boost search ordering only.",
+        "Operator realize_battery_schedule: weighted prior +0.206 (success weight 0.70, failure weight 0.00) — boost search ordering only.",
+        "Operator interval_scheduler: weighted prior +0.177 (success weight 0.55, failure weight 0.00) — boost search ordering only.",
+        "Operator knapsack_cargo_planner: weighted prior +0.177 (success weight 0.55, failure weight 0.00) — boost search ordering only.",
+        "Operator knapsack_cargo_planner#additive_budget_selection: weighted prior +0.177 (success weight 0.55, failure weight 0.00) — boost search ordering only.",
+        "Operator viterbi_decode: weighted prior +0.177 (success weight 0.55, failure weight 0.00) — boost search ordering only.",
+        "Operator greedy_threshold_controller: weighted prior -0.144 (success weight 0.00, failure weight 0.70) — penalise search ordering only.",
+        "Operator csv_parse: weighted prior +0.087 (success weight 1.40, failure weight 1.40) — boost search ordering only.",
+        "Operator battery_control_model: weighted prior +0.062 (success weight 0.70, failure weight 0.70) — boost search ordering only.",
+        "Operator battery_spec_loader: weighted prior +0.062 (success weight 0.70, failure weight 0.70) — boost search ordering only.",
+        "Operator certify_battery_schedule: weighted prior +0.062 (success weight 0.70, failure weight 0.70) — boost search ordering only."
+      ],
+      "evaluated": true,
+      "baseline_verified": 1,
+      "baseline_best_passed": 10,
+      "baseline_total_cases": 10,
+      "guided_verified": 1,
+      "guided_best_passed": 10,
+      "guided_total_cases": 10,
+      "candidate_verification_preserved": true,
+      "evaluations_baseline": 1,
+      "evaluations_guided": 1
+    },
+    {
+      "goal_id": "interval_scheduler",
+      "baseline_candidates": 1,
+      "guided_candidates": 1,
+      "baseline_signatures": [
+        "interval_scheduler"
+      ],
+      "guided_signatures": [
+        "interval_scheduler"
+      ],
+      "duplicates_skipped": 0,
+      "baseline_wall_ms": 0.877,
+      "guided_wall_ms": 0.74,
+      "advice_reasons": [
+        "Retrieved 7 similar historical architecture record(s) from 48 stored architecture record(s).",
+        "Operator viterbi_decode#layered_argmin_path: weighted prior +0.278 (success weight 1.25, failure weight 0.00) — boost search ordering only.",
+        "Operator interval_scheduler: weighted prior +0.250 (success weight 1.00, failure weight 0.00) — boost search ordering only.",
+        "Operator compile_objective_lattice: weighted prior +0.206 (success weight 0.70, failure weight 0.00) — boost search ordering only.",
+        "Operator realize_battery_schedule: weighted prior +0.206 (success weight 0.70, failure weight 0.00) — boost search ordering only.",
+        "Operator knapsack_cargo_planner: weighted prior +0.177 (success weight 0.55, failure weight 0.00) — boost search ordering only.",
+        "Operator knapsack_cargo_planner#additive_budget_selection: weighted prior +0.177 (success weight 0.55, failure weight 0.00) — boost search ordering only.",
+        "Operator viterbi_decode: weighted prior +0.177 (success weight 0.55, failure weight 0.00) — boost search ordering only.",
+        "Operator greedy_threshold_controller: weighted prior -0.144 (success weight 0.00, failure weight 0.70) — penalise search ordering only.",
+        "Operator csv_parse: weighted prior +0.087 (success weight 1.40, failure weight 1.40) — boost search ordering only.",
+        "Operator battery_control_model: weighted prior +0.062 (success weight 0.70, failure weight 0.70) — boost search ordering only.",
+        "Operator battery_spec_loader: weighted prior +0.062 (success weight 0.70, failure weight 0.70) — boost search ordering only.",
+        "Operator certify_battery_schedule: weighted prior +0.062 (success weight 0.70, failure weight 0.70) — boost search ordering only."
+      ],
+      "evaluated": true,
+      "baseline_verified": 1,
+      "baseline_best_passed": 10,
+      "baseline_total_cases": 10,
+      "guided_verified": 1,
+      "guided_best_passed": 10,
+      "guided_total_cases": 10,
+      "candidate_verification_preserved": true,
+      "evaluations_baseline": 1,
+      "evaluations_guided": 1
+    },
+    {
+      "goal_id": "energy_extended",
+      "baseline_candidates": 2,
+      "guided_candidates": 1,
+      "baseline_signatures": [
+        "csv_parse→load_profile_normalizer→battery_spec_loader→site_policy_loader→csv_parse→tariff_normalizer→greedy_threshold_controller→battery_control_model→simulate_battery→certify_battery_schedule",
+        "csv_parse→load_profile_normalizer→battery_spec_loader→site_policy_loader→csv_parse→tariff_normalizer→battery_control_model→compile_objective_lattice→viterbi_decode#layered_argmin_path→realize_battery_schedule→simulate_battery→certify_battery_schedule"
+      ],
+      "guided_signatures": [
+        "csv_parse→load_profile_normalizer→battery_spec_loader→site_policy_loader→csv_parse→tariff_normalizer→battery_control_model→compile_objective_lattice→viterbi_decode#layered_argmin_path→realize_battery_schedule→simulate_battery→certify_battery_schedule"
+      ],
+      "duplicates_skipped": 3,
+      "baseline_wall_ms": 27.19,
+      "guided_wall_ms": 24.544,
+      "advice_reasons": [
+        "Retrieved 7 similar historical architecture record(s) from 48 stored architecture record(s).",
+        "Operator viterbi_decode#layered_argmin_path: weighted prior +0.329 (success weight 1.93, failure weight 0.00) — boost search ordering only.",
+        "Operator compile_objective_lattice: weighted prior +0.306 (success weight 1.58, failure weight 0.00) — boost search ordering only.",
+        "Operator realize_battery_schedule: weighted prior +0.306 (success weight 1.58, failure weight 0.00) — boost search ordering only.",
+        "Operator greedy_threshold_controller: weighted prior -0.214 (success weight 0.00, failure weight 1.58) — penalise search ordering only.",
+        "Operator interval_scheduler: weighted prior +0.130 (success weight 0.35, failure weight 0.00) — boost search ordering only.",
+        "Operator knapsack_cargo_planner: weighted prior +0.130 (success weight 0.35, failure weight 0.00) — boost search ordering only.",
+        "Operator knapsack_cargo_planner#additive_budget_selection: weighted prior +0.130 (success weight 0.35, failure weight 0.00) — boost search ordering only.",
+        "Operator viterbi_decode: weighted prior +0.130 (success weight 0.35, failure weight 0.00) — boost search ordering only.",
+        "Operator csv_parse: weighted prior +0.114 (success weight 3.15, failure weight 3.15) — boost search ordering only.",
+        "Operator battery_control_model: weighted prior +0.092 (success weight 1.58, failure weight 1.58) — boost search ordering only.",
+        "Operator battery_spec_loader: weighted prior +0.092 (success weight 1.58, failure weight 1.58) — boost search ordering only.",
+        "Operator certify_battery_schedule: weighted prior +0.092 (success weight 1.58, failure weight 1.58) — boost search ordering only.",
+        "1 previously rejected candidate sequence(s) for this exact goal/config are skipped in guided planning to avoid duplicate evaluation; candidates are not presumed correct."
+      ],
+      "evaluated": true,
+      "baseline_verified": 1,
+      "baseline_best_passed": 10,
+      "baseline_total_cases": 10,
+      "guided_verified": 1,
+      "guided_best_passed": 10,
+      "guided_total_cases": 10,
+      "candidate_verification_preserved": true,
+      "evaluations_baseline": 2,
+      "evaluations_guided": 1
+    },
+    {
+      "goal_id": "budget_policy_parse",
+      "baseline_candidates": 1,
+      "guided_candidates": 1,
+      "baseline_signatures": [
+        "budget_policy_loader"
+      ],
+      "guided_signatures": [
+        "budget_policy_loader"
+      ],
+      "duplicates_skipped": 0,
+      "baseline_wall_ms": 1.861,
+      "guided_wall_ms": 0.852,
+      "advice_reasons": [
+        "Retrieved 6 similar historical architecture record(s) from 48 stored architecture record(s).",
+        "Operator knapsack_cargo_planner#additive_budget_selection: weighted prior +0.244 (success weight 0.95, failure weight 0.00) — boost search ordering only.",
+        "Operator realize_feature_selection: weighted prior +0.244 (success weight 0.95, failure weight 0.00) — boost search ordering only.",
+        "Operator selection_problem_builder: weighted prior +0.242 (success weight 0.94, failure weight 0.00) — boost search ordering only.",
+        "Operator budget_policy_loader: weighted prior +0.235 (success weight 1.94, failure weight 0.37) — boost search ordering only.",
+        "Operator feature_catalog_builder: weighted prior +0.204 (success weight 1.49, failure weight 0.37) — boost search ordering only.",
+        "Operator evaluate_feature_selection: weighted prior +0.147 (success weight 0.94, failure weight 0.37) — boost search ordering only.",
+        "Operator greedy_density_selector: weighted prior -0.095 (success weight 0.00, failure weight 0.37) — penalise search ordering only."
+      ],
+      "evaluated": true,
+      "baseline_verified": 1,
+      "baseline_best_passed": 11,
+      "baseline_total_cases": 11,
+      "guided_verified": 1,
+      "guided_best_passed": 11,
+      "guided_total_cases": 11,
+      "candidate_verification_preserved": true,
+      "evaluations_baseline": 1,
+      "evaluations_guided": 1
+    },
+    {
+      "goal_id": "feature_catalog_build",
+      "baseline_candidates": 1,
+      "guided_candidates": 1,
+      "baseline_signatures": [
+        "feature_catalog_builder"
+      ],
+      "guided_signatures": [
+        "feature_catalog_builder"
+      ],
+      "duplicates_skipped": 0,
+      "baseline_wall_ms": 1.173,
+      "guided_wall_ms": 0.926,
+      "advice_reasons": [
+        "Retrieved 6 similar historical architecture record(s) from 48 stored architecture record(s).",
+        "Operator knapsack_cargo_planner#additive_budget_selection: weighted prior +0.240 (success weight 0.92, failure weight 0.00) — boost search ordering only.",
+        "Operator realize_feature_selection: weighted prior +0.240 (success weight 0.92, failure weight 0.00) — boost search ordering only.",
+        "Operator selection_problem_builder: weighted prior +0.240 (success weight 0.92, failure weight 0.00) — boost search ordering only.",
+        "Operator feature_catalog_builder: weighted prior +0.234 (success weight 1.92, failure weight 0.37) — boost search ordering only.",
+        "Operator budget_policy_loader: weighted prior +0.204 (success weight 1.49, failure weight 0.37) — boost search ordering only.",
+        "Operator evaluate_feature_selection: weighted prior +0.145 (success weight 0.92, failure weight 0.37) — boost search ordering only.",
+        "Operator greedy_density_selector: weighted prior -0.095 (success weight 0.00, failure weight 0.37) — penalise search ordering only."
+      ],
+      "evaluated": true,
+      "baseline_verified": 1,
+      "baseline_best_passed": 11,
+      "baseline_total_cases": 11,
+      "guided_verified": 1,
+      "guided_best_passed": 11,
+      "guided_total_cases": 11,
+      "candidate_verification_preserved": true,
+      "evaluations_baseline": 1,
+      "evaluations_guided": 1
+    },
+    {
+      "goal_id": "selection_problem_build",
+      "baseline_candidates": 1,
+      "guided_candidates": 1,
+      "baseline_signatures": [
+        "budget_policy_loader→feature_catalog_builder→selection_problem_builder"
+      ],
+      "guided_signatures": [
+        "budget_policy_loader→feature_catalog_builder→selection_problem_builder"
+      ],
+      "duplicates_skipped": 0,
+      "baseline_wall_ms": 3.195,
+      "guided_wall_ms": 4.73,
+      "advice_reasons": [
+        "Retrieved 6 similar historical architecture record(s) from 48 stored architecture record(s).",
+        "Operator selection_problem_builder: weighted prior +0.289 (success weight 1.37, failure weight 0.00) — boost search ordering only.",
+        "Operator knapsack_cargo_planner#additive_budget_selection: weighted prior +0.242 (success weight 0.94, failure weight 0.00) — boost search ordering only.",
+        "Operator realize_feature_selection: weighted prior +0.242 (success weight 0.94, failure weight 0.00) — boost search ordering only.",
+        "Operator budget_policy_loader: weighted prior +0.235 (success weight 1.94, failure weight 0.37) — boost search ordering only.",
+        "Operator feature_catalog_builder: weighted prior +0.235 (success weight 1.94, failure weight 0.37) — boost search ordering only.",
+        "Operator evaluate_feature_selection: weighted prior +0.147 (success weight 0.94, failure weight 0.37) — boost search ordering only.",
+        "Operator greedy_density_selector: weighted prior -0.095 (success weight 0.00, failure weight 0.37) — penalise search ordering only."
+      ],
+      "evaluated": true,
+      "baseline_verified": 1,
+      "baseline_best_passed": 10,
+      "baseline_total_cases": 10,
+      "guided_verified": 1,
+      "guided_best_passed": 10,
+      "guided_total_cases": 10,
+      "candidate_verification_preserved": true,
+      "evaluations_baseline": 1,
+      "evaluations_guided": 1
+    },
+    {
+      "goal_id": "selection_realize",
+      "baseline_candidates": 1,
+      "guided_candidates": 1,
+      "baseline_signatures": [
+        "knapsack_cargo_planner#additive_budget_selection→realize_feature_selection"
+      ],
+      "guided_signatures": [
+        "knapsack_cargo_planner#additive_budget_selection→realize_feature_selection"
+      ],
+      "duplicates_skipped": 0,
+      "baseline_wall_ms": 1.629,
+      "guided_wall_ms": 1.709,
+      "advice_reasons": [
+        "Retrieved 6 similar historical architecture record(s) from 48 stored architecture record(s).",
+        "Operator knapsack_cargo_planner#additive_budget_selection: weighted prior +0.289 (success weight 1.37, failure weight 0.00) — boost search ordering only.",
+        "Operator realize_feature_selection: weighted prior +0.289 (success weight 1.37, failure weight 0.00) — boost search ordering only.",
+        "Operator selection_problem_builder: weighted prior +0.241 (success weight 0.93, failure weight 0.00) — boost search ordering only.",
+        "Operator feature_catalog_builder: weighted prior +0.206 (success weight 1.51, failure weight 0.37) — boost search ordering only.",
+        "Operator budget_policy_loader: weighted prior +0.204 (success weight 1.48, failure weight 0.37) — boost search ordering only.",
+        "Operator evaluate_feature_selection: weighted prior +0.147 (success weight 0.93, failure weight 0.37) — boost search ordering only.",
+        "Operator greedy_density_selector: weighted prior -0.095 (success weight 0.00, failure weight 0.37) — penalise search ordering only."
+      ],
+      "evaluated": true,
+      "baseline_verified": 1,
+      "baseline_best_passed": 10,
+      "baseline_total_cases": 10,
+      "guided_verified": 1,
+      "guided_best_passed": 10,
+      "guided_total_cases": 10,
+      "candidate_verification_preserved": true,
+      "evaluations_baseline": 1,
+      "evaluations_guided": 1
+    },
+    {
+      "goal_id": "evaluate_feature_selection",
+      "baseline_candidates": 1,
+      "guided_candidates": 1,
+      "baseline_signatures": [
+        "evaluate_feature_selection"
+      ],
+      "guided_signatures": [
+        "evaluate_feature_selection"
+      ],
+      "duplicates_skipped": 0,
+      "baseline_wall_ms": 2.052,
+      "guided_wall_ms": 2.815,
+      "advice_reasons": [
+        "Retrieved 6 similar historical architecture record(s) from 48 stored architecture record(s).",
+        "Operator knapsack_cargo_planner#additive_budget_selection: weighted prior +0.242 (success weight 0.94, failure weight 0.00) — boost search ordering only.",
+        "Operator realize_feature_selection: weighted prior +0.242 (success weight 0.94, failure weight 0.00) — boost search ordering only.",
+        "Operator selection_problem_builder: weighted prior +0.242 (success weight 0.93, failure weight 0.00) — boost search ordering only.",
+        "Operator feature_catalog_builder: weighted prior +0.205 (success weight 1.50, failure weight 0.37) — boost search ordering only.",
+        "Operator budget_policy_loader: weighted prior +0.204 (success weight 1.48, failure weight 0.37) — boost search ordering only.",
+        "Operator evaluate_feature_selection: weighted prior +0.194 (success weight 1.37, failure weight 0.37) — boost search ordering only.",
+        "Operator greedy_density_selector: weighted prior -0.095 (success weight 0.00, failure weight 0.37) — penalise search ordering only."
+      ],
+      "evaluated": true,
+      "baseline_verified": 1,
+      "baseline_best_passed": 10,
+      "baseline_total_cases": 10,
+      "guided_verified": 1,
+      "guided_best_passed": 10,
+      "guided_total_cases": 10,
+      "candidate_verification_preserved": true,
+      "evaluations_baseline": 1,
+      "evaluations_guided": 1
+    },
+    {
+      "goal_id": "sensor_log_parse",
+      "baseline_candidates": 1,
+      "guided_candidates": 1,
+      "baseline_signatures": [
+        "sensor_log_parser"
+      ],
+      "guided_signatures": [
+        "sensor_log_parser"
+      ],
+      "duplicates_skipped": 0,
+      "baseline_wall_ms": 1.02,
+      "guided_wall_ms": 0.834,
+      "advice_reasons": [
+        "Retrieved 6 similar historical architecture record(s) from 48 stored architecture record(s).",
+        "Operator compose_coupling_report: weighted prior +0.262 (success weight 1.10, failure weight 0.00) — boost search ordering only.",
+        "Operator sensor_log_parser: weighted prior +0.211 (success weight 3.75, failure weight 1.10) — boost search ordering only.",
+        "Operator sensor_resampler: weighted prior +0.183 (success weight 2.75, failure weight 1.10) — boost search ordering only.",
+        "Operator threshold_coupling_report: weighted prior -0.183 (success weight 0.00, failure weight 1.10) — penalise search ordering only.",
+        "Operator sensor_linear_detrend: weighted prior +0.160 (success weight 2.20, failure weight 1.10) — boost search ordering only.",
+        "Operator sensor_zscore: weighted prior +0.160 (success weight 2.20, failure weight 1.10) — boost search ordering only.",
+        "Operator circular_shift_coupling_test: weighted prior +0.138 (success weight 1.10, failure weight 0.55) — boost search ordering only.",
+        "Operator cross_correlate_sensors: weighted prior +0.128 (success weight 1.65, failure weight 1.10) — boost search ordering only."
+      ],
+      "evaluated": true,
+      "baseline_verified": 1,
+      "baseline_best_passed": 10,
+      "baseline_total_cases": 10,
+      "guided_verified": 1,
+      "guided_best_passed": 10,
+      "guided_total_cases": 10,
+      "candidate_verification_preserved": true,
+      "evaluations_baseline": 1,
+      "evaluations_guided": 1
+    },
+    {
+      "goal_id": "sensor_resample_align",
+      "baseline_candidates": 1,
+      "guided_candidates": 1,
+      "baseline_signatures": [
+        "sensor_log_parser→sensor_resampler"
+      ],
+      "guided_signatures": [
+        "sensor_log_parser→sensor_resampler"
+      ],
+      "duplicates_skipped": 0,
+      "baseline_wall_ms": 1.629,
+      "guided_wall_ms": 1.526,
+      "advice_reasons": [
+        "Retrieved 6 similar historical architecture record(s) from 48 stored architecture record(s).",
+        "Operator compose_coupling_report: weighted prior +0.266 (success weight 1.13, failure weight 0.00) — boost search ordering only.",
+        "Operator sensor_log_parser: weighted prior +0.210 (success weight 3.83, failure weight 1.13) — boost search ordering only.",
+        "Operator sensor_resampler: weighted prior +0.197 (success weight 3.26, failure weight 1.13) — boost search ordering only.",
+        "Operator threshold_coupling_report: weighted prior -0.186 (success weight 0.00, failure weight 1.13) — penalise search ordering only.",
+        "Operator sensor_linear_detrend: weighted prior +0.161 (success weight 2.26, failure weight 1.13) — boost search ordering only.",
+        "Operator sensor_zscore: weighted prior +0.161 (success weight 2.26, failure weight 1.13) — boost search ordering only.",
+        "Operator circular_shift_coupling_test: weighted prior +0.140 (success weight 1.13, failure weight 0.56) — boost search ordering only.",
+        "Operator cross_correlate_sensors: weighted prior +0.129 (success weight 1.70, failure weight 1.13) — boost search ordering only."
+      ],
+      "evaluated": true,
+      "baseline_verified": 1,
+      "baseline_best_passed": 10,
+      "baseline_total_cases": 10,
+      "guided_verified": 1,
+      "guided_best_passed": 10,
+      "guided_total_cases": 10,
+      "candidate_verification_preserved": true,
+      "evaluations_baseline": 1,
+      "evaluations_guided": 1
+    },
+    {
+      "goal_id": "sensor_detrend_zscore",
+      "baseline_candidates": 1,
+      "guided_candidates": 1,
+      "baseline_signatures": [
+        "sensor_log_parser→sensor_resampler→sensor_linear_detrend→sensor_zscore"
+      ],
+      "guided_signatures": [
+        "sensor_log_parser→sensor_resampler→sensor_linear_detrend→sensor_zscore"
+      ],
+      "duplicates_skipped": 0,
+      "baseline_wall_ms": 4.801,
+      "guided_wall_ms": 5.517,
+      "advice_reasons": [
+        "Retrieved 6 similar historical architecture record(s) from 48 stored architecture record(s).",
+        "Operator compose_coupling_report: weighted prior +0.263 (success weight 1.11, failure weight 0.00) — boost search ordering only.",
+        "Operator sensor_log_parser: weighted prior +0.211 (success weight 3.76, failure weight 1.11) — boost search ordering only.",
+        "Operator sensor_resampler: weighted prior +0.197 (success weight 3.21, failure weight 1.11) — boost search ordering only.",
+        "Operator threshold_coupling_report: weighted prior -0.184 (success weight 0.00, failure weight 1.11) — penalise search ordering only.",
+        "Operator sensor_linear_detrend: weighted prior +0.179 (success weight 2.66, failure weight 1.11) — boost search ordering only.",
+        "Operator sensor_zscore: weighted prior +0.179 (success weight 2.66, failure weight 1.11) — boost search ordering only.",
+        "Operator circular_shift_coupling_test: weighted prior +0.139 (success weight 1.11, failure weight 0.55) — boost search ordering only.",
+        "Operator cross_correlate_sensors: weighted prior +0.128 (success weight 1.66, failure weight 1.11) — boost search ordering only."
+      ],
+      "evaluated": true,
+      "baseline_verified": 1,
+      "baseline_best_passed": 11,
+      "baseline_total_cases": 11,
+      "guided_verified": 1,
+      "guided_best_passed": 11,
+      "guided_total_cases": 11,
+      "candidate_verification_preserved": true,
+      "evaluations_baseline": 1,
+      "evaluations_guided": 1
+    },
+    {
+      "goal_id": "sensor_lag_scan",
+      "baseline_candidates": 1,
+      "guided_candidates": 1,
+      "baseline_signatures": [
+        "sensor_log_parser→sensor_resampler→sensor_linear_detrend→sensor_zscore→cross_correlate_sensors"
+      ],
+      "guided_signatures": [
+        "sensor_log_parser→sensor_resampler→sensor_linear_detrend→sensor_zscore→cross_correlate_sensors"
+      ],
+      "duplicates_skipped": 0,
+      "baseline_wall_ms": 4.317,
+      "guided_wall_ms": 3.908,
+      "advice_reasons": [
+        "Retrieved 6 similar historical architecture record(s) from 48 stored architecture record(s).",
+        "Operator compose_coupling_report: weighted prior +0.266 (success weight 1.14, failure weight 0.00) — boost search ordering only.",
+        "Operator sensor_log_parser: weighted prior +0.209 (success weight 3.79, failure weight 1.14) — boost search ordering only.",
+        "Operator sensor_resampler: weighted prior +0.196 (success weight 3.24, failure weight 1.14) — boost search ordering only.",
+        "Operator threshold_coupling_report: weighted prior -0.186 (success weight 0.00, failure weight 1.14) — penalise search ordering only.",
+        "Operator sensor_linear_detrend: weighted prior +0.178 (success weight 2.69, failure weight 1.14) — boost search ordering only.",
+        "Operator sensor_zscore: weighted prior +0.178 (success weight 2.69, failure weight 1.14) — boost search ordering only.",
+        "Operator cross_correlate_sensors: weighted prior +0.154 (success weight 2.14, failure weight 1.14) — boost search ordering only.",
+        "Operator circular_shift_coupling_test: weighted prior +0.140 (success weight 1.14, failure weight 0.57) — boost search ordering only."
+      ],
+      "evaluated": true,
+      "baseline_verified": 1,
+      "baseline_best_passed": 10,
+      "baseline_total_cases": 10,
+      "guided_verified": 1,
+      "guided_best_passed": 10,
+      "guided_total_cases": 10,
+      "candidate_verification_preserved": true,
+      "evaluations_baseline": 1,
+      "evaluations_guided": 1
+    },
+    {
+      "goal_id": "sensor_coupling_evidence",
+      "baseline_candidates": 2,
+      "guided_candidates": 2,
+      "baseline_signatures": [
+        "sensor_log_parser→sensor_resampler→sensor_linear_detrend→sensor_zscore→cross_correlate_sensors→threshold_coupling_report→circular_shift_coupling_test",
+        "sensor_log_parser→sensor_resampler→sensor_linear_detrend→sensor_zscore→cross_correlate_sensors→circular_shift_coupling_test→compose_coupling_report"
+      ],
+      "guided_signatures": [
+        "sensor_log_parser→sensor_resampler→sensor_linear_detrend→sensor_zscore→cross_correlate_sensors→circular_shift_coupling_test→threshold_coupling_report",
+        "sensor_log_parser→sensor_resampler→sensor_linear_detrend→sensor_zscore→cross_correlate_sensors→circular_shift_coupling_test→compose_coupling_report"
+      ],
+      "duplicates_skipped": 1,
+      "baseline_wall_ms": 10.58,
+      "guided_wall_ms": 9.611,
+      "advice_reasons": [
+        "Retrieved 6 similar historical architecture record(s) from 48 stored architecture record(s).",
+        "Operator compose_coupling_report: weighted prior +0.305 (success weight 1.56, failure weight 0.00) — boost search ordering only.",
+        "Operator threshold_coupling_report: weighted prior -0.213 (success weight 0.00, failure weight 1.56) — penalise search ordering only.",
+        "Operator sensor_log_parser: weighted prior +0.182 (success weight 3.76, failure weight 1.56) — boost search ordering only.",
+        "Operator sensor_resampler: weighted prior +0.168 (success weight 3.21, failure weight 1.56) — boost search ordering only.",
+        "Operator sensor_linear_detrend: weighted prior +0.150 (success weight 2.66, failure weight 1.56) — boost search ordering only.",
+        "Operator sensor_zscore: weighted prior +0.150 (success weight 2.66, failure weight 1.56) — boost search ordering only.",
+        "Operator circular_shift_coupling_test: weighted prior +0.130 (success weight 1.56, failure weight 1.00) — boost search ordering only.",
+        "Operator cross_correlate_sensors: weighted prior +0.126 (success weight 2.11, failure weight 1.56) — boost search ordering only.",
+        "1 previously rejected candidate sequence(s) for this exact goal/config are skipped in guided planning to avoid duplicate evaluation; candidates are not presumed correct."
+      ],
+      "evaluated": true,
+      "baseline_verified": 1,
+      "baseline_best_passed": 11,
+      "baseline_total_cases": 11,
+      "guided_verified": 1,
+      "guided_best_passed": 11,
+      "guided_total_cases": 11,
+      "candidate_verification_preserved": true,
+      "evaluations_baseline": 2,
+      "evaluations_guided": 2
+    },
+    {
+      "goal_id": "dijkstra_city",
+      "baseline_candidates": 1,
+      "guided_candidates": 1,
+      "baseline_signatures": [
+        "dijkstra_shortest_path"
+      ],
+      "guided_signatures": [
+        "dijkstra_shortest_path"
+      ],
+      "duplicates_skipped": 0,
+      "baseline_wall_ms": 1.568,
+      "guided_wall_ms": 1.17,
+      "advice_reasons": [
+        "Retrieved 5 similar historical architecture record(s) from 48 stored architecture record(s).",
+        "Operator dijkstra_shortest_path: weighted prior +0.339 (success weight 2.11, failure weight 0.00) — boost search ordering only.",
+        "Operator union_find_components: weighted prior +0.262 (success weight 1.10, failure weight 0.00) — boost search ordering only."
+      ],
+      "evaluated": true,
+      "baseline_verified": 1,
+      "baseline_best_passed": 11,
+      "baseline_total_cases": 11,
+      "guided_verified": 1,
+      "guided_best_passed": 11,
+      "guided_total_cases": 11,
+      "candidate_verification_preserved": true,
+      "evaluations_baseline": 1,
+      "evaluations_guided": 1
+    },
+    {
+      "goal_id": "dijkstra_station",
+      "baseline_candidates": 1,
+      "guided_candidates": 1,
+      "baseline_signatures": [
+        "dijkstra_shortest_path"
+      ],
+      "guided_signatures": [
+        "dijkstra_shortest_path"
+      ],
+      "duplicates_skipped": 0,
+      "baseline_wall_ms": 1.247,
+      "guided_wall_ms": 1.118,
+      "advice_reasons": [
+        "Retrieved 5 similar historical architecture record(s) from 48 stored architecture record(s).",
+        "Operator dijkstra_shortest_path: weighted prior +0.339 (success weight 2.10, failure weight 0.00) — boost search ordering only.",
+        "Operator union_find_components: weighted prior +0.262 (success weight 1.10, failure weight 0.00) — boost search ordering only."
+      ],
+      "evaluated": true,
+      "baseline_verified": 1,
+      "baseline_best_passed": 10,
+      "baseline_total_cases": 10,
+      "guided_verified": 1,
+      "guided_best_passed": 10,
+      "guided_total_cases": 10,
+      "candidate_verification_preserved": true,
+      "evaluations_baseline": 1,
+      "evaluations_guided": 1
+    },
+    {
+      "goal_id": "dijkstra_task",
+      "baseline_candidates": 1,
+      "guided_candidates": 1,
+      "baseline_signatures": [
+        "dijkstra_shortest_path"
+      ],
+      "guided_signatures": [
+        "dijkstra_shortest_path"
+      ],
+      "duplicates_skipped": 0,
+      "baseline_wall_ms": 0.911,
+      "guided_wall_ms": 0.786,
+      "advice_reasons": [
+        "Retrieved 5 similar historical architecture record(s) from 48 stored architecture record(s).",
+        "Operator dijkstra_shortest_path: weighted prior +0.339 (success weight 2.10, failure weight 0.00) — boost search ordering only.",
+        "Operator union_find_components: weighted prior +0.262 (success weight 1.10, failure weight 0.00) — boost search ordering only."
+      ],
+      "evaluated": true,
+      "baseline_verified": 1,
+      "baseline_best_passed": 10,
+      "baseline_total_cases": 10,
+      "guided_verified": 1,
+      "guided_best_passed": 10,
+      "guided_total_cases": 10,
+      "candidate_verification_preserved": true,
+      "evaluations_baseline": 1,
+      "evaluations_guided": 1
+    },
+    {
+      "goal_id": "union_find_account",
+      "baseline_candidates": 1,
+      "guided_candidates": 1,
+      "baseline_signatures": [
+        "union_find_components"
+      ],
+      "guided_signatures": [
+        "union_find_components"
+      ],
+      "duplicates_skipped": 0,
+      "baseline_wall_ms": 1.092,
+      "guided_wall_ms": 0.974,
+      "advice_reasons": [
+        "Retrieved 5 similar historical architecture record(s) from 48 stored architecture record(s).",
+        "Operator dijkstra_shortest_path: weighted prior +0.311 (success weight 1.65, failure weight 0.00) — boost search ordering only.",
+        "Operator union_find_components: weighted prior +0.304 (success weight 1.55, failure weight 0.00) — boost search ordering only."
+      ],
+      "evaluated": true,
+      "baseline_verified": 1,
+      "baseline_best_passed": 11,
+      "baseline_total_cases": 11,
+      "guided_verified": 1,
+      "guided_best_passed": 11,
+      "guided_total_cases": 11,
+      "candidate_verification_preserved": true,
+      "evaluations_baseline": 1,
+      "evaluations_guided": 1
+    },
+    {
+      "goal_id": "union_find_alias",
+      "baseline_candidates": 1,
+      "guided_candidates": 1,
+      "baseline_signatures": [
+        "union_find_components"
+      ],
+      "guided_signatures": [
+        "union_find_components"
+      ],
+      "duplicates_skipped": 0,
+      "baseline_wall_ms": 1.141,
+      "guided_wall_ms": 1.079,
+      "advice_reasons": [
+        "Retrieved 5 similar historical architecture record(s) from 48 stored architecture record(s).",
+        "Operator dijkstra_shortest_path: weighted prior +0.311 (success weight 1.65, failure weight 0.00) — boost search ordering only.",
+        "Operator union_find_components: weighted prior +0.304 (success weight 1.55, failure weight 0.00) — boost search ordering only."
+      ],
+      "evaluated": true,
+      "baseline_verified": 1,
+      "baseline_best_passed": 10,
+      "baseline_total_cases": 10,
+      "guided_verified": 1,
+      "guided_best_passed": 10,
+      "guided_total_cases": 10,
+      "candidate_verification_preserved": true,
+      "evaluations_baseline": 1,
+      "evaluations_guided": 1
+    },
+    {
+      "goal_id": "audit_policy_parse",
+      "baseline_candidates": 1,
+      "guided_candidates": 1,
+      "baseline_signatures": [
+        "audit_policy_loader"
+      ],
+      "guided_signatures": [
+        "audit_policy_loader"
+      ],
+      "duplicates_skipped": 0,
+      "baseline_wall_ms": 1.49,
+      "guided_wall_ms": 4.09,
+      "advice_reasons": [
+        "Retrieved 7 similar historical architecture record(s) from 48 stored architecture record(s).",
+        "Operator audit_policy_loader: weighted prior +0.381 (success weight 3.20, failure weight 0.00) — boost search ordering only.",
+        "Operator payment_pair_generator: weighted prior +0.367 (success weight 2.75, failure weight 0.00) — boost search ordering only.",
+        "Operator payment_pair_scorer: weighted prior +0.344 (success weight 2.20, failure weight 0.00) — boost search ordering only.",
+        "Operator duplicate_policy_classifier: weighted prior +0.311 (success weight 1.65, failure weight 0.00) — boost search ordering only.",
+        "Operator exact_duplicate_checker: weighted prior -0.218 (success weight 0.00, failure weight 1.65) — penalise search ordering only.",
+        "Operator csv_parse: weighted prior +0.166 (success weight 3.30, failure weight 1.65) — boost search ordering only.",
+        "Operator ledger_normalizer: weighted prior +0.166 (success weight 3.30, failure weight 1.65) — boost search ordering only.",
+        "Operator compose_audit_report: weighted prior +0.079 (success weight 1.10, failure weight 1.10) — boost search ordering only.",
+        "Operator union_find_components: weighted prior +0.079 (success weight 1.10, failure weight 1.10) — boost search ordering only."
+      ],
+      "evaluated": true,
+      "baseline_verified": 1,
+      "baseline_best_passed": 11,
+      "baseline_total_cases": 11,
+      "guided_verified": 1,
+      "guided_best_passed": 11,
+      "guided_total_cases": 11,
+      "candidate_verification_preserved": true,
+      "evaluations_baseline": 1,
+      "evaluations_guided": 1
+    },
+    {
+      "goal_id": "ledger_normalize",
+      "baseline_candidates": 1,
+      "guided_candidates": 1,
+      "baseline_signatures": [
+        "csv_parse→ledger_normalizer"
+      ],
+      "guided_signatures": [
+        "csv_parse→ledger_normalizer"
+      ],
+      "duplicates_skipped": 0,
+      "baseline_wall_ms": 4.562,
+      "guided_wall_ms": 3.758,
+      "advice_reasons": [
+        "Retrieved 7 similar historical architecture record(s) from 48 stored architecture record(s).",
+        "Operator audit_policy_loader: weighted prior +0.367 (success weight 2.76, failure weight 0.00) — boost search ordering only.",
+        "Operator payment_pair_generator: weighted prior +0.367 (success weight 2.76, failure weight 0.00) — boost search ordering only.",
+        "Operator payment_pair_scorer: weighted prior +0.344 (success weight 2.21, failure weight 0.00) — boost search ordering only.",
+        "Operator duplicate_policy_classifier: weighted prior +0.312 (success weight 1.66, failure weight 0.00) — boost search ordering only.",
+        "Operator exact_duplicate_checker: weighted prior -0.218 (success weight 0.00, failure weight 1.66) — penalise search ordering only.",
+        "Operator csv_parse: weighted prior +0.176 (success weight 3.76, failure weight 1.66) — boost search ordering only.",
+        "Operator ledger_normalizer: weighted prior +0.176 (success weight 3.76, failure weight 1.66) — boost search ordering only.",
+        "Operator compose_audit_report: weighted prior +0.079 (success weight 1.11, failure weight 1.11) — boost search ordering only.",
+        "Operator union_find_components: weighted prior +0.079 (success weight 1.11, failure weight 1.11) — boost search ordering only."
+      ],
+      "evaluated": true,
+      "baseline_verified": 1,
+      "baseline_best_passed": 11,
+      "baseline_total_cases": 11,
+      "guided_verified": 1,
+      "guided_best_passed": 11,
+      "guided_total_cases": 11,
+      "candidate_verification_preserved": true,
+      "evaluations_baseline": 1,
+      "evaluations_guided": 1
+    },
+    {
+      "goal_id": "payment_pair_generate",
+      "baseline_candidates": 1,
+      "guided_candidates": 1,
+      "baseline_signatures": [
+        "csv_parse→ledger_normalizer→payment_pair_generator"
+      ],
+      "guided_signatures": [
+        "csv_parse→ledger_normalizer→payment_pair_generator"
+      ],
+      "duplicates_skipped": 0,
+      "baseline_wall_ms": 2.435,
+      "guided_wall_ms": 5.196,
+      "advice_reasons": [
+        "Retrieved 7 similar historical architecture record(s) from 48 stored architecture record(s).",
+        "Operator payment_pair_generator: weighted prior +0.382 (success weight 3.24, failure weight 0.00) — boost search ordering only.",
+        "Operator audit_policy_loader: weighted prior +0.368 (success weight 2.79, failure weight 0.00) — boost search ordering only.",
+        "Operator payment_pair_scorer: weighted prior +0.346 (success weight 2.24, failure weight 0.00) — boost search ordering only.",
+        "Operator duplicate_policy_classifier: weighted prior +0.314 (success weight 1.69, failure weight 0.00) — boost search ordering only.",
+        "Operator exact_duplicate_checker: weighted prior -0.220 (success weight 0.00, failure weight 1.69) — penalise search ordering only.",
+        "Operator csv_parse: weighted prior +0.176 (success weight 3.82, failure weight 1.69) — boost search ordering only.",
+        "Operator ledger_normalizer: weighted prior +0.176 (success weight 3.82, failure weight 1.69) — boost search ordering only.",
+        "Operator compose_audit_report: weighted prior +0.080 (success weight 1.14, failure weight 1.14) — boost search ordering only.",
+        "Operator union_find_components: weighted prior +0.080 (success weight 1.14, failure weight 1.14) — boost search ordering only."
+      ],
+      "evaluated": true,
+      "baseline_verified": 1,
+      "baseline_best_passed": 10,
+      "baseline_total_cases": 10,
+      "guided_verified": 1,
+      "guided_best_passed": 10,
+      "guided_total_cases": 10,
+      "candidate_verification_preserved": true,
+      "evaluations_baseline": 1,
+      "evaluations_guided": 1
+    },
+    {
+      "goal_id": "payment_pair_score",
+      "baseline_candidates": 1,
+      "guided_candidates": 1,
+      "baseline_signatures": [
+        "csv_parse→ledger_normalizer→audit_policy_loader→payment_pair_generator→payment_pair_scorer"
+      ],
+      "guided_signatures": [
+        "csv_parse→ledger_normalizer→audit_policy_loader→payment_pair_generator→payment_pair_scorer"
+      ],
+      "duplicates_skipped": 0,
+      "baseline_wall_ms": 4.17,
+      "guided_wall_ms": 3.587,
+      "advice_reasons": [
+        "Retrieved 7 similar historical architecture record(s) from 48 stored architecture record(s).",
+        "Operator payment_pair_generator: weighted prior +0.382 (success weight 3.23, failure weight 0.00) — boost search ordering only.",
+        "Operator audit_policy_loader: weighted prior +0.382 (success weight 3.22, failure weight 0.00) — boost search ordering only.",
+        "Operator payment_pair_scorer: weighted prior +0.364 (success weight 2.67, failure weight 0.00) — boost search ordering only.",
+        "Operator duplicate_policy_classifier: weighted prior +0.313 (success weight 1.67, failure weight 0.00) — boost search ordering only.",
+        "Operator exact_duplicate_checker: weighted prior -0.219 (success weight 0.00, failure weight 1.67) — penalise search ordering only.",
+        "Operator csv_parse: weighted prior +0.177 (success weight 3.80, failure weight 1.67) — boost search ordering only.",
+        "Operator ledger_normalizer: weighted prior +0.177 (success weight 3.80, failure weight 1.67) — boost search ordering only.",
+        "Operator compose_audit_report: weighted prior +0.079 (success weight 1.12, failure weight 1.12) — boost search ordering only.",
+        "Operator union_find_components: weighted prior +0.079 (success weight 1.12, failure weight 1.12) — boost search ordering only."
+      ],
+      "evaluated": true,
+      "baseline_verified": 1,
+      "baseline_best_passed": 10,
+      "baseline_total_cases": 10,
+      "guided_verified": 1,
+      "guided_best_passed": 10,
+      "guided_total_cases": 10,
+      "candidate_verification_preserved": true,
+      "evaluations_baseline": 1,
+      "evaluations_guided": 1
+    },
+    {
+      "goal_id": "duplicate_policy_classifier",
+      "baseline_candidates": 2,
+      "guided_candidates": 1,
+      "baseline_signatures": [
+        "csv_parse→ledger_normalizer→exact_duplicate_checker",
+        "csv_parse→ledger_normalizer→audit_policy_loader→payment_pair_generator→payment_pair_scorer→duplicate_policy_classifier"
+      ],
+      "guided_signatures": [
+        "csv_parse→ledger_normalizer→audit_policy_loader→payment_pair_generator→payment_pair_scorer→duplicate_policy_classifier"
+      ],
+      "duplicates_skipped": 5,
+      "baseline_wall_ms": 12.048,
+      "guided_wall_ms": 7.753,
+      "advice_reasons": [
+        "Retrieved 7 similar historical architecture record(s) from 48 stored architecture record(s).",
+        "Operator payment_pair_generator: weighted prior +0.382 (success weight 3.24, failure weight 0.00) — boost search ordering only.",
+        "Operator audit_policy_loader: weighted prior +0.382 (success weight 3.22, failure weight 0.00) — boost search ordering only.",
+        "Operator payment_pair_scorer: weighted prior +0.364 (success weight 2.67, failure weight 0.00) — boost search ordering only.",
+        "Operator duplicate_policy_classifier: weighted prior +0.340 (success weight 2.12, failure weight 0.00) — boost search ordering only.",
+        "Operator exact_duplicate_checker: weighted prior -0.238 (success weight 0.00, failure weight 2.12) — penalise search ordering only.",
+        "Operator csv_parse: weighted prior +0.158 (success weight 3.79, failure weight 2.12) — boost search ordering only.",
+        "Operator ledger_normalizer: weighted prior +0.158 (success weight 3.79, failure weight 2.12) — boost search ordering only.",
+        "Operator compose_audit_report: weighted prior +0.079 (success weight 1.12, failure weight 1.12) — boost search ordering only.",
+        "Operator union_find_components: weighted prior +0.079 (success weight 1.12, failure weight 1.12) — boost search ordering only.",
+        "1 previously rejected candidate sequence(s) for this exact goal/config are skipped in guided planning to avoid duplicate evaluation; candidates are not presumed correct."
+      ],
+      "evaluated": true,
+      "baseline_verified": 1,
+      "baseline_best_passed": 10,
+      "baseline_total_cases": 10,
+      "guided_verified": 1,
+      "guided_best_passed": 10,
+      "guided_total_cases": 10,
+      "candidate_verification_preserved": true,
+      "evaluations_baseline": 2,
+      "evaluations_guided": 1
+    },
+    {
+      "goal_id": "compose_audit_report",
+      "baseline_candidates": 2,
+      "guided_candidates": 1,
+      "baseline_signatures": [
+        "csv_parse→ledger_normalizer→exact_duplicate_checker→union_find_components→compose_audit_report",
+        "csv_parse→ledger_normalizer→audit_policy_loader→payment_pair_generator→payment_pair_scorer→duplicate_policy_classifier→union_find_components→compose_audit_report"
+      ],
+      "guided_signatures": [
+        "csv_parse→ledger_normalizer→audit_policy_loader→payment_pair_generator→payment_pair_scorer→duplicate_policy_classifier→union_find_components→compose_audit_report"
+      ],
+      "duplicates_skipped": 5,
+      "baseline_wall_ms": 18.306,
+      "guided_wall_ms": 18.225,
+      "advice_reasons": [
+        "Retrieved 7 similar historical architecture record(s) from 48 stored architecture record(s).",
+        "Operator audit_policy_loader: weighted prior +0.381 (success weight 3.21, failure weight 0.00) — boost search ordering only.",
+        "Operator payment_pair_generator: weighted prior +0.381 (success weight 3.21, failure weight 0.00) — boost search ordering only.",
+        "Operator payment_pair_scorer: weighted prior +0.363 (success weight 2.66, failure weight 0.00) — boost search ordering only.",
+        "Operator duplicate_policy_classifier: weighted prior +0.339 (success weight 2.11, failure weight 0.00) — boost search ordering only.",
+        "Operator exact_duplicate_checker: weighted prior -0.237 (success weight 0.00, failure weight 2.11) — penalise search ordering only.",
+        "Operator csv_parse: weighted prior +0.158 (success weight 3.76, failure weight 2.11) — boost search ordering only.",
+        "Operator ledger_normalizer: weighted prior +0.158 (success weight 3.76, failure weight 2.11) — boost search ordering only.",
+        "Operator compose_audit_report: weighted prior +0.091 (success weight 1.56, failure weight 1.56) — boost search ordering only.",
+        "Operator union_find_components: weighted prior +0.091 (success weight 1.56, failure weight 1.56) — boost search ordering only.",
+        "1 previously rejected candidate sequence(s) for this exact goal/config are skipped in guided planning to avoid duplicate evaluation; candidates are not presumed correct."
+      ],
+      "evaluated": true,
+      "baseline_verified": 1,
+      "baseline_best_passed": 11,
+      "baseline_total_cases": 11,
+      "guided_verified": 1,
+      "guided_best_passed": 11,
+      "guided_total_cases": 11,
+      "candidate_verification_preserved": true,
+      "evaluations_baseline": 2,
+      "evaluations_guided": 1
+    }
+  ],
+  "scope_note": "Ablation between the unmodified planner and the ADI-guided planner over identical goal contracts and exclusions. When evaluate=true, each candidate set is executed in fresh isolated workers and validated by the goal's independent oracle; full certificate proof-lab checks are outside this ablation. Empty historical memory makes ADI a no-op and is reported honestly.",
+  "wall_ms": 31428.92,
+  "evidence_note": "All 48 declared goals; ADI memory populated from one fresh run per goal before the ablation; each arm validated in fresh isolated workers by independent goal oracles (not full certificate proof lab)."
+}

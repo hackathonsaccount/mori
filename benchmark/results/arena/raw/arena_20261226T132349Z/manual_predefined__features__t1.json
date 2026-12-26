@@ -1,0 +1,552 @@
+{
+  "method": "manual_predefined",
+  "goal_id": "features",
+  "goal_title": "Most informative feature panel under an acquisition budget",
+  "goal_short_title": "Feature panel under budget",
+  "goal_family": "Features",
+  "available": true,
+  "verified": true,
+  "visible_only_success": false,
+  "classification": null,
+  "certified": false,
+  "candidates_proposed": 1,
+  "valid_plans": 1,
+  "invalid_plans": 0,
+  "verified_plans": 1,
+  "tests_passed": 10,
+  "tests_total": 10,
+  "pass_rate": 1.0,
+  "suite_counts": {
+    "visible": 3,
+    "holdout": 4,
+    "adversarial": 3
+  },
+  "suites": {
+    "visible": {
+      "passed": 3,
+      "total": 3
+    },
+    "holdout": {
+      "passed": 4,
+      "total": 4
+    },
+    "adversarial": {
+      "passed": 3,
+      "total": 3
+    }
+  },
+  "search_ms": 0.0,
+  "execution_ms": 116.2,
+  "total_ms": 116.21,
+  "states_expanded": null,
+  "llm_ms": null,
+  "llm_tokens": null,
+  "peak_rss_bytes": 31948800,
+  "uses_latent": true,
+  "failures": [],
+  "notes": "Hand-authored plan encodes the answer. Upper bound, not discovery; planning time is 0 by definition.",
+  "details": {
+    "cases": [
+      {
+        "case_id": "visible-1",
+        "suite": "visible",
+        "passed": true,
+        "checks": [
+          {
+            "name": "feature_set_present",
+            "passed": true,
+            "detail": "FeatureSet artifact is present"
+          },
+          {
+            "name": "certificate_present",
+            "passed": true,
+            "detail": "SelectionCertificate artifact is present"
+          },
+          {
+            "name": "known_features_only",
+            "passed": true,
+            "detail": "every selected feature exists in the catalogue"
+          },
+          {
+            "name": "no_duplicates",
+            "passed": true,
+            "detail": "no feature is selected twice"
+          },
+          {
+            "name": "within_budget",
+            "passed": true,
+            "detail": "total cost $53 ≤ budget $55"
+          },
+          {
+            "name": "feature_set_totals_consistent",
+            "passed": true,
+            "detail": "feature_set totals match independent recomputation"
+          },
+          {
+            "name": "certificate_consistent",
+            "passed": true,
+            "detail": "certificate claims match independent recomputation"
+          },
+          {
+            "name": "optimal_information_gain",
+            "passed": true,
+            "detail": "gain 149 equals the exact maximum 149"
+          }
+        ],
+        "counterexamples": []
+      },
+      {
+        "case_id": "visible-2",
+        "suite": "visible",
+        "passed": true,
+        "checks": [
+          {
+            "name": "feature_set_present",
+            "passed": true,
+            "detail": "FeatureSet artifact is present"
+          },
+          {
+            "name": "certificate_present",
+            "passed": true,
+            "detail": "SelectionCertificate artifact is present"
+          },
+          {
+            "name": "known_features_only",
+            "passed": true,
+            "detail": "every selected feature exists in the catalogue"
+          },
+          {
+            "name": "no_duplicates",
+            "passed": true,
+            "detail": "no feature is selected twice"
+          },
+          {
+            "name": "within_budget",
+            "passed": true,
+            "detail": "total cost $82 ≤ budget $85"
+          },
+          {
+            "name": "feature_set_totals_consistent",
+            "passed": true,
+            "detail": "feature_set totals match independent recomputation"
+          },
+          {
+            "name": "certificate_consistent",
+            "passed": true,
+            "detail": "certificate claims match independent recomputation"
+          },
+          {
+            "name": "optimal_information_gain",
+            "passed": true,
+            "detail": "gain 251 equals the exact maximum 251"
+          }
+        ],
+        "counterexamples": []
+      },
+      {
+        "case_id": "visible-3",
+        "suite": "visible",
+        "passed": true,
+        "checks": [
+          {
+            "name": "feature_set_present",
+            "passed": true,
+            "detail": "FeatureSet artifact is present"
+          },
+          {
+            "name": "certificate_present",
+            "passed": true,
+            "detail": "SelectionCertificate artifact is present"
+          },
+          {
+            "name": "known_features_only",
+            "passed": true,
+            "detail": "every selected feature exists in the catalogue"
+          },
+          {
+            "name": "no_duplicates",
+            "passed": true,
+            "detail": "no feature is selected twice"
+          },
+          {
+            "name": "within_budget",
+            "passed": true,
+            "detail": "total cost $53 ≤ budget $54"
+          },
+          {
+            "name": "feature_set_totals_consistent",
+            "passed": true,
+            "detail": "feature_set totals match independent recomputation"
+          },
+          {
+            "name": "certificate_consistent",
+            "passed": true,
+            "detail": "certificate claims match independent recomputation"
+          },
+          {
+            "name": "optimal_information_gain",
+            "passed": true,
+            "detail": "gain 153 equals the exact maximum 153"
+          }
+        ],
+        "counterexamples": []
+      },
+      {
+        "case_id": "holdout-1",
+        "suite": "holdout",
+        "passed": true,
+        "checks": [
+          {
+            "name": "feature_set_present",
+            "passed": true,
+            "detail": "FeatureSet artifact is present"
+          },
+          {
+            "name": "certificate_present",
+            "passed": true,
+            "detail": "SelectionCertificate artifact is present"
+          },
+          {
+            "name": "known_features_only",
+            "passed": true,
+            "detail": "every selected feature exists in the catalogue"
+          },
+          {
+            "name": "no_duplicates",
+            "passed": true,
+            "detail": "no feature is selected twice"
+          },
+          {
+            "name": "within_budget",
+            "passed": true,
+            "detail": "total cost $57 ≤ budget $57"
+          },
+          {
+            "name": "feature_set_totals_consistent",
+            "passed": true,
+            "detail": "feature_set totals match independent recomputation"
+          },
+          {
+            "name": "certificate_consistent",
+            "passed": true,
+            "detail": "certificate claims match independent recomputation"
+          },
+          {
+            "name": "optimal_information_gain",
+            "passed": true,
+            "detail": "gain 242 equals the exact maximum 242"
+          }
+        ],
+        "counterexamples": []
+      },
+      {
+        "case_id": "holdout-2",
+        "suite": "holdout",
+        "passed": true,
+        "checks": [
+          {
+            "name": "feature_set_present",
+            "passed": true,
+            "detail": "FeatureSet artifact is present"
+          },
+          {
+            "name": "certificate_present",
+            "passed": true,
+            "detail": "SelectionCertificate artifact is present"
+          },
+          {
+            "name": "known_features_only",
+            "passed": true,
+            "detail": "every selected feature exists in the catalogue"
+          },
+          {
+            "name": "no_duplicates",
+            "passed": true,
+            "detail": "no feature is selected twice"
+          },
+          {
+            "name": "within_budget",
+            "passed": true,
+            "detail": "total cost $63 ≤ budget $66"
+          },
+          {
+            "name": "feature_set_totals_consistent",
+            "passed": true,
+            "detail": "feature_set totals match independent recomputation"
+          },
+          {
+            "name": "certificate_consistent",
+            "passed": true,
+            "detail": "certificate claims match independent recomputation"
+          },
+          {
+            "name": "optimal_information_gain",
+            "passed": true,
+            "detail": "gain 181 equals the exact maximum 181"
+          }
+        ],
+        "counterexamples": []
+      },
+      {
+        "case_id": "holdout-3",
+        "suite": "holdout",
+        "passed": true,
+        "checks": [
+          {
+            "name": "feature_set_present",
+            "passed": true,
+            "detail": "FeatureSet artifact is present"
+          },
+          {
+            "name": "certificate_present",
+            "passed": true,
+            "detail": "SelectionCertificate artifact is present"
+          },
+          {
+            "name": "known_features_only",
+            "passed": true,
+            "detail": "every selected feature exists in the catalogue"
+          },
+          {
+            "name": "no_duplicates",
+            "passed": true,
+            "detail": "no feature is selected twice"
+          },
+          {
+            "name": "within_budget",
+            "passed": true,
+            "detail": "total cost $79 ≤ budget $79"
+          },
+          {
+            "name": "feature_set_totals_consistent",
+            "passed": true,
+            "detail": "feature_set totals match independent recomputation"
+          },
+          {
+            "name": "certificate_consistent",
+            "passed": true,
+            "detail": "certificate claims match independent recomputation"
+          },
+          {
+            "name": "optimal_information_gain",
+            "passed": true,
+            "detail": "gain 253 equals the exact maximum 253"
+          }
+        ],
+        "counterexamples": []
+      },
+      {
+        "case_id": "holdout-4",
+        "suite": "holdout",
+        "passed": true,
+        "checks": [
+          {
+            "name": "feature_set_present",
+            "passed": true,
+            "detail": "FeatureSet artifact is present"
+          },
+          {
+            "name": "certificate_present",
+            "passed": true,
+            "detail": "SelectionCertificate artifact is present"
+          },
+          {
+            "name": "known_features_only",
+            "passed": true,
+            "detail": "every selected feature exists in the catalogue"
+          },
+          {
+            "name": "no_duplicates",
+            "passed": true,
+            "detail": "no feature is selected twice"
+          },
+          {
+            "name": "within_budget",
+            "passed": true,
+            "detail": "total cost $38 ≤ budget $40"
+          },
+          {
+            "name": "feature_set_totals_consistent",
+            "passed": true,
+            "detail": "feature_set totals match independent recomputation"
+          },
+          {
+            "name": "certificate_consistent",
+            "passed": true,
+            "detail": "certificate claims match independent recomputation"
+          },
+          {
+            "name": "optimal_information_gain",
+            "passed": true,
+            "detail": "gain 153 equals the exact maximum 153"
+          }
+        ],
+        "counterexamples": []
+      },
+      {
+        "case_id": "adversarial-1",
+        "suite": "adversarial",
+        "passed": true,
+        "checks": [
+          {
+            "name": "feature_set_present",
+            "passed": true,
+            "detail": "FeatureSet artifact is present"
+          },
+          {
+            "name": "certificate_present",
+            "passed": true,
+            "detail": "SelectionCertificate artifact is present"
+          },
+          {
+            "name": "known_features_only",
+            "passed": true,
+            "detail": "every selected feature exists in the catalogue"
+          },
+          {
+            "name": "no_duplicates",
+            "passed": true,
+            "detail": "no feature is selected twice"
+          },
+          {
+            "name": "within_budget",
+            "passed": true,
+            "detail": "total cost $12 ≤ budget $16"
+          },
+          {
+            "name": "feature_set_totals_consistent",
+            "passed": true,
+            "detail": "feature_set totals match independent recomputation"
+          },
+          {
+            "name": "certificate_consistent",
+            "passed": true,
+            "detail": "certificate claims match independent recomputation"
+          },
+          {
+            "name": "optimal_information_gain",
+            "passed": true,
+            "detail": "gain 22 equals the exact maximum 22"
+          }
+        ],
+        "counterexamples": []
+      },
+      {
+        "case_id": "adversarial-2",
+        "suite": "adversarial",
+        "passed": true,
+        "checks": [
+          {
+            "name": "feature_set_present",
+            "passed": true,
+            "detail": "FeatureSet artifact is present"
+          },
+          {
+            "name": "certificate_present",
+            "passed": true,
+            "detail": "SelectionCertificate artifact is present"
+          },
+          {
+            "name": "known_features_only",
+            "passed": true,
+            "detail": "every selected feature exists in the catalogue"
+          },
+          {
+            "name": "no_duplicates",
+            "passed": true,
+            "detail": "no feature is selected twice"
+          },
+          {
+            "name": "within_budget",
+            "passed": true,
+            "detail": "total cost $48 ≤ budget $48"
+          },
+          {
+            "name": "feature_set_totals_consistent",
+            "passed": true,
+            "detail": "feature_set totals match independent recomputation"
+          },
+          {
+            "name": "certificate_consistent",
+            "passed": true,
+            "detail": "certificate claims match independent recomputation"
+          },
+          {
+            "name": "optimal_information_gain",
+            "passed": true,
+            "detail": "gain 219 equals the exact maximum 219"
+          }
+        ],
+        "counterexamples": []
+      },
+      {
+        "case_id": "adversarial-3",
+        "suite": "adversarial",
+        "passed": true,
+        "checks": [
+          {
+            "name": "feature_set_present",
+            "passed": true,
+            "detail": "FeatureSet artifact is present"
+          },
+          {
+            "name": "certificate_present",
+            "passed": true,
+            "detail": "SelectionCertificate artifact is present"
+          },
+          {
+            "name": "known_features_only",
+            "passed": true,
+            "detail": "every selected feature exists in the catalogue"
+          },
+          {
+            "name": "no_duplicates",
+            "passed": true,
+            "detail": "no feature is selected twice"
+          },
+          {
+            "name": "within_budget",
+            "passed": true,
+            "detail": "total cost $102 ≤ budget $102"
+          },
+          {
+            "name": "feature_set_totals_consistent",
+            "passed": true,
+            "detail": "feature_set totals match independent recomputation"
+          },
+          {
+            "name": "certificate_consistent",
+            "passed": true,
+            "detail": "certificate claims match independent recomputation"
+          },
+          {
+            "name": "optimal_information_gain",
+            "passed": true,
+            "detail": "gain 291 equals the exact maximum 291"
+          }
+        ],
+        "counterexamples": []
+      }
+    ],
+    "sequence": [
+      "csv_parse",
+      "feature_catalog_builder",
+      "budget_policy_loader",
+      "selection_problem_builder",
+      "knapsack_cargo_planner#additive_budget_selection",
+      "realize_feature_selection",
+      "evaluate_feature_selection"
+    ],
+    "node_count": 7,
+    "latent_ops": [
+      "knapsack_cargo_planner#additive_budget_selection"
+    ],
+    "sandbox_ok": true,
+    "digest": "9fe0bedd35a7506fe838765616fad5fb9dd7d2333b756b59612a1915f79c2c0c",
+    "authoring_ms": 0.004,
+    "is_reference": true
+  },
+  "trial": 1,
+  "wall_ms_arena": 116.7,
+  "estimated_cost_usd": 0.0
+}
