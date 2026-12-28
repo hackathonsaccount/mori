@@ -35,7 +35,7 @@ import { useUi } from '../ui';
 import { AccentDot, ClassificationPill, Eyebrow, Kbd, Spinner } from './Bits';
 import StageSection, { mergeStage, pendingStages } from './StageSection';
 
-type Mode = 'landing' | 'running' | 'unsupported' | 'error';
+type Mode = 'landing' | 'interpreting' | 'review' | 'running' | 'unsupported' | 'error';
 
 interface DiscoverProps {
   goals: GoalSummary[];
@@ -62,6 +62,56 @@ interface StartOptions {
   requestLabel?: string;
 }
 
+interface UniversalInterpretation {
+  schema: string;
+  request: string;
+  status: string;
+  ready_to_run: boolean;
+  requires_clarification?: boolean;
+  goal_id: string | null;
+  goal_title?: string | null;
+  goal_short_title?: string | null;
+  message: string;
+  confidence: number;
+  contract?: {
+    goal_id: string;
+    title: string;
+    family: string;
+    formal_objective: string;
+    summary: string;
+    inputs: { key: string; type: string; qualities?: string[] }[];
+    outputs: { key: string; type: string; qualities?: string[] }[];
+    constraints: string[];
+    assumptions: string[];
+    validation_criteria: string[];
+  } | null;
+  draft?: {
+    formal_objective?: string;
+    inputs?: string[];
+    outputs?: string[];
+    constraints?: string[];
+    assumptions?: string[];
+    validation_criteria?: string[];
+    domain_guess?: string | null;
+  } | null;
+  constraints_extracted?: string[];
+  residual_terms?: string[];
+  unsupported_requirements?: string[];
+  clarification_questions?: string[];
+  model_assistance?: {
+    requested_mode: string;
+    used: boolean;
+    attempted: boolean;
+    provider?: string | null;
+    model?: string | null;
+    available: boolean;
+    reason?: string | null;
+    deterministic_fallback?: boolean;
+    verification_authority?: string;
+  };
+  explicit_non_claims?: string[];
+}
+
 export default function Discover({
   goals,
   health,
@@ -82,6 +132,8 @@ export default function Discover({
   const [prompt, setPrompt] = useState('');
   const [preview, setPreview] = useState<GoalMatch | null>(null);
   const [previewLoading, setPreviewLoading] = useState(false);
+  const [interpretation, setInterpretation] = useState<UniversalInterpretation | null>(null);
+  const [interpretationNotice, setInterpretationNotice] = useState<string | null>(null);
   const [liveStages, setLiveStages] = useState<StageInfo[]>([]);
   const [liveLogs, setLiveLogs] = useState<LogEntry[]>([]);
   const [match, setMatch] = useState<GoalMatch | null>(null);
@@ -228,14 +280,44 @@ export default function Discover({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [launch?.nonce]);
 
-  const submitPrompt = useCallback(() => {
+  const submitPrompt = useCallback(async () => {
     const text = prompt.trim();
     if (!text) {
       textareaRef.current?.focus();
       return;
     }
-    startDiscovery({ prompt: text });
-  }, [prompt, startDiscovery]);
+
+    closeStream();
+    setInterpretation(null);
+    setInterpretationNotice(null);
+    setErrorMsg(null);
+    setMode('interpreting');
+    window.scrollTo({ top: 0, behavior: 'auto' });
+
+    try {
+      let interpreted: UniversalInterpretation;
+      try {
+        interpreted = await postJSON<UniversalInterpretation>('/api/v3/universal/interpret', {
+          request: text,
+          mode: 'llm',
+        });
+      } catch (llmError) {
+        // Keep the Discover flow usable if the configured model/provider is unavailable.
+        interpreted = await postJSON<UniversalInterpretation>('/api/v3/universal/interpret', {
+          request: text,
+          mode: 'local',
+        });
+        setInterpretationNotice(
+          `Kado could not complete this interpretation. MORI is showing its deterministic interpretation instead. ${llmError instanceof Error ? llmError.message : String(llmError)}`,
+        );
+      }
+      setInterpretation(interpreted);
+      setMode('review');
+    } catch (err) {
+      setErrorMsg(err instanceof Error ? err.message : String(err));
+      setMode('error');
+    }
+  }, [prompt, closeStream]);
 
   const resetToLanding = useCallback(() => {
     closeStream();
@@ -243,6 +325,8 @@ export default function Discover({
     setMatch(null);
     setErrorMsg(null);
     setPreview(null);
+    setInterpretation(null);
+    setInterpretationNotice(null);
     window.scrollTo({ top: 0, behavior: 'auto' });
   }, [closeStream]);
 
@@ -335,6 +419,162 @@ export default function Discover({
               held-out and adversarial cases. Nothing is reported until it actually runs. Keep this tab open while the run
               executes — closing the stream cancels it before it is recorded.
             </p>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (mode === 'interpreting') {
+    return (
+      <div className="discover discover--workspace">
+        <div className="page-shell">
+          <div className="ws-topbar">
+            <button type="button" className="back-btn" onClick={resetToLanding}>
+              <ArrowLeft size={15} /> Cancel
+            </button>
+          </div>
+          <div className="card" style={{ padding: 28, maxWidth: 760, margin: '36px auto' }}>
+            <Eyebrow tone="accent">MORI · Intent interpretation</Eyebrow>
+            <h1>Understanding your request…</h1>
+            <p className="unsupported__msg">
+              Kado is helping translate your description into a candidate objective. MORI will check it against registered
+              contracts before anything is run.
+            </p>
+            <div className="composer__preview composer__preview--loading">
+              <Spinner size={13} /> Interpreting request · checking declared capabilities
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (mode === 'review' && interpretation) {
+    const canRun =
+      interpretation.status === 'matched' &&
+      interpretation.ready_to_run === true &&
+      Boolean(interpretation.goal_id);
+
+    const lists = [
+      { title: 'Inputs', items: interpretation.contract?.inputs.map((item) => `${item.key}: ${item.type}`) ?? interpretation.draft?.inputs ?? [] },
+      { title: 'Outputs', items: interpretation.contract?.outputs.map((item) => `${item.key}: ${item.type}`) ?? interpretation.draft?.outputs ?? [] },
+      { title: 'Constraints', items: interpretation.contract?.constraints ?? interpretation.draft?.constraints ?? [] },
+      { title: 'Assumptions', items: interpretation.contract?.assumptions ?? interpretation.draft?.assumptions ?? [] },
+      { title: 'Validation criteria', items: interpretation.contract?.validation_criteria ?? interpretation.draft?.validation_criteria ?? [] },
+    ];
+
+    return (
+      <div className="discover discover--workspace">
+        <div className="page-shell">
+          <div className="ws-topbar">
+            <button type="button" className="back-btn" onClick={resetToLanding}>
+              <ArrowLeft size={15} /> Edit request
+            </button>
+          </div>
+          <div className="card" style={{ padding: 28, maxWidth: 900, margin: '24px auto' }}>
+            <Eyebrow tone="accent">MORI · Request interpretation</Eyebrow>
+            <div className="v3-statusline" style={{ marginTop: 12 }}>
+              <span className="term-chip">{interpretation.status.replace(/_/g, ' ')}</span>
+              {interpretation.goal_id && <span className="term-chip">contract: {interpretation.goal_id}</span>}
+              <span className="term-chip">{Math.round((interpretation.confidence || 0) * 100)}% confidence</span>
+            </div>
+            <h1 style={{ marginTop: 18 }}>Here's how MORI understood your request.</h1>
+            <p className="unsupported__msg">{interpretation.message}</p>
+
+            {interpretationNotice && (
+              <div className="unsupported__ruled" role="status">
+                <strong>Deterministic fallback</strong>
+                <p>{interpretationNotice}</p>
+              </div>
+            )}
+
+            {interpretation.contract && (
+              <section className="unsupported__ruled">
+                <div className="mini-label">Registered contract</div>
+                <h2>{interpretation.contract.title}</h2>
+                <p>{interpretation.contract.summary}</p>
+                <p><strong>Formal objective:</strong> {interpretation.contract.formal_objective}</p>
+              </section>
+            )}
+
+            {interpretation.draft && (
+              <section className="unsupported__ruled">
+                <div className="mini-label">Draft objective · not executable</div>
+                <p>{interpretation.draft.formal_objective}</p>
+                {interpretation.draft.domain_guess && (
+                  <p><strong>Possible domain:</strong> {interpretation.draft.domain_guess}</p>
+                )}
+              </section>
+            )}
+
+            <div className="unsupported__goals" style={{ marginTop: 22 }}>
+              <div className="mini-label">Interpretation details</div>
+              <div className="v3-grid v3-grid--2">
+                {lists.filter((group) => group.items.length > 0).map((group) => (
+                  <div key={group.title} className="unsupported__ruled">
+                    <strong>{group.title}</strong>
+                    <ul className="v3-bullets">
+                      {group.items.map((item, index) => <li key={index}>{item}</li>)}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {!!interpretation.clarification_questions?.length && (
+              <section className="unsupported__ruled">
+                <div className="mini-label">What MORI needs clarified</div>
+                <ol className="v3-bullets">
+                  {interpretation.clarification_questions.map((question, index) => <li key={index}>{question}</li>)}
+                </ol>
+              </section>
+            )}
+
+            {!!interpretation.unsupported_requirements?.length && (
+              <section className="unsupported__ruled">
+                <div className="mini-label">Unsupported requirements</div>
+                <ul className="v3-bullets">
+                  {interpretation.unsupported_requirements.map((item, index) => <li key={index}>{item}</li>)}
+                </ul>
+              </section>
+            )}
+
+            <details className="unsupported__ruled">
+              <summary>Model assistance &amp; verification boundary</summary>
+              <p>
+                {interpretation.model_assistance?.used
+                  ? `Interpretation assisted by ${interpretation.model_assistance.provider || 'configured LLM'} / ${interpretation.model_assistance.model || 'model'}.`
+                  : 'No language-model assistance was used for this interpretation.'}
+              </p>
+              <p>{interpretation.model_assistance?.verification_authority || 'The model has no verification authority.'}</p>
+              <ul className="v3-bullets">
+                {(interpretation.explicit_non_claims || []).map((item, index) => <li key={index}>{item}</li>)}
+              </ul>
+            </details>
+
+            <div className="error-card__actions" style={{ marginTop: 24 }}>
+              {canRun ? (
+                <button
+                  type="button"
+                  className="btn btn--primary"
+                  onClick={() => startDiscovery({
+                    goalId: interpretation.goal_id!,
+                    prompt: interpretation.request,
+                    requestLabel: interpretation.request,
+                  })}
+                >
+                  Run discovery &amp; prove <ArrowRight size={16} />
+                </button>
+              ) : (
+                <span className="composer__preview composer__preview--no">
+                  <Info size={13} /> No registered executable contract is ready. Nothing has been run.
+                </span>
+              )}
+              <button type="button" className="btn btn--ghost" onClick={resetToLanding}>
+                Revise request
+              </button>
+            </div>
           </div>
         </div>
       </div>
@@ -546,17 +786,17 @@ function Landing({
                     </span>
                   ) : (
                     <span className="composer__preview composer__preview--no">
-                      <Info size={13} /> Outside the four declared contracts — MORI will decline rather than invent a plan
+                      <Info size={13} /> No direct contract match yet — MORI will interpret and ask for clarification if needed
                     </span>
                   )
                 ) : (
                   <span className="composer__preview composer__preview--idle">
-                    <CornerDownLeft size={13} /> Deterministic matcher · press <Kbd>/</Kbd> to focus, <Kbd>Enter</Kbd> to run
+                    <CornerDownLeft size={13} /> Kado-assisted interpretation · press <Kbd>/</Kbd> to focus, <Kbd>Enter</Kbd> to interpret
                   </span>
                 )}
               </div>
               <button type="button" className="btn btn--primary composer__submit" onClick={onSubmit} disabled={!prompt.trim()}>
-                Discover capabilities
+                Interpret request
                 <ArrowRight size={16} />
               </button>
             </div>
